@@ -896,6 +896,8 @@ def main():
     push_local("research.html",                      "update research")
     push_local("council.html",                       "update council page")
     push_local("data/council_data.js",               "update council data")
+    push_local("saju-roast.html",                    "add saju roast prompt tool")
+    push_local("c-side.html",                        "update c-side index")
     push_local("index.html",                         "update index")
 
     print("[css/js] index 페이지 스타일·스크립트 ...")
