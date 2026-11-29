@@ -1789,6 +1789,22 @@ window.COUNCIL_DATA = {
   ],
   "videos": [
     {
+      "id": "K2SXV_h0Az0",
+      "title": "2026년도 행정사무감사 자치행정위원회 6일차 (2026. 11.  30.)",
+      "session": "기타 의정활동·간담회",
+      "type": "자치행정위",
+      "date": "2026-11-30",
+      "transcriptLines": 0
+    },
+    {
+      "id": "_aHFglKin8k",
+      "title": "2026년도 행정사무감사 산업건설위원회 6일차 (2026. 11.  30.)",
+      "session": "기타 의정활동·간담회",
+      "type": "산업건설위",
+      "date": "2026-11-30",
+      "transcriptLines": 0
+    },
+    {
       "id": "rxpJLRtztuA",
       "title": "2026년도 행정사무감사 자치행정위원회 1일차 (2026. 11.  25.)",
       "session": "기타 의정활동·간담회",
