@@ -861,6 +861,8 @@ def main():
     push_local("js/work.js",                         "update work notebook js")
     push_local("jisikinside.html",                   "update jisikinside")
     push_local("badq.html",                          "update badq")
+    push_local("ted.html",                           "update ted")
+    push_local("bigthink.html",                      "update bigthink")
     push_local("css/knowledge-graph.css",            "update knowledge graph css")
     push_local("js/knowledge-graph.js",              "update knowledge graph js")
     push_local("minseon9.html",                      "update minseon9")
