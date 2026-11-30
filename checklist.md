@@ -1,3 +1,14 @@
+# 지식 탭(`jisikinside.html` · `badq.html`) 자동 갱신 복구 · 심층 요약 고도화 · 3D 옵시디언 맥락 그래프 (2026-11-30)
+
+범위: `~/jisik-auto/update.py`, `~/badq-auto/update.py`, `jisikinside.html`, `badq.html` (데스크탑 저장소 및 자동화 clone 동기화).
+
+- [x] 자동 갱신 중단 원인 4가지 수정 (`claude` CLI Orca 활성 프로필 `CLAUDE_CONFIG_DIR` 자동 주입, 실패 시 `last_check.txt` 스탬프 보류, 날짜 단위 주기 비교, 미커밋 상세 템플릿 동기화)
+- [x] 심층·일목요연 요약 스키마(`brief` 3단 핵심 요약 · `metrics` 주요 수치 · `sections` 장별 심층 정리 · `admin` 행정 시사점)로 프롬프트 및 카드 UI 고도화
+- [x] 최근 누락된 신규 영상 전량 수집·자막 추출·심층 요약 반영 (지식인사이드 7편, 나쁜질문 2편) + 전체 흐름 5대 인사이트 재산출
+- [x] 지식 탭 상단에 3D 옵시디언 맥락 성운 그래프(반짝이는 별·광섬유 연결선·신규 노트 파동·드래그 3D 회전·연사/주제 맥락 백링크 인스펙터) 구현
+- [x] 데스크톱·모바일, 다크·라이트 테마, 콘솔 오류 및 `update.py` 빌드 호환성 검증
+- [x] 데스크탑 저장소 및 `~/jisik-auto/site` · `~/badq-auto/site` 동기화 커밋·푸시
+
 # 매운맛 AI 사주 프롬프트 도구 (`saju-roast.html`) 추가 (2026-11-29)
 
 범위: 신규 `saju-roast.html`, `c-side.html`, `sitemap.xml`, `publish.py` (홈 메뉴·다른 기존 페이지 건드리지 않음).
