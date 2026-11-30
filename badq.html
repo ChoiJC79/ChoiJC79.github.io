@@ -147,7 +147,6 @@ blockquote{border-left-width:1px;border-left-color:var(--text);font-size:16px}
   <div class="kn-topbar"><nav class="kn-tabs" aria-label="지식 탭"><a class="kn-home" href="/">← 홈</a><a href="/jisikinside.html" style="padding:4px 12px;border:1px solid currentColor;border-radius:999px;color:inherit;text-decoration:none;opacity:.6">지식인사이드</a><a href="/badq.html" style="padding:4px 12px;border:1px solid currentColor;border-radius:999px;color:inherit;text-decoration:none;font-weight:700" aria-current="page">나쁜질문</a><a href="/uk_korea.html" style="padding:4px 12px;border:1px solid currentColor;border-radius:999px;color:inherit;text-decoration:none;opacity:.6">영국 최초 × 한국사</a></nav><button type="button" class="kn-theme-btn" id="kn-theme-btn">&#9728; 라이트</button></div>
     <div class="eyebrow">YOUTUBE · 정영진의 나쁜질문</div>
     <h1>나쁜질문 최근 영상 50편, 무엇을 말했나</h1>
-    <p class="lede" id="lede"></p>
     <ul class="facts" id="facts"></ul>
   </header>
 
@@ -301,11 +300,10 @@ document.getElementById("list").onclick = e => {
 
 function stats() {
   const n = V.length, deepN = V.filter(v => v.sections && v.sections.length).length;
-  const views = V.reduce((a, v) => a + (v.views || 0), 0), sec = V.reduce((a, v) => a + (v.duration || 0), 0);
+  const views = V.reduce((a, v) => a + (v.views || 0), 0);
   const dates = V.map(v => v.date).filter(Boolean).sort();
-  document.getElementById("lede").textContent = `${ymd(dates[0])}부터 ${ymd(dates[dates.length - 1])}까지 올라온 영상 ${n}편의 자막을 읽고 핵심과 맥락을 정리했다. 상단 3D 성운에서 노트 간 연결을 탐색하고 아래에서 장별 요약을 읽을 수 있다.`;
-  document.getElementById("facts").innerHTML = [[`${n}편`, "분석한 영상"], [`${Math.floor(sec / 3600)}시간 ${Math.round(sec % 3600 / 60)}분`, "전체 재생 시간"],
-    [`${Math.round(views / 1e4)}만회`, "조회수 합계"], [`${Math.round(views / n / 1e4)}만회`, "편당 평균 조회수"]]
+  document.getElementById("facts").innerHTML = [[`${n}편`, "분석한 영상"],
+    [`${Math.round(views / 1e4)}만회`, "조회수 합계"], [`${Math.round(views / n / 1e4)}만회`, "편당 평균 조회수"], [ymd(dates[dates.length - 1]), "최근 업데이트"]]
     .map(([b, t]) => `<li><b>${b}</b>${t}</li>`).join("");
   const by = {};
   V.forEach(v => { by[v.category] = (by[v.category] || 0) + 1; });
@@ -350,7 +348,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   document.querySelectorAll('#facts b').forEach(function (b) {
     var t = b.textContent, m = /^(\d+)(.*)$/.exec(t);
-    if (!m) return;
+    if (!m || m[2].charAt(0) === '.') return;
     animate(0, +m[1], { duration: 1.1, ease: 'easeOut', delay: 0.2, onUpdate: function (v) { b.textContent = Math.round(v) + m[2]; } })
       .then(function () { b.textContent = t; });
   });
