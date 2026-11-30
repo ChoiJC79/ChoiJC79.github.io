@@ -1789,6 +1789,22 @@ window.COUNCIL_DATA = {
   ],
   "videos": [
     {
+      "id": "B2u5GWWF3Yo",
+      "title": "2026년도 행정사무감사 자치행정위원회 7일차 (2026. 12.  1.)",
+      "session": "기타 의정활동·간담회",
+      "type": "자치행정위",
+      "date": "2026-12-01",
+      "transcriptLines": 0
+    },
+    {
+      "id": "TPoIOtQAMR0",
+      "title": "2026년도 행정사무감사 산업건설위원회 7일차 (2026. 12.  1.)",
+      "session": "기타 의정활동·간담회",
+      "type": "산업건설위",
+      "date": "2026-12-01",
+      "transcriptLines": 0
+    },
+    {
       "id": "K2SXV_h0Az0",
       "title": "2026년도 행정사무감사 자치행정위원회 6일차 (2026. 11.  30.)",
       "session": "기타 의정활동·간담회",
@@ -1805,12 +1821,28 @@ window.COUNCIL_DATA = {
       "transcriptLines": 0
     },
     {
+      "id": "zDAsWHEm-Ro",
+      "title": "2026년도 행정사무감사 자치행정위원회 통합본(2026. 11. 25. ~ 27.)",
+      "session": "기타 의정활동·간담회",
+      "type": "자치행정위",
+      "date": "2026-11-25",
+      "transcriptLines": 133
+    },
+    {
       "id": "rxpJLRtztuA",
       "title": "2026년도 행정사무감사 자치행정위원회 1일차 (2026. 11.  25.)",
       "session": "기타 의정활동·간담회",
       "type": "자치행정위",
       "date": "2026-11-25",
       "transcriptLines": 122
+    },
+    {
+      "id": "LFC1M3BwAvE",
+      "title": "2026년도 행정사무감사 산업건설위원회 통합본(2026. 11. 25. ~ 27.)",
+      "session": "기타 의정활동·간담회",
+      "type": "산업건설위",
+      "date": "2026-11-25",
+      "transcriptLines": 0
     },
     {
       "id": "ArnvzfqjJeQ",
