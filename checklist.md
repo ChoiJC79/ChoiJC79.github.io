@@ -140,3 +140,12 @@
 - [ ] Apps Script 새 버전 배포(주소 유지)·시험 전송
 - [ ] 자동 분석 예약 작업 지시문을 심화판·다회차 비교로 갱신, 프로젝트 문서 갱신
 - [x] (2026-12-01 추가) 계열별 생기부 탐구 줄기 4개(SEN)와 결과 화면 3번 섹션 '생기부' 추가, 375px 표 넘침 수정
+
+
+# 지식 탭 TED·Big Think (2026-11-30)
+
+- [x] `~/talks-auto/update.py`, plist(load 전), 별도 clone
+- [x] 채널별 2편 시험(자막·요약·페이지)
+- [x] `ted.html`·`bigthink.html`, 탭 링크, sitemap, publish.py
+- [ ] 50편 전체 요약
+- [ ] 운영자 확인 뒤 push, launchd load
