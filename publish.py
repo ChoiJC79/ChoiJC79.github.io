@@ -875,6 +875,7 @@ def main():
     push_local("guestbook.html",                     "update guestbook")
     push_local("uirim-final-notes.html",             "update uirim final notes")
     push_local("career-compass.html",                "update career compass")
+    push_local("data/career_compass_data.js",        "update career compass data")
     push_local("chronicle.html",                     "update chronicle")
     push_local("about.html",                         "update about")
     push_local("glenfiddich12.html",                 "update glenfiddich guide")
