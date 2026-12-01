@@ -863,6 +863,7 @@ def main():
     push_local("badq.html",                          "update badq")
     push_local("ted.html",                           "update ted")
     push_local("bigthink.html",                      "update bigthink")
+    push_local("knowledge-map.html",                 "update knowledge map")
     push_local("css/knowledge-graph.css",            "update knowledge graph css")
     push_local("js/knowledge-graph.js",              "update knowledge graph js")
     push_local("minseon9.html",                      "update minseon9")
