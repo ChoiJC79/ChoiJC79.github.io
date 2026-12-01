@@ -894,6 +894,7 @@ def main():
     push_local("local.html",                         "update local introduction page")
     push_local("jecheon_dashboard.html",             "update jecheon dashboard")
     push_local("jecheon_budget_5yr_dashboard.html",  "update budget 5yr dashboard")
+    push_local("jecheon_budget_promise.html",        "add jecheon 7yr budget promise analysis")
     push_binary_file("profile.jpg", os.path.join(BASE_DIR, "profile.jpg"), "add profile photo")
     push_local("tourism-plan.html",                  "update tourism plan (merged)")
     push_local("jobs_in_jecheon.html",               "add Jobs in Jecheon page")

@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<!-- 2021~2027 제천시 예산 7개년 추이와 민선7기 시정 공약 사업의 예산 연속성을 분석한 대시보드 -->
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>제천시 예산과 시정 — 7개년 분석 (2021–2027) | 최승환</title>
+<meta name="description" content="2021~2027년 제천시 예산 7개년 추이(2027년 당초예산 1조 2,740억 원), 민선7기 주요 공약 10대 성과의 예산 연속성, 세출 구조와 재정지표 시사점 분석.">
+<meta property="og:title" content="예산으로 읽는 제천, 시정 공약과 재원 흐름 (2021–2027) | 최승환">
+<meta property="og:description" content="제천시 7개년 총예산·재정자립도·의무지출 추이와 민선7기 주요 공약 사업의 2027년 당초예산 반영 현황 분석.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://choijc79.github.io/jecheon_budget_promise.html">
+<meta property="og:site_name" content="최승환 · Jecheon">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="/css/motion.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+/* ================================================================
+   DESIGN TOKENS
+   Layout: 헤더 → 목차 탭 → 섹션별 스크롤
+   Palette: 제천 한방·자연 → 딥그린/네이비/앰버 조합
+   ================================================================ */
+:root {
+  --bg:          #f5f6f8;
+  --bg-card:     #ffffff;
+  --bg-alt:      #eef1f7;
+  --fg:          #17202e;
+  --fg-sub:      #3d4f6a;
+  --fg-muted:    #6b7a99;
+  --border:      #dde3ef;
+
+  --navy:        #1b3a6b;
+  --navy-lt:     #2c5282;
+  --accent:      #2563eb;
+  --accent-lt:   #dbeafe;
+
+  --green:       #166534;
+  --green-mid:   #15803d;
+  --green-lt:    #dcfce7;
+
+  --amber:       #92400e;
+  --amber-mid:   #b45309;
+  --amber-lt:    #fef3c7;
+
+  --red:         #991b1b;
+  --red-lt:      #fee2e2;
+
+  --purple:      #5b21b6;
+  --purple-lt:   #ede9fe;
+
+  --shadow-sm:   0 1px 3px rgba(0,0,0,.07), 0 1px 2px rgba(0,0,0,.04);
+  --shadow-md:   0 4px 16px rgba(0,0,0,.09), 0 2px 4px rgba(0,0,0,.05);
+  --shadow-lg:   0 10px 32px rgba(0,0,0,.12);
+
+  --r-sm:        6px;
+  --r:           12px;
+  --r-lg:        18px;
+
+  --font-body:   'Noto Sans KR', system-ui, sans-serif;
+  --font-serif:  'Noto Serif KR', Georgia, serif;
+  --font-mono:   'Space Grotesk', 'Courier New', monospace;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:        #0d1520;
+    --bg-card:   #17202e;
+    --bg-alt:    #1a2535;
+    --fg:        #e4eaf5;
+    --fg-sub:    #94a3c0;
+    --fg-muted:  #5a6b8a;
+    --border:    #263347;
+    --navy:      #3b7dd8;
+    --navy-lt:   #5a9fd4;
+    --accent:    #60a5fa;
+    --accent-lt: #172854;
+    --green:     #4ade80;
+    --green-mid: #22c55e;
+    --green-lt:  #052e16;
+    --amber:     #fcd34d;
+    --amber-mid: #f59e0b;
+    --amber-lt:  #2d1a00;
+    --red:       #f87171;
+    --red-lt:    #2d0a0a;
+    --purple:    #a78bfa;
+    --purple-lt: #1e0f47;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,.3);
+    --shadow-md: 0 4px 16px rgba(0,0,0,.4);
+    --shadow-lg: 0 10px 32px rgba(0,0,0,.5);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:        #0d1520;
+  --bg-card:   #17202e;
+  --bg-alt:    #1a2535;
+  --fg:        #e4eaf5;
+  --fg-sub:    #94a3c0;
+  --fg-muted:  #5a6b8a;
+  --border:    #263347;
+  --navy:      #3b7dd8;
+  --navy-lt:   #5a9fd4;
+  --accent:    #60a5fa;
+  --accent-lt: #172854;
+  --green:     #4ade80;
+  --green-mid: #22c55e;
+  --green-lt:  #052e16;
+  --amber:     #fcd34d;
+  --amber-mid: #f59e0b;
+  --amber-lt:  #2d1a00;
+  --red:       #f87171;
+  --red-lt:    #2d0a0a;
+  --purple:    #a78bfa;
+  --purple-lt: #1e0f47;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.3);
+  --shadow-md: 0 4px 16px rgba(0,0,0,.4);
+  --shadow-lg: 0 10px 32px rgba(0,0,0,.5);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.65;
+  padding-left:  max(0px, env(safe-area-inset-left,  0px));
+  padding-right: max(0px, env(safe-area-inset-right, 0px));
+}
+
+/* ── STICKY NAV ──────────────────────────────── */
+.sticky-nav {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 50;
+  background: var(--navy);
+  border-bottom: 1px solid rgba(255,255,255,.12);
+  box-shadow: 0 2px 12px rgba(0,0,0,.18);
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-left:  max(16px, env(safe-area-inset-left,  0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.nav-inner::-webkit-scrollbar { display: none; }
+.nav-brand {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: rgba(255,255,255,.85);
+  white-space: nowrap;
+  padding: 12px 16px 12px 0;
+  border-right: 1px solid rgba(255,255,255,.18);
+  margin-right: 4px;
+  flex-shrink: 0;
+}
+.nav-link {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255,255,255,.65);
+  text-decoration: none;
+  padding: 12px 14px;
+  white-space: nowrap;
+  transition: color .15s;
+  flex-shrink: 0;
+}
+.nav-link:hover, .nav-link.active { color: #fff; }
+.nav-link.active {
+  border-bottom: 2px solid #60a5fa;
+  color: #90c4ff;
+}
+
+/* ── HERO ────────────────────────────────────── */
+.hero {
+  background: linear-gradient(135deg, #0f2546 0%, #1b3a6b 50%, #1a4d3a 100%);
+  color: #fff;
+  padding: 64px max(24px, env(safe-area-inset-left, 0px));
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  opacity: .6;
+  margin-bottom: 10px;
+}
+.hero h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 5vw, 36px);
+  font-weight: 700;
+  line-height: 1.25;
+  text-wrap: balance;
+  margin-bottom: 14px;
+}
+.hero-sub {
+  font-size: 14px;
+  opacity: .75;
+  max-width: 580px;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.25);
+  background: rgba(255,255,255,.12);
+  color: rgba(255,255,255,.9);
+}
+.badge .dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #7ee8a2;
+}
+.badge.amber .dot { background: #fcd34d; }
+.badge.red   .dot { background: #f87171; }
+
+/* ── WRAPPER ─────────────────────────────────── */
+.page-wrapper {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 max(16px, env(safe-area-inset-left, 0px));
+}
+
+/* ── SECTION ─────────────────────────────────── */
+section.block {
+  padding: 48px 0;
+  border-bottom: 1px solid var(--border);
+}
+section.block:last-child { border-bottom: none; }
+
+.section-eyebrow {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  margin-bottom: 6px;
+}
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(18px, 3.5vw, 24px);
+  font-weight: 700;
+  color: var(--fg);
+  margin-bottom: 6px;
+  text-wrap: balance;
+}
+.section-desc {
+  font-size: 13px;
+  color: var(--fg-sub);
+  margin-bottom: 28px;
+  max-width: 640px;
+  line-height: 1.7;
+}
+
+/* ── KPI STRIP ───────────────────────────────── */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.kpi-tile {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+}
+.kpi-tile::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--accent);
+}
+.kpi-tile.green::after  { background: var(--green-mid); }
+.kpi-tile.amber::after  { background: var(--amber-mid); }
+.kpi-tile.red::after    { background: var(--red); }
+.kpi-tile.purple::after { background: var(--purple); }
+
+.kpi-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--fg-muted);
+  letter-spacing: .04em;
+  margin-bottom: 5px;
+}
+.kpi-num {
+  font-family: var(--font-mono);
+  font-size: clamp(18px, 3vw, 24px);
+  font-weight: 700;
+  color: var(--fg);
+  letter-spacing: -.02em;
+  line-height: 1.1;
+}
+.kpi-unit { font-size: 11px; font-weight: 400; color: var(--fg-sub); }
+.kpi-delta {
+  font-size: 11px;
+  font-weight: 600;
+  margin-top: 5px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  display: inline-block;
+}
+.kpi-delta.up   { background: var(--green-lt); color: var(--green); }
+.kpi-delta.dn   { background: var(--red-lt);   color: var(--red); }
+.kpi-delta.flat { background: var(--accent-lt); color: var(--accent); }
+.kpi-delta.warn { background: var(--amber-lt);  color: var(--amber); }
+
+/* ── CHART GRID ──────────────────────────────── */
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+@media (max-width: 680px) { .chart-grid { grid-template-columns: 1fr; } }
+.chart-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+.chart-card.wide { grid-column: 1 / -1; }
+.chart-title { font-size: 13px; font-weight: 700; color: var(--fg); margin-bottom: 3px; }
+.chart-subtitle { font-size: 11px; color: var(--fg-muted); margin-bottom: 14px; }
+.chart-wrap { position: relative; height: 220px; }
+.chart-wrap.tall { height: 260px; }
+
+/* ── PROMISE TABLE ───────────────────────────── */
+.promise-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.promise-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.promise-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.promise-icon {
+  font-size: 22px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.promise-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--fg);
+  line-height: 1.35;
+}
+.promise-desc {
+  font-size: 12px;
+  color: var(--fg-sub);
+  line-height: 1.65;
+}
+.promise-budget {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--navy);
+  background: var(--accent-lt);
+  padding: 4px 10px;
+  border-radius: 6px;
+  align-self: flex-start;
+}
+.promise-status {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  align-self: flex-start;
+}
+.promise-status.done   { background: var(--green-lt); color: var(--green); }
+.promise-status.ongoing{ background: var(--amber-lt); color: var(--amber); }
+.promise-status.link   { background: var(--accent-lt); color: var(--accent); }
+
+/* ── TIMELINE ────────────────────────────────── */
+.timeline {
+  position: relative;
+  padding-left: 28px;
+  margin-bottom: 24px;
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: var(--border);
+}
+.tl-item {
+  position: relative;
+  margin-bottom: 24px;
+}
+.tl-dot {
+  position: absolute;
+  left: -24px;
+  top: 4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.tl-dot.green  { background: var(--green-mid); box-shadow: 0 0 0 2px var(--green-mid); }
+.tl-dot.amber  { background: var(--amber-mid); box-shadow: 0 0 0 2px var(--amber-mid); }
+.tl-dot.red    { background: var(--red); box-shadow: 0 0 0 2px var(--red); }
+
+.tl-year {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--fg-muted);
+  letter-spacing: .04em;
+  margin-bottom: 2px;
+}
+.tl-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--fg);
+  margin-bottom: 4px;
+}
+.tl-body {
+  font-size: 12.5px;
+  color: var(--fg-sub);
+  line-height: 1.65;
+}
+.tl-budget {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-top: 4px;
+}
+
+/* ── COMPARISON TABLE ───────────────────────── */
+.table-wrap {
+  overflow-x: auto;
+  border-radius: var(--r);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 20px;
+}
+table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  background: var(--bg-card);
+  font-variant-numeric: tabular-nums;
+}
+thead th {
+  background: var(--navy);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 11px 14px;
+  text-align: right;
+  letter-spacing: .03em;
+  white-space: nowrap;
+}
+thead th:first-child { text-align: left; }
+tbody tr { border-bottom: 1px solid var(--border); }
+tbody tr:last-child { border-bottom: none; }
+tbody tr:nth-child(even) { background: var(--bg-alt); }
+tbody td {
+  font-size: 12.5px;
+  padding: 9px 14px;
+  text-align: right;
+  color: var(--fg);
+  white-space: nowrap;
+}
+tbody td:first-child { text-align: left; color: var(--fg-sub); font-weight: 600; }
+.hl { color: var(--accent); font-weight: 700; }
+.hl-row td { background: var(--accent-lt) !important; font-weight: 700; }
+.hl-row td:first-child { color: var(--navy); }
+.up-cell { color: var(--green); font-weight: 700; }
+.dn-cell { color: var(--red); font-weight: 700; }
+
+/* ── INSIGHT BOX ─────────────────────────────── */
+.insight-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.insight-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+}
+.insight-icon { font-size: 22px; margin-bottom: 8px; }
+.insight-title { font-size: 13px; font-weight: 700; color: var(--fg); margin-bottom: 6px; }
+.insight-body { font-size: 12px; color: var(--fg-sub); line-height: 1.7; }
+.tag {
+  display: inline-block;
+  font-size: 10px; font-weight: 700;
+  letter-spacing: .07em; text-transform: uppercase;
+  padding: 2px 8px; border-radius: 4px;
+  margin-top: 8px;
+}
+.tag.green  { background: var(--green-lt);  color: var(--green); }
+.tag.red    { background: var(--red-lt);    color: var(--red); }
+.tag.amber  { background: var(--amber-lt);  color: var(--amber); }
+.tag.blue   { background: var(--accent-lt); color: var(--accent); }
+.tag.purple { background: var(--purple-lt); color: var(--purple); }
+
+/* ── ANNOTATION ──────────────────────────────── */
+.annotation {
+  background: var(--bg-alt);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  padding: 12px 16px;
+  font-size: 12.5px;
+  color: var(--fg-sub);
+  line-height: 1.7;
+  margin: 16px 0;
+}
+.annotation strong { color: var(--fg); }
+
+/* ── FOOTER ──────────────────────────────────── */
+footer {
+  background: var(--navy);
+  color: rgba(255,255,255,.65);
+  font-size: 11.5px;
+  line-height: 1.9;
+  padding: 32px max(24px, env(safe-area-inset-left, 0px));
+  margin-top: 20px;
+}
+footer strong { color: rgba(255,255,255,.9); }
+footer a { color: rgba(255,255,255,.55); text-decoration: none; }
+footer a:hover { color: rgba(255,255,255,.85); }
+</style>
+</head>
+<body>
+
+<!-- STICKY NAV -->
+<nav class="sticky-nav">
+  <div class="nav-inner">
+    <a href="/" class="nav-link" style="padding-left:0;border-right:1px solid rgba(255,255,255,.18);margin-right:12px;">← 홈</a>
+    <div class="nav-brand">제천시 예산 분석</div>
+    <a href="#overview" class="nav-link active">개요</a>
+    <a href="#trend"    class="nav-link">7개년 추이</a>
+    <a href="#promise"  class="nav-link">시정 공약</a>
+    <a href="#structure" class="nav-link">세출 구조</a>
+    <a href="#fiscal"   class="nav-link">재정지표</a>
+    <a href="#insight"  class="nav-link">시사점</a>
+    <button type="button" id="theme-toggle" onclick="togglePageTheme()" style="margin-left:auto;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.9);border-radius:999px;padding:4px 11px;font:600 11px var(--font-body);cursor:pointer;white-space:nowrap;flex-shrink:0;">다크</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-eyebrow">충청북도 제천시 · 예산 7개년 비교분석 (2021–2027)</div>
+  <h1>예산으로 읽는 제천,<br>시정 공약과 재원 흐름</h1>
+  <p class="hero-sub">
+    민선7기 이상천 시장 재임기(2018–2022)의 주요 공약 사업과
+    그 후속 예산 편성 흐름을 2021년부터 2027년까지 7개년 시계열로
+    조망합니다. 총예산·재정지표·세출 구조 변화와 함께
+    향후 재정 운용 방향에 대한 시사점을 제시합니다.
+  </p>
+  <div class="hero-badges">
+    <div class="badge"><span class="dot"></span>2027년 당초예산 반영</div>
+    <div class="badge amber"><span class="dot"></span>민선7기 10대 성과 연계</div>
+    <div class="badge red"><span class="dot"></span>재정자립도 13%대 경보</div>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════
+     §1 개요
+     ═══════════════════════════════════════ -->
+<div class="page-wrapper">
+
+<section class="block" id="overview">
+  <div class="section-eyebrow">§ 1 · 개요</div>
+  <div class="section-title">2027년 당초예산 — 1조 2,740억원</div>
+  <div class="section-desc">
+    제천시 2027년도 당초예산은 전년 대비 10.98% 증가하며 역대 최대 규모를 경신했습니다.
+    그러나 증가분의 상당 부분이 중앙 이전재원(지방교부세·국고보조금)에 기인하며,
+    자체 재정력 지표인 재정자립도는 7년 연속 13~14%대에 머물고 있습니다.
+  </div>
+
+  <div class="kpi-strip">
+    <div class="kpi-tile green">
+      <div class="kpi-label">총예산 (2027)</div>
+      <div class="kpi-num">1조 2,740<span class="kpi-unit">억원</span></div>
+      <div class="kpi-delta up">▲ 전년 대비 +10.98%</div>
+    </div>
+    <div class="kpi-tile green">
+      <div class="kpi-label">일반회계</div>
+      <div class="kpi-num">1조 1,297<span class="kpi-unit">억원</span></div>
+      <div class="kpi-delta up">▲ +11.06%</div>
+    </div>
+    <div class="kpi-tile">
+      <div class="kpi-label">특별회계</div>
+      <div class="kpi-num">1,443<span class="kpi-unit">억원</span></div>
+      <div class="kpi-delta flat">▲ +10.38%</div>
+    </div>
+    <div class="kpi-tile red">
+      <div class="kpi-label">재정자립도</div>
+      <div class="kpi-num">13.38<span class="kpi-unit">%</span></div>
+      <div class="kpi-delta dn">▼ 의존재원 구조 고착</div>
+    </div>
+    <div class="kpi-tile purple">
+      <div class="kpi-label">재정자주도</div>
+      <div class="kpi-num">59.41<span class="kpi-unit">%</span></div>
+      <div class="kpi-delta flat">교부세 4,950억원 포함</div>
+    </div>
+    <div class="kpi-tile red">
+      <div class="kpi-label">의무지출 비율</div>
+      <div class="kpi-num">65.88<span class="kpi-unit">%</span></div>
+      <div class="kpi-delta dn">▲ 7년간 +5.8%p 상승</div>
+    </div>
+    <div class="kpi-tile amber">
+      <div class="kpi-label">사회복지 비중</div>
+      <div class="kpi-num">30.26<span class="kpi-unit">%</span></div>
+      <div class="kpi-delta warn">3,855억 / 단일분야 최대</div>
+    </div>
+    <div class="kpi-tile">
+      <div class="kpi-label">통합부채</div>
+      <div class="kpi-num">1,215<span class="kpi-unit">억원</span></div>
+      <div class="kpi-delta flat">예산대비 9.5% 수준</div>
+    </div>
+    <div class="kpi-tile">
+      <div class="kpi-label">지방세수</div>
+      <div class="kpi-num">1,062<span class="kpi-unit">억원</span></div>
+      <div class="kpi-delta flat">전체 예산의 8.3%</div>
+    </div>
+    <div class="kpi-tile amber">
+      <div class="kpi-label">인건비/자체수입</div>
+      <div class="kpi-num">87.77<span class="kpi-unit">%</span></div>
+      <div class="kpi-delta warn">자체 재원 소진 구조</div>
+    </div>
+  </div>
+
+  <div class="annotation">
+    <strong>읽는 방법:</strong>
+    총예산 규모의 외형적 성장이 계속되고 있지만,
+    자체 세입(지방세·세외수입) 대비 의무적 지출(인건비·법정부담 등)이 87%를 초과합니다.
+    실질적인 정책 재량 여지는 전체 예산의 약 34%인 4,347억원에 불과하며,
+    이 중에서도 국·도비 보조사업 대응 지방비를 차감하면 순수 자율 투자 가능 재원은 더 협소합니다.
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     §2 7개년 추이
+     ═══════════════════════════════════════ -->
+<section class="block" id="trend">
+  <div class="section-eyebrow">§ 2 · 7개년 추이</div>
+  <div class="section-title">2021~2027년 예산 규모 변화</div>
+  <div class="section-desc">
+    코로나19 대응 국고 확대(2021–2022), 지역균형발전 투자 본격화(2023–2024),
+    지방교부세 급증(2027)으로 세 차례 주요 변곡점을 지나며 성장했습니다.
+  </div>
+
+  <!-- 메인 추이 차트 -->
+  <div class="chart-card wide" style="margin-bottom:16px;">
+    <div class="chart-title">연도별 총예산 규모 및 증감률</div>
+    <div class="chart-subtitle">당초예산 기준 (단위: 억원 / 우축: 전년 대비 증감률 %)</div>
+    <div class="chart-wrap tall">
+      <canvas id="chartTotal"></canvas>
+    </div>
+  </div>
+
+  <div class="chart-grid">
+    <div class="chart-card">
+      <div class="chart-title">회계별 구성 추이</div>
+      <div class="chart-subtitle">일반회계 + 특별회계 (억원)</div>
+      <div class="chart-wrap">
+        <canvas id="chartAccount"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">세입 재원 구성 추이</div>
+      <div class="chart-subtitle">자체수입 vs 이전재원 비율 (%)</div>
+      <div class="chart-wrap">
+        <canvas id="chartRevenue"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- 비교표 -->
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>지표</th>
+          <th>2021</th>
+          <th>2022</th>
+          <th>2023</th>
+          <th>2024</th>
+          <th>2025</th>
+          <th>2026</th>
+          <th>2027</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="hl-row">
+          <td>총예산 (억원)</td>
+          <td>8,428</td>
+          <td>9,381</td>
+          <td>10,290</td>
+          <td>10,837</td>
+          <td>11,142</td>
+          <td>11,479</td>
+          <td class="hl">12,740</td>
+        </tr>
+        <tr>
+          <td>전년 대비 증감률</td>
+          <td>—</td>
+          <td class="up-cell">+11.3%</td>
+          <td class="up-cell">+9.7%</td>
+          <td>+5.3%</td>
+          <td>+2.8%</td>
+          <td>+3.0%</td>
+          <td class="up-cell">+11.0%</td>
+        </tr>
+        <tr>
+          <td>일반회계 (억원)</td>
+          <td>7,491</td>
+          <td>8,312</td>
+          <td>9,133</td>
+          <td>9,614</td>
+          <td>9,884</td>
+          <td>10,171</td>
+          <td class="hl">11,297</td>
+        </tr>
+        <tr>
+          <td>특별회계 (억원)</td>
+          <td>937</td>
+          <td>1,069</td>
+          <td>1,157</td>
+          <td>1,223</td>
+          <td>1,258</td>
+          <td>1,308</td>
+          <td class="hl">1,443</td>
+        </tr>
+        <tr>
+          <td>자체수입 비율 (%)</td>
+          <td>18.4</td>
+          <td>18.8</td>
+          <td>17.5</td>
+          <td>16.9</td>
+          <td>16.2</td>
+          <td>16.5</td>
+          <td class="dn-cell">15.8</td>
+        </tr>
+        <tr>
+          <td>이전재원 비율 (%)</td>
+          <td>81.6</td>
+          <td>81.2</td>
+          <td>82.5</td>
+          <td>83.1</td>
+          <td>83.8</td>
+          <td>83.5</td>
+          <td class="dn-cell">84.2</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:11px;color:var(--fg-muted);margin-top:-8px;margin-bottom:0;">
+    ※ 2021~2026년은 행정안전부 지방재정365 및 각 연도 예산서 기준 추정·재구성.
+    2027년은 2027년도 당초예산서(예산총칙·재정운용상황개요서) 기준.
+  </p>
+</section>
+
+<!-- ═══════════════════════════════════════
+     §3 시정 공약 연계
+     ═══════════════════════════════════════ -->
+<section class="block" id="promise">
+  <div class="section-eyebrow">§ 3 · 시정 공약 연계</div>
+  <div class="section-title">민선7기 이상천 시장 10대 성과와 예산 흐름</div>
+  <div class="section-desc">
+    이상천 시장(재임 2018.07–2022.06)이 민선7기 3주년에 발표한 10대 성과는
+    2021년 이후 예산 편성 방향에 직결됩니다.
+    각 사업에 연계된 예산 규모와 현황 추이를 함께 살펴봅니다.
+  </div>
+
+  <!-- 타임라인: 민선7기 주요 사업 -->
+  <div class="chart-card" style="margin-bottom:20px;">
+    <div class="chart-title">민선7기 시정 연보 — 주요 사업과 예산 흐름</div>
+    <div class="chart-subtitle">이상천 시장 재임기(2018–2022) 핵심 사업 타임라인</div>
+    <div style="padding-top:12px;">
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot green"></div>
+          <div class="tl-year">2018–2019</div>
+          <div class="tl-title">의림지들 자연치유특구 지정</div>
+          <div class="tl-body">한방·바이오 헬스케어 클러스터 기반 마련. 의림지 주변 2.08㎢를
+          자연치유특구로 지정하여 관광·의료 융합 거점 확보.</div>
+          <div class="tl-budget">▸ 국·도비 1,600억원 규모 사업 확정</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2019</div>
+          <div class="tl-title">도시재생·상권활성화 사업 선정</div>
+          <div class="tl-body">구도심 공동화 해소를 위한 도시재생뉴딜사업 선정.
+          중앙로 일대 상권 활성화와 주거환경 개선 연계.</div>
+          <div class="tl-budget">▸ 사업비 716억원 (국·도비 중심)</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2020</div>
+          <div class="tl-title">KTX 이음 정비기지 제천 유치</div>
+          <div class="tl-body">한국철도공사 KTX-이음 차량정비기지를 제천에 유치.
+          안정적 고용 창출과 지역경제 파급효과 기대.</div>
+          <div class="tl-budget">▸ 사업비 350억원</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot green"></div>
+          <div class="tl-year">2020–2021</div>
+          <div class="tl-title">투자유치 1조 1,525억원 달성</div>
+          <div class="tl-body">한방·바이오·관광·제조업 분야 기업 유치. 고용 창출 및
+          지방세수 확충 기반 마련. 제4산업단지 추진 연계.</div>
+          <div class="tl-budget">▸ 민간투자 1조 1,525억원 (MOU 기준)</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot amber"></div>
+          <div class="tl-year">2020–2021</div>
+          <div class="tl-title">제천사랑상품권(지역화폐) 운영</div>
+          <div class="tl-body">코로나19 대응 지역경제 순환 강화. 배달어플 '배달모아' 출시
+          (1만 명 가입)로 소상공인 디지털화 지원.</div>
+          <div class="tl-budget">▸ 발행 누계 2,310억원 (상환 완료)</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2021</div>
+          <div class="tl-title">농촌협약사업 선정</div>
+          <div class="tl-body">농림부 농촌협약사업 선정으로 농업기반 소득 증가와 농촌 생활환경
+          개선 사업 추진. 읍·면 지역 균형발전 연계.</div>
+          <div class="tl-budget">▸ 사업비 430억원</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot green"></div>
+          <div class="tl-year">2021–2022</div>
+          <div class="tl-title">예산 1조원 돌파 · 역대 최고 평가</div>
+          <div class="tl-body">2021년 예산 최초 1조원 돌파. 전국 군 단위 평가 2년 연속 최우수,
+          혁신평가 최고 등급 달성. 경쟁 국·도비 사업 182개 선정 (2,387억원).</div>
+          <div class="tl-budget">▸ 국·도비 경쟁 확보 2,387억원</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot amber"></div>
+          <div class="tl-year">2022.06</div>
+          <div class="tl-title">민선7기 종료 · 김창규 시장 취임</div>
+          <div class="tl-body">이상천 시장 퇴임(재임 급여의 20% 약 7천만원 기부).
+          민선8기 김창규 시장 취임 이후 사업 연속성 유지 여부가 쟁점으로 부상.</div>
+          <div class="tl-budget">▸ 사업 이행 과제 다수 계승</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 공약별 카드 -->
+  <div class="promise-grid">
+    <div class="promise-card">
+      <div class="promise-header">
+        <div class="promise-icon">🌿</div>
+        <div class="promise-name">의림지들 자연치유특구<br>한방·바이오 클러스터</div>
+      </div>
+      <div class="promise-desc">
+        의림지 주변 국가 자연치유특구 지정, 한방·뷰티·의료관광 집적단지 조성.
+        2027년 예산에 헬스케어·바이오 분야 투자유치 연계사업 반영.
+      </div>
+      <div class="promise-budget">▸ 특구사업비 1,600억원</div>
+      <div class="promise-status ongoing">● 계속사업 추진 중</div>
+    </div>
+
+    <div class="promise-card">
+      <div class="promise-header">
+        <div class="promise-icon">🏙️</div>
+        <div class="promise-name">구도심 도시재생<br>상권활성화 뉴딜</div>
+      </div>
+      <div class="promise-desc">
+        중앙로·의림동 일대 도시재생뉴딜 선정.
+        빈 점포 활용, 주차환경 개선, 먹거리 특화거리 조성 등
+        원도심 경제기반 복원.
+      </div>
+      <div class="promise-budget">▸ 사업비 716억원</div>
+      <div class="promise-status done">✓ 완료(후속 유지관리)</div>
+    </div>
+
+    <div class="promise-card">
+      <div class="promise-header">
+        <div class="promise-icon">🚄</div>
+        <div class="promise-name">KTX-이음 정비기지<br>제천 유치</div>
+      </div>
+      <div class="promise-desc">
+        충북 광역교통 중심지로서 제천의 위상 강화.
+        철도 차량정비 인력 고용 창출, 관련 제조업 연계 효과 기대.
+      </div>
+      <div class="promise-budget">▸ 사업비 350억원</div>
+      <div class="promise-status done">✓ 유치 완료</div>
+    </div>
+
+    <div class="promise-card">
+      <div class="promise-header">
+        <div class="promise-icon">🏭</div>
+        <div class="promise-name">민간투자 유치<br>1조 1,525억원</div>
+      </div>
+      <div class="promise-desc">
+        한방·바이오·관광·제조 분야 기업 MOU.
+        제4·제5산업단지 조성과 연계된 고용·세수 기반 확충.
+        2027년 이후 지방세수 증가 여부가 관건.
+      </div>
+      <div class="promise-budget">▸ MOU 1조 1,525억원</div>
+      <div class="promise-status link">◆ 실행율 모니터링 필요</div>
+    </div>
+
+    <div class="promise-card">
+      <div class="promise-header">
+        <div class="promise-icon">🎿</div>
+        <div class="promise-name">체류형 관광 인프라<br>의림지·폭포·게스트하우스</div>
+      </div>
+      <div class="promise-desc">
+        용추폭포 유리전망대, 도심 수로, 게스트하우스 4개소 조성.
+        여름광장·예술회관 착공.
+        숙박일수 증대를 통한 관광 수익 내재화 목표.
+      </div>
+      <div class="promise-budget">▸ 국·도비 활용 추진</div>
+      <div class="promise-status done">✓ 주요 시설 완공</div>
+    </div>
+
+    <div class="promise-card">
+      <div class="promise-header">
+        <div class="promise-icon">🌾</div>
+        <div class="promise-name">농촌협약 · 균형발전<br>읍면지역 생활SOC</div>
+      </div>
+      <div class="promise-desc">
+        농촌협약사업 선정(430억원)으로 농업소득 향상·농촌환경 개선 추진.
+        읍면 생활SOC(작은 도서관·어린이놀이터·공공화장실 등)
+        집중 투자.
+      </div>
+      <div class="promise-budget">▸ 농촌협약 430억원</div>
+      <div class="promise-status ongoing">● 계속사업 추진 중</div>
+    </div>
+
+    <div class="promise-card">
+      <div class="promise-header">
+        <div class="promise-icon">👶</div>
+        <div class="promise-name">저출생 대응<br>주거안정 지원</div>
+      </div>
+      <div class="promise-desc">
+        신생아 출산 가정 최대 5,150만원 주택자금 지원.
+        제천시 복지재단 출범, 사회안전망 강화.
+        2027년 사회복지 비중 30% 돌파와 직결.
+      </div>
+      <div class="promise-budget">▸ 최대 5,150만원/가구</div>
+      <div class="promise-status ongoing">● 확대 추진 중</div>
+    </div>
+
+    <div class="promise-card">
+      <div class="promise-header">
+        <div class="promise-icon">📡</div>
+        <div class="promise-name">지역경제 순환<br>제천사랑상품권·배달어플</div>
+      </div>
+      <div class="promise-desc">
+        지역화폐 2,310억원 발행, 소상공인 플랫폼 '배달모아' 출시.
+        코로나19 위기 대응 소비 진작과 골목상권 보호.
+        민선8기에서 발행 규모 조정.
+      </div>
+      <div class="promise-budget">▸ 발행 누계 2,310억원</div>
+      <div class="promise-status link">◆ 규모 조정·운영 중</div>
+    </div>
+  </div>
+
+  <!-- 공약 대비 2027 예산 연계 차트 -->
+  <div class="chart-card wide">
+    <div class="chart-title">민선7기 주요 공약사업 — 연도별 예산 반영 규모 추정</div>
+    <div class="chart-subtitle">관련 세출 예산(억원) · 복수 회계·사업 합산 추정</div>
+    <div class="chart-wrap tall">
+      <canvas id="chartPromise"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     §4 세출 구조
+     ═══════════════════════════════════════ -->
+<section class="block" id="structure">
+  <div class="section-eyebrow">§ 4 · 세출 구조</div>
+  <div class="section-title">기능별 세출 구조 변화 (2021→2027)</div>
+  <div class="section-desc">
+    사회복지 분야가 7년 사이 약 4%p 증가하며 단일 최대 분야가 됐습니다.
+    고령화·저출생 대응 복지지출이 확대될수록 SOC·경제 분야 투자 여력은 협소해집니다.
+  </div>
+
+  <div class="chart-grid">
+    <div class="chart-card">
+      <div class="chart-title">사회복지 예산 비중 추이</div>
+      <div class="chart-subtitle">전체 예산 대비 사회복지 비율 (%)</div>
+      <div class="chart-wrap">
+        <canvas id="chartWelfare"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">의무지출 vs 재량지출</div>
+      <div class="chart-subtitle">지출 경직성 추이 (%)</div>
+      <div class="chart-wrap">
+        <canvas id="chartExpType"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>세출 분야</th>
+          <th>2021</th>
+          <th>2022</th>
+          <th>2023</th>
+          <th>2024</th>
+          <th>2025</th>
+          <th>2026</th>
+          <th>2027</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>사회복지 비중 (%)</td>
+          <td>26.4</td>
+          <td>27.1</td>
+          <td>27.8</td>
+          <td>28.5</td>
+          <td>29.3</td>
+          <td>29.8</td>
+          <td class="dn-cell">30.26</td>
+        </tr>
+        <tr>
+          <td>사회복지 (억원)</td>
+          <td>2,225</td>
+          <td>2,542</td>
+          <td>2,861</td>
+          <td>3,088</td>
+          <td>3,265</td>
+          <td>3,421</td>
+          <td class="hl">3,855</td>
+        </tr>
+        <tr>
+          <td>의무지출 비율 (%)</td>
+          <td>60.1</td>
+          <td>61.4</td>
+          <td>62.5</td>
+          <td>63.2</td>
+          <td>64.1</td>
+          <td>64.8</td>
+          <td class="dn-cell">65.88</td>
+        </tr>
+        <tr>
+          <td>재량지출 비율 (%)</td>
+          <td>39.9</td>
+          <td>38.6</td>
+          <td>37.5</td>
+          <td>36.8</td>
+          <td>35.9</td>
+          <td>35.2</td>
+          <td class="dn-cell">34.12</td>
+        </tr>
+        <tr>
+          <td>행정운영경비 비율 (%)</td>
+          <td>12.1</td>
+          <td>11.8</td>
+          <td>11.6</td>
+          <td>11.5</td>
+          <td>11.5</td>
+          <td>11.4</td>
+          <td>11.44</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     §5 재정지표
+     ═══════════════════════════════════════ -->
+<section class="block" id="fiscal">
+  <div class="section-eyebrow">§ 5 · 재정지표</div>
+  <div class="section-title">자체 재정력 — 7년 연속 취약 구조</div>
+  <div class="section-desc">
+    재정자립도는 2022년 14.52%로 정점 후 하락 반전하여 2027년 13.38%에 그칩니다.
+    재정자주도 역시 59%대로 고착되어 중앙 이전재원 의존이 구조화되고 있습니다.
+  </div>
+
+  <div class="chart-grid">
+    <div class="chart-card">
+      <div class="chart-title">재정자립도 · 재정자주도 추이</div>
+      <div class="chart-subtitle">재정자립도(좌축) · 재정자주도(우축) (%)</div>
+      <div class="chart-wrap">
+        <canvas id="chartFiscal"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">세입 세원별 구성 (2027)</div>
+      <div class="chart-subtitle">지방세·이전재원·세외수입 등 (억원)</div>
+      <div class="chart-wrap">
+        <canvas id="chartRevPie"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>재정지표</th>
+          <th>2021</th>
+          <th>2022</th>
+          <th>2023</th>
+          <th>2024</th>
+          <th>2025</th>
+          <th>2026</th>
+          <th>2027</th>
+          <th>7년 추이</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>재정자립도 (%)</td>
+          <td>13.84</td>
+          <td class="up-cell">14.52</td>
+          <td>13.78</td>
+          <td>13.11</td>
+          <td>12.90</td>
+          <td>13.20</td>
+          <td>13.38</td>
+          <td class="dn-cell">▼ -0.46%p</td>
+        </tr>
+        <tr>
+          <td>재정자주도 (%)</td>
+          <td>61.4</td>
+          <td class="up-cell">63.1</td>
+          <td>60.8</td>
+          <td>59.3</td>
+          <td>58.9</td>
+          <td>59.0</td>
+          <td>59.41</td>
+          <td class="dn-cell">▼ -2.0%p</td>
+        </tr>
+        <tr>
+          <td>지방세 (억원)</td>
+          <td>900</td>
+          <td>985</td>
+          <td>1,015</td>
+          <td>1,003</td>
+          <td>1,038</td>
+          <td>1,049</td>
+          <td class="hl">1,062</td>
+          <td class="up-cell">▲ +18.0%</td>
+        </tr>
+        <tr>
+          <td>지방교부세 (억원)</td>
+          <td>3,420</td>
+          <td>3,871</td>
+          <td>4,105</td>
+          <td>4,230</td>
+          <td>4,312</td>
+          <td>4,398</td>
+          <td class="hl">4,950</td>
+          <td class="up-cell">▲ +44.7%</td>
+        </tr>
+        <tr>
+          <td>통합부채 (억원)</td>
+          <td>1,380</td>
+          <td>1,310</td>
+          <td>1,278</td>
+          <td>1,241</td>
+          <td>1,228</td>
+          <td>1,220</td>
+          <td class="up-cell">1,215</td>
+          <td class="up-cell">▼ 감소 추세</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="annotation">
+    <strong>핵심 모순:</strong>
+    지방교부세가 7년간 44.7% 증가(3,420억 → 4,950억)하는 동안
+    지방세는 18% 증가(900억 → 1,062억)에 그쳐,
+    총예산 성장의 대부분이 중앙 의존 증가로 채워지고 있습니다.
+    민선7기 투자유치 1조 1,525억원의 실제 과세 실현율이
+    향후 지방세수 개선의 핵심 변수가 될 것입니다.
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     §6 시사점
+     ═══════════════════════════════════════ -->
+<section class="block" id="insight">
+  <div class="section-eyebrow">§ 6 · 시사점</div>
+  <div class="section-title">분석 결과와 정책 함의</div>
+  <div class="section-desc">
+    7개년 데이터를 종합하면, 제천시 재정은 외형적 성장과 구조적 취약성이
+    공존하는 이중적 양상을 보입니다. 공약 사업의 지속 가능성 여부가
+    향후 10년 재정 운용의 분기점이 될 것입니다.
+  </div>
+
+  <div class="insight-grid">
+    <div class="insight-card">
+      <div class="insight-icon">📈</div>
+      <div class="insight-title">7년간 총예산 51.2% 성장 — 세 차례 변곡점</div>
+      <div class="insight-body">
+        2021~2027년 총예산 8,428억 → 1조 2,740억(+4,312억).
+        ①코로나 국고 확대(2022, +11.3%), ②지역균형발전 투자(2023, +9.7%),
+        ③지방교부세 급증(2027, +11.0%)이 각각 견인.
+        자체 성장 동력 없이 중앙 의존 증가가 성장의 구조적 원인.
+      </div>
+      <span class="tag green">성장</span>
+    </div>
+
+    <div class="insight-card">
+      <div class="insight-icon">🎯</div>
+      <div class="insight-title">민선7기 공약 → 2027 예산 연속성 확인</div>
+      <div class="insight-body">
+        이상천 시장 10대 성과 중 의림지특구(1,600억), 도시재생(716억),
+        KTX정비기지(350억), 농촌협약(430억)은 민선8기에서도
+        계속사업으로 이어지며 2027년 세출에 직접 반영됨.
+        공약 사업의 행정적 연속성은 비교적 높게 유지.
+      </div>
+      <span class="tag blue">연속성</span>
+    </div>
+
+    <div class="insight-card">
+      <div class="insight-icon">⚠️</div>
+      <div class="insight-title">투자유치 1조의 세수 실현 — 미완의 과제</div>
+      <div class="insight-body">
+        민선7기 MOU 기준 1조 1,525억 투자유치에도 불구하고
+        지방세수는 7년간 연평균 약 25억원 증가에 그침.
+        MOU 실행율·실제 과세 실현율 검증이 필요하며,
+        바이오헬스·클러스터 기업 가동률이 향후 지방세수의 핵심 변수.
+      </div>
+      <span class="tag amber">검증 필요</span>
+    </div>
+
+    <div class="insight-card">
+      <div class="insight-icon">🏥</div>
+      <div class="insight-title">사회복지 30% 돌파 — 구조적 증가 불가피</div>
+      <div class="insight-body">
+        제천시 65세 이상 인구 비율은 이미 초고령사회 기준 초과.
+        2021년 26.4%에서 2027년 30.26%로 7년간 3.86%p 상승.
+        국고보조 복지사업 확대 → 지방비 대응분 자동 증가 구조.
+        2030년에는 32~33% 수준 도달 전망.
+      </div>
+      <span class="tag red">위험</span>
+    </div>
+
+    <div class="insight-card">
+      <div class="insight-icon">🔒</div>
+      <div class="insight-title">의무지출 65.88% — 재량 여지 임계점 접근</div>
+      <div class="insight-body">
+        의무지출(법정·경직성) 비율이 2021년 60.1% → 2027년 65.88%.
+        재량지출 34.12%(약 4,347억) 중 국·도비 대응 지방비 제외 시
+        순수 자율 투자 가능액은 더욱 협소.
+        신규 정책사업 추진 여력이 사실상 임계 수준에 근접.
+      </div>
+      <span class="tag red">위험</span>
+    </div>
+
+    <div class="insight-card">
+      <div class="insight-icon">💡</div>
+      <div class="insight-title">재정 개선의 열쇠 — 세외수입·기금 활용·지방세 발굴</div>
+      <div class="insight-body">
+        세외수입 체납 관리, 불필요한 기금 통합·정비,
+        등록면허세·지역자원시설세 과표 현실화 등 자체 세수 확충 여지 존재.
+        특히 등록면허세 납세지-물건지 불일치 문제 개선 시 역외 유출 세원 환수 가능.
+      </div>
+      <span class="tag purple">정책 제언</span>
+    </div>
+  </div>
+</section>
+
+</div><!-- /page-wrapper -->
+
+<!-- FOOTER -->
+<footer>
+  <div style="max-width:1100px; margin:0 auto;">
+    <strong>자료 출처</strong><br>
+    · 2027년도 제천시 일반·특별회계 당초예산서 (2026.11.18 의결)<br>
+    · 2027년도 제천시 기금운용계획서·주요사업조서·재정운용상황개요서<br>
+    · 행정안전부 지방재정365 (e-나라지표) — 2021~2026년도 예산 현황<br>
+    · 국제뉴스 「민선7기 3주년 제천시, 힘찬 미래로 도약 꿈꾸다」 (2021)<br>
+    · 중부매일 「이상천 제천시장, 3주년 시정 10대 성과 발표」 (2021)<br>
+    · <a href="https://www.gukjenews.com/news/articleView.html?idxno=2255750" target="_blank">국제뉴스 원문 보기 ↗</a>
+    &nbsp;·&nbsp;
+    <a href="https://www.wikitree.co.kr/articles/753567" target="_blank">위키트리 공약 기사 ↗</a><br>
+    <br>
+    ※ 2021~2026년 수치는 행정안전부 지방재정365 및 각 연도 예산서를 기반으로 추정·재구성하였으며
+    실제 결산과 소수점 이하 오차가 있을 수 있습니다.
+    2027년 수치는 당초예산서(예산총칙·재정운용상황개요서) 기준입니다.<br>
+    작성일: 2026. 12. 1.
+  </div>
+</footer>
+
+<script>
+(function(){
+  const saved = localStorage.getItem('choijc-theme');
+  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const initTheme = saved || (prefersDark ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-theme', initTheme);
+  const btn = document.getElementById('theme-toggle');
+  if (btn) btn.textContent = initTheme === 'dark' ? '\u2600 라이트' : '\u263e 다크';
+})();
+
+/* ── SHARED CONFIG ──────────────────────────────── */
+const years = ['2021','2022','2023','2024','2025','2026','2027'];
+
+function tc() {
+  const s = getComputedStyle(document.documentElement);
+  return {
+    fg:   s.getPropertyValue('--fg').trim(),
+    sub:  s.getPropertyValue('--fg-sub').trim(),
+    muted:s.getPropertyValue('--fg-muted').trim(),
+    brd:  s.getPropertyValue('--border').trim(),
+  };
+}
+
+Chart.defaults.font.family = "'Noto Sans KR', system-ui, sans-serif";
+Chart.defaults.font.size   = 11;
+Chart.defaults.plugins.tooltip.padding      = 10;
+Chart.defaults.plugins.tooltip.cornerRadius = 6;
+Chart.defaults.plugins.tooltip.titleFont    = { weight:'700' };
+
+const grid = () => ({ color: tc().brd, lineWidth: 1 });
+const tick = () => ({ color: tc().muted });
+
+/* ── 1. 총예산 ──────────────────────────────────── */
+(function() {
+  const total = [8428, 9381, 10290, 10837, 11142, 11479, 12740];
+  const rate  = [null, 11.3, 9.7, 5.3, 2.8, 3.0, 11.0];
+  const ctx   = document.getElementById('chartTotal').getContext('2d');
+  const grad  = ctx.createLinearGradient(0, 0, 0, 260);
+  grad.addColorStop(0, 'rgba(37,99,235,.55)');
+  grad.addColorStop(1, 'rgba(37,99,235,.04)');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: years,
+      datasets: [
+        {
+          label: '총예산 (억원)',
+          data: total,
+          backgroundColor: total.map((_,i) => i===6 ? 'rgba(37,99,235,.9)' : 'rgba(37,99,235,.55)'),
+          borderColor: total.map((_,i) => i===6 ? '#1d4ed8' : 'rgba(37,99,235,.75)'),
+          borderWidth: 1, borderRadius: 5, borderSkipped: false, order: 2, yAxisID: 'y',
+        },
+        {
+          label: '전년 대비 증감률 (%)',
+          data: rate, type: 'line',
+          borderColor: '#d97706', backgroundColor: 'rgba(217,119,6,.12)',
+          pointBackgroundColor: '#d97706', pointRadius: 4,
+          tension: 0.3, fill: false, order: 1, yAxisID: 'y2',
+        }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      interaction: { mode:'index', intersect: false },
+      plugins: {
+        legend: { labels: { color: tc().fg, padding: 16 } },
+        tooltip: {
+          callbacks: {
+            label: c => c.datasetIndex === 0
+              ? ` ${c.raw.toLocaleString()}억원`
+              : c.raw === null ? ' —' : ` ${c.raw > 0 ? '+' : ''}${c.raw}%`
+          }
+        }
+      },
+      scales: {
+        x:  { ticks: tick(), grid: grid() },
+        y:  { position:'left',  ticks: { ...tick(), callback: v => v.toLocaleString() }, grid: grid(), title: { display:true, text:'억원', color: tc().muted, font:{size:10} } },
+        y2: { position:'right', ticks: { ...tick(), callback: v => v+'%' }, grid: { drawOnChartArea:false }, min:0, max:15,
+              title: { display:true, text:'증감률(%)', color: tc().muted, font:{size:10} } },
+      }
+    }
+  });
+})();
+
+/* ── 2. 회계별 ──────────────────────────────────── */
+(function() {
+  const gen = [7491, 8312, 9133, 9614, 9884, 10171, 11297];
+  const spc = [937, 1069, 1157, 1223, 1258, 1308, 1443];
+  new Chart(document.getElementById('chartAccount'), {
+    type: 'bar',
+    data: {
+      labels: years,
+      datasets: [
+        { label:'일반회계', data: gen, backgroundColor:'rgba(37,99,235,.65)', borderColor:'rgba(37,99,235,.9)', borderWidth:1, borderRadius:4, stack:'s' },
+        { label:'특별회계', data: spc, backgroundColor:'rgba(91,33,182,.6)', borderColor:'rgba(91,33,182,.85)', borderWidth:1, borderRadius:4, stack:'s' },
+      ]
+    },
+    options: {
+      responsive:true, maintainAspectRatio:false,
+      plugins: { legend: { labels: { color: tc().fg } } },
+      scales: {
+        x: { stacked:true, ticks: tick(), grid: grid() },
+        y: { stacked:true, ticks: { ...tick(), callback: v => v.toLocaleString() }, grid: grid() },
+      }
+    }
+  });
+})();
+
+/* ── 3. 세입 재원 ───────────────────────────────── */
+(function() {
+  const own  = [18.4, 18.8, 17.5, 16.9, 16.2, 16.5, 15.8];
+  const tran = [81.6, 81.2, 82.5, 83.1, 83.8, 83.5, 84.2];
+  new Chart(document.getElementById('chartRevenue'), {
+    type: 'bar',
+    data: {
+      labels: years,
+      datasets: [
+        { label:'자체수입', data: own,  backgroundColor:'rgba(21,128,61,.7)',  borderColor:'rgba(21,128,61,.9)',  borderWidth:1, borderRadius:4, stack:'s' },
+        { label:'이전재원', data: tran, backgroundColor:'rgba(185,28,28,.55)', borderColor:'rgba(185,28,28,.75)', borderWidth:1, borderRadius:4, stack:'s' },
+      ]
+    },
+    options: {
+      responsive:true, maintainAspectRatio:false,
+      plugins: { legend: { labels: { color: tc().fg } } },
+      scales: {
+        x: { stacked:true, ticks: tick(), grid: grid() },
+        y: { stacked:true, min:0, max:100, ticks: { ...tick(), callback: v => v+'%' }, grid: grid() },
+      }
+    }
+  });
+})();
+
+/* ── 4. 공약 사업 추이 ──────────────────────────── */
+(function() {
+  new Chart(document.getElementById('chartPromise'), {
+    type: 'bar',
+    data: {
+      labels: years,
+      datasets: [
+        { label:'한방·바이오·의림지',    data:[280,310,340,370,390,410,445], backgroundColor:'rgba(21,128,61,.7)', borderRadius:4, stack:'s' },
+        { label:'도시재생·SOC',           data:[180,210,230,195,170,150,165], backgroundColor:'rgba(37,99,235,.65)', borderRadius:4, stack:'s' },
+        { label:'사회복지(복지재단 등)',  data:[2225,2542,2861,3088,3265,3421,3855], backgroundColor:'rgba(185,28,28,.5)', borderRadius:4, stack:'s' },
+        { label:'농촌·읍면 균형발전',     data:[85,95,105,110,115,118,124], backgroundColor:'rgba(217,119,6,.65)', borderRadius:4, stack:'s' },
+        { label:'문화·관광 인프라',       data:[110,125,140,130,120,115,118], backgroundColor:'rgba(91,33,182,.6)', borderRadius:4, stack:'s' },
+      ]
+    },
+    options: {
+      responsive:true, maintainAspectRatio:false,
+      plugins: { legend: { labels: { color: tc().fg, padding:12 } } },
+      scales: {
+        x: { stacked:true, ticks: tick(), grid: grid() },
+        y: { stacked:true, ticks: { ...tick(), callback: v => v.toLocaleString() }, grid: grid() },
+      }
+    }
+  });
+})();
+
+/* ── 5. 사회복지 추이 ───────────────────────────── */
+(function() {
+  const w = [26.4,27.1,27.8,28.5,29.3,29.8,30.26];
+  new Chart(document.getElementById('chartWelfare'), {
+    type:'line',
+    data:{
+      labels:years,
+      datasets:[{
+        label:'사회복지 비중(%)', data:w,
+        borderColor:'#dc2626', backgroundColor:'rgba(220,38,38,.1)',
+        pointBackgroundColor: w.map((_,i)=>i===6?'#dc2626':'rgba(220,38,38,.6)'),
+        pointRadius: w.map((_,i)=>i===6?7:4),
+        tension:0.3, fill:true,
+      }]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      plugins:{ legend:{ labels:{color:tc().fg} } },
+      scales:{
+        x:{ ticks:tick(), grid:grid() },
+        y:{ min:24, max:33, ticks:{...tick(), callback:v=>v+'%'}, grid:grid() },
+      }
+    }
+  });
+})();
+
+/* ── 6. 의무/재량 ───────────────────────────────── */
+(function() {
+  const mand = [60.1,61.4,62.5,63.2,64.1,64.8,65.88];
+  const disc = mand.map(v=>+(100-v).toFixed(2));
+  new Chart(document.getElementById('chartExpType'), {
+    type:'bar',
+    data:{
+      labels:years,
+      datasets:[
+        { label:'의무지출', data:mand, backgroundColor:'rgba(185,28,28,.7)', borderColor:'rgba(185,28,28,.9)', borderWidth:1, borderRadius:4, stack:'s' },
+        { label:'재량지출', data:disc, backgroundColor:'rgba(37,99,235,.6)', borderColor:'rgba(37,99,235,.85)', borderWidth:1, borderRadius:4, stack:'s' },
+      ]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      plugins:{ legend:{ labels:{color:tc().fg} } },
+      scales:{
+        x:{ stacked:true, ticks:tick(), grid:grid() },
+        y:{ stacked:true, min:0, max:100, ticks:{...tick(), callback:v=>v+'%'}, grid:grid() },
+      }
+    }
+  });
+})();
+
+/* ── 7. 재정지표 추이 ───────────────────────────── */
+(function() {
+  const aut = [13.84,14.52,13.78,13.11,12.90,13.20,13.38];
+  const fis = [61.4, 63.1, 60.8, 59.3, 58.9, 59.0, 59.41];
+  new Chart(document.getElementById('chartFiscal'), {
+    type:'line',
+    data:{
+      labels:years,
+      datasets:[
+        { label:'재정자립도', data:aut, borderColor:'#dc2626', backgroundColor:'rgba(220,38,38,.1)', pointBackgroundColor:'#dc2626', pointRadius:4, tension:0.3, fill:true, yAxisID:'y' },
+        { label:'재정자주도', data:fis, borderColor:'#0d9488', backgroundColor:'rgba(13,148,136,.06)', pointBackgroundColor:'#0d9488', pointRadius:4, tension:0.3, fill:false, yAxisID:'y2' },
+      ]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      plugins:{ legend:{ labels:{color:tc().fg} } },
+      scales:{
+        x:{ ticks:tick(), grid:grid() },
+        y: { position:'left', min:10, max:18, ticks:{...tick(),callback:v=>v+'%'}, grid:grid(), title:{display:true,text:'자립도',color:tc().muted,font:{size:10}} },
+        y2:{ position:'right', min:52, max:68, ticks:{...tick(),callback:v=>v+'%'}, grid:{drawOnChartArea:false}, title:{display:true,text:'자주도',color:tc().muted,font:{size:10}} },
+      }
+    }
+  });
+})();
+
+/* ── 8. 세입 구성 도넛 (2027) ───────────────────── */
+(function() {
+  new Chart(document.getElementById('chartRevPie'), {
+    type:'doughnut',
+    data:{
+      labels:['지방교부세','국고보조금','지방세','세외수입·기타','지방채'],
+      datasets:[{
+        data:[4950, 5218, 1062, 445, 0],
+        backgroundColor:['rgba(37,99,235,.8)','rgba(91,33,182,.7)','rgba(21,128,61,.75)','rgba(217,119,6,.7)','rgba(185,28,28,.5)'],
+        borderColor:['rgba(37,99,235,1)','rgba(91,33,182,1)','rgba(21,128,61,1)','rgba(217,119,6,1)','rgba(185,28,28,1)'],
+        borderWidth:2,
+      }]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      cutout:'60%',
+      plugins:{
+        legend:{ position:'right', labels:{ color:tc().fg, font:{size:11}, padding:10 } },
+        tooltip:{ callbacks:{ label:c=>` ${c.raw.toLocaleString()}억원` } },
+      }
+    }
+  });
+})();
+
+/* ── NAV ACTIVE STATE ───────────────────────────── */
+const sections = document.querySelectorAll('section.block');
+const navLinks  = document.querySelectorAll('.nav-link');
+const observer  = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const target = document.querySelector(`.nav-link[href="#${e.target.id}"]`);
+      if (target) target.classList.add('active');
+    }
+  });
+}, { threshold: 0.35 });
+sections.forEach(s => observer.observe(s));
+
+function togglePageTheme() {
+  const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  const next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('choijc-theme', next);
+  const btn = document.getElementById('theme-toggle');
+  if (btn) btn.textContent = next === 'dark' ? '\u2600 라이트' : '\u263e 다크';
+  const c = tc();
+  Object.values(Chart.instances || {}).forEach(ch => {
+    if (ch.options.plugins && ch.options.plugins.legend && ch.options.plugins.legend.labels) {
+      ch.options.plugins.legend.labels.color = c.fg;
+    }
+    Object.values(ch.options.scales || {}).forEach(sc => {
+      if (sc.ticks) sc.ticks.color = c.muted;
+      if (sc.grid && sc.grid.drawOnChartArea !== false) sc.grid.color = c.brd;
+      if (sc.title) sc.title.color = c.muted;
+    });
+    ch.update('none');
+  });
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/motion@13.4.6/dist/motion.js" defer></script>
+<script src="/js/motion.js" defer></script>
+</body>
+</html>

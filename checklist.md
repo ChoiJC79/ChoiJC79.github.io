@@ -1,3 +1,11 @@
+# 제천시 예산과 시정 7개년 분석 (`jecheon_budget_promise.html`) 등록·배포 (2026-12-01)
+
+범위: `jecheon_budget_promise.html`, `research.html`, `minseon9.html`, `c-side.html`, `sitemap.xml`, `publish.py`.
+
+- [x] `jecheon_budget_promise.html`에 OG 메타태그, 파비콘, 상단 `← 홈` 및 다크·라이트 테마 전환(Chart.js 색상 연동), 공통 모션 스크립트(`js/motion.js`) 추가
+- [x] `research.html`(데이터·대시보드), `minseon9.html`(상단 바로가기), `c-side.html`(제천 분석·대시보드), `sitemap.xml`, `publish.py` 연결
+- [x] 문법·차트 렌더링·오류 검증 후 커밋 및 `origin/main` 푸시 배포
+
 # 지식 탭(`jisikinside.html` · `badq.html`) 자동 갱신 복구 · 심층 요약 고도화 · 3D 옵시디언 맥락 그래프 (2026-11-30)
 
 범위: `~/jisik-auto/update.py`, `~/badq-auto/update.py`, `jisikinside.html`, `badq.html` (데스크탑 저장소 및 자동화 clone 동기화).
