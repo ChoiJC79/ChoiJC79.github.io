@@ -1789,6 +1789,30 @@ window.COUNCIL_DATA = {
   ],
   "videos": [
     {
+      "id": "7W_jZm81TMc",
+      "title": "2026년도 행정사무감사 자치행정위원회 8일차 (2026. 12.  2.)",
+      "session": "기타 의정활동·간담회",
+      "type": "자치행정위",
+      "date": "2026-12-02",
+      "transcriptLines": 0
+    },
+    {
+      "id": "Zt37HVqkcRM",
+      "title": "2026년도 행정사무감사 산업건설위원회 8일차 (2026. 12.  2.)",
+      "session": "기타 의정활동·간담회",
+      "type": "산업건설위",
+      "date": "2026-12-02",
+      "transcriptLines": 0
+    },
+    {
+      "id": "gDlz8BzivNU",
+      "title": "[시크한 인터뷰]김영중 의원 - 제천시 자립준비청년 지원에 관한 조례안(2026. 12. 1.)",
+      "session": "의원발의 조례 인터뷰 (시크한 인터뷰)",
+      "type": "조례 인터뷰",
+      "date": "2026-12-01",
+      "transcriptLines": 98
+    },
+    {
       "id": "B2u5GWWF3Yo",
       "title": "2026년도 행정사무감사 자치행정위원회 7일차 (2026. 12.  1.)",
       "session": "기타 의정활동·간담회",
@@ -1802,7 +1826,7 @@ window.COUNCIL_DATA = {
       "session": "기타 의정활동·간담회",
       "type": "산업건설위",
       "date": "2026-12-01",
-      "transcriptLines": 0
+      "transcriptLines": 4707
     },
     {
       "id": "K2SXV_h0Az0",
@@ -1810,7 +1834,7 @@ window.COUNCIL_DATA = {
       "session": "기타 의정활동·간담회",
       "type": "자치행정위",
       "date": "2026-11-30",
-      "transcriptLines": 0
+      "transcriptLines": 7138
     },
     {
       "id": "_aHFglKin8k",
@@ -1818,7 +1842,7 @@ window.COUNCIL_DATA = {
       "session": "기타 의정활동·간담회",
       "type": "산업건설위",
       "date": "2026-11-30",
-      "transcriptLines": 0
+      "transcriptLines": 4240
     },
     {
       "id": "zDAsWHEm-Ro",
