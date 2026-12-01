@@ -1,10 +1,11 @@
-# 제천시 예산과 시정 7개년 분석 (`jecheon_budget_promise.html`) 등록·배포 (2026-12-01)
+# 제천시 예산과 시정 7개년 분석 (`jecheon_budget_promise.html`) 등록·라운지 컨셉 개편 배포 (2026-12-01)
 
 범위: `jecheon_budget_promise.html`, `research.html`, `minseon9.html`, `c-side.html`, `sitemap.xml`, `publish.py`.
 
-- [x] `jecheon_budget_promise.html`에 OG 메타태그, 파비콘, 상단 `← 홈` 및 다크·라이트 테마 전환(Chart.js 색상 연동), 공통 모션 스크립트(`js/motion.js`) 추가
+- [x] `jecheon_budget_promise.html`에 OG 메타태그, 파비콘, 공통 모션 스크립트(`js/motion.js`) 적용 및 사이트 공통 헤더(`.site-header`)·모바일 탭바(`#mqb`) 연결
+- [x] 외부 남색·파란색 팔레트와 이모지 아이콘을 걷어내고 사이트 고유의 1979 라운지 컨셉(`css/theme.css` 밤의 방 · 낮의 방 토큰, Noto Serif KR 제목, IBM Plex Mono 고정폭 숫자, `01`~`08` 인덱스 배지, 라운지 톤 8개 Chart.js 차트)으로 전면 개편
 - [x] `research.html`(데이터·대시보드), `minseon9.html`(상단 바로가기), `c-side.html`(제천 분석·대시보드), `sitemap.xml`, `publish.py` 연결
-- [x] 문법·차트 렌더링·오류 검증 후 커밋 및 `origin/main` 푸시 배포
+- [x] 다크·라이트·모바일 화면 렌더링 및 차트·문법 검증 후 커밋 및 `origin/main` 푸시 배포
 
 # 지식 탭(`jisikinside.html` · `badq.html`) 자동 갱신 복구 · 심층 요약 고도화 · 3D 옵시디언 맥락 그래프 (2026-11-30)
 
