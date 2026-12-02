@@ -420,7 +420,7 @@
       n.degree = deg[n.id] || 0;
       n.baseR = n.kind === "hub"
         ? (9.5 + Math.sqrt(n.count) * 1.15)
-        : n.kind === "tag" ? (2.2 + Math.min(3.4, Math.sqrt(n.count) * 1.0))
+        : n.kind === "tag" ? (n.count < 2 ? 1.6 : 2.2 + Math.min(3.4, Math.sqrt(n.count) * 1.0))
         : (3.8 + n.viewRatio * 3.0 + Math.min(2.6, n.degree * 0.45));
     });
 
@@ -857,9 +857,9 @@
         var prio = 0;
         if (isTarget) prio = 100;
         else if (n.kind === "hub" && lit) prio = 80 + sp.depth;
-        else if (!focus && n.kind === "tag" && lit && (n.count >= 2 || cam.zoom * live.zoom >= 1.25) && sp.depth > 0.35) prio = 30 + n.count + sp.depth;
+        else if (!focus && n.kind === "tag" && lit && n.count >= 2 && sp.depth > 0.35) prio = 30 + n.count + sp.depth;
         else if (focus && activeSet && activeSet[n.id]) prio = 60 + sp.depth;
-        else if (!focus && lit && n.isNew && sp.depth > 0.42 && cam.zoom >= 0.8) prio = 40 + sp.depth;
+        else if (!focus && lit && n.kind === "video" && n.isNew && sp.depth > 0.42 && cam.zoom >= 0.8) prio = 40 + sp.depth;
         else if (!focus && lit && n.viewRatio > 0.78 && sp.depth > 0.5 && cam.zoom >= 0.9) prio = 20 + sp.depth;
 
         if (prio > 0) {
