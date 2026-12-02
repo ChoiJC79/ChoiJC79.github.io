@@ -177,6 +177,48 @@
       });
     });
 
+    // 태그(회의록 키워드)·소관 부서 노드: 성운을 촘촘하게 한다
+    function cleanDept(d) { return String(d || "").replace(/\s+/g, "").replace(/\(.*?\)/g, ""); }
+    function addLeaf(kind, key, label, color) {
+      var id = kind + ":" + key;
+      if (!nodeMap[id]) addNode({ id: id, kind: kind, label: label, shortLabel: label, color: color, count: 0, isNew: false,
+                                   issue: { label: label, kw: [key] } });
+      nodeMap[id].count++;
+      return id;
+    }
+    meetingNotes.forEach(function (mn) {
+      var nid = "mtg:" + mn.id;
+      var recent = isRecentDate(mn.date);
+      var tagIds = (mn.keywords || []).map(function (k) {
+        var tid = addLeaf("tag", k, "#" + k, "#c9a0dc");
+        if (recent) nodeMap[tid].hasRecent = true;
+        addEdge(nid, tid, "tag", 1.0, "#" + k + " 태그");
+        return tid;
+      });
+      // 같은 회의에 함께 나온 태그끼리 연결 (가까운 순서 2개까지)
+      tagIds.forEach(function (t, i) {
+        tagIds.slice(i + 1, i + 3).forEach(function (u) { addEdge(t, u, "tag_link", 0.6, "같은 회의에 함께 나온 태그"); });
+      });
+      (mn.departments || []).forEach(function (d) {
+        var dk = cleanDept(d);
+        if (!dk || dk.indexOf("의회사무국") >= 0 || dk.indexOf("미확인") >= 0) return;
+        addEdge(nid, addLeaf("dept", dk, dk, "#6fc2b0"), "dept", 1.2, dk + " 소관 회의");
+      });
+    });
+    // 질의응답: 의원 → 질의 받은 부서
+    var qaPairs = {};
+    (window.QA_DATA || []).forEach(function (q) {
+      var mid = byMemberName[q.member], dk = cleanDept(q.dept);
+      if (!mid || !dk || dk.indexOf("의회사무국") >= 0 || dk.indexOf("미확인") >= 0) return;
+      var key = mid + "|" + dk;
+      qaPairs[key] = (qaPairs[key] || 0) + 1;
+    });
+    Object.keys(qaPairs).forEach(function (key) {
+      var parts = key.split("|");
+      var did = addLeaf("dept", parts[1], parts[1], "#6fc2b0");
+      addEdge("mem:" + parts[0], did, "qa", Math.min(3, 0.8 + qaPairs[key] * 0.25), nodeMap["mem:" + parts[0]].label + " → " + parts[1] + " 질의 " + qaPairs[key] + "건");
+    });
+
     // 회의 ↔ 회의 옵시디언 백링크 산출 (공유 부서·공유 현안·공유 의원)
     meetingNotes.forEach(function (n) { backlinks[n.id] = []; });
     var pairScores = [];
@@ -253,6 +295,15 @@
         z: Math.sin(a1) * Math.cos(a2) * rad,
         vx: 0, vy: 0, vz: 0
       };
+    });
+
+    model.nodes.forEach(function (n) {
+      if (pos[n.id]) return;
+      var h = hashStr(n.id);
+      var rad = n.kind === "dept" ? 210 : 265;
+      var a1 = ((h & 0xfff) / 4096) * Math.PI * 2;
+      var a2 = (((h >>> 12) & 0xfff) / 4096 - 0.5) * 2.6;
+      pos[n.id] = { x: Math.cos(a1) * Math.cos(a2) * rad, y: Math.sin(a2) * rad * 0.85, z: Math.sin(a1) * Math.cos(a2) * rad, vx: 0, vy: 0, vz: 0 };
     });
 
     var N = model.nodes;
@@ -339,6 +390,10 @@
       n.degree = deg[n.id] || 0;
       if (n.kind === "member") {
         n.baseR = 7.2 + Math.min(3.4, Math.sqrt(n.degree) * 0.9);
+      } else if (n.kind === "tag") {
+        n.baseR = 2.2 + Math.min(3.2, Math.sqrt(n.count || 1) * 0.9);
+      } else if (n.kind === "dept") {
+        n.baseR = 3.4 + Math.min(3.6, Math.sqrt(n.degree || 1) * 0.6);
       } else if (n.kind === "issue") {
         n.baseR = 8.4 + Math.min(3.8, Math.sqrt(n.count || 1) * 0.95);
       } else {
@@ -347,7 +402,7 @@
     });
 
     var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var cam = { yaw: 0.38, pitch: 0.16, zoom: 1.0, panX: 0, panY: 0 };
+    var cam = { yaw: 0.38, pitch: 0.16, zoom: 0.86, panX: 0, panY: 0 };
     var autoSpin = !reduceMotion;
     // 자동 회전 중에만 더하는 움직임: 위아래 기울기 흔들림, 확대·축소 맥동(사용자 조작값 cam은 그대로 둔다)
     var live = { pitch: 0, zoom: 1 };
@@ -367,7 +422,7 @@
       canvas._w = w;
       canvas._h = h;
       canvas._dpr = dpr;
-      if (w < 580 && cam.zoom === 1.0) cam.zoom = 0.8;
+      if (w < 580 && cam.zoom === 0.86) cam.zoom = 0.7;
     }
     resizeCanvas();
     window.addEventListener("resize", resizeCanvas);
@@ -486,7 +541,7 @@
         return;
       }
 
-      if (node.kind === "issue") {
+      if (node.kind === "issue" || node.kind === "tag" || node.kind === "dept") {
         var cl = node.issue;
         var connEdges = model.edges.filter(function (e) { return e.source === node.id || e.target === node.id; });
         var connMtgs = [];
@@ -502,7 +557,7 @@
         insp.innerHTML =
           '<div class="kg-insp-top">' +
             '<div style="min-width:0;flex:1">' +
-              '<div class="kg-insp-kicker">핵심 현안 클러스터 · 관련 회의 ' + connMtgs.length + '편 · 관련 의원 ' + connMems.length + '명</div>' +
+              '<div class="kg-insp-kicker">' + ({ issue: "핵심 현안 클러스터", tag: "태그", dept: "소관 부서" })[node.kind] + ' · 관련 회의 ' + connMtgs.length + '편 · 관련 의원 ' + connMems.length + '명</div>' +
               '<h3 class="kg-insp-title">' + esc(cl.label) + '</h3>' +
               '<div class="kg-insp-guest">핵심 키워드: #' + esc(cl.kw.slice(0, 6).join(" #")) + '</div>' +
             '</div>' +
@@ -652,7 +707,7 @@
     if (zIn) zIn.addEventListener("click", function () { cam.zoom = Math.min(2.4, cam.zoom * 1.18); });
     if (zOut) zOut.addEventListener("click", function () { cam.zoom = Math.max(0.5, cam.zoom / 1.18); });
     if (zReset) zReset.addEventListener("click", function () {
-      cam.yaw = 0.38; cam.pitch = 0.16; cam.zoom = (stage.clientWidth < 580) ? 0.8 : 1.0;
+      cam.yaw = 0.38; cam.pitch = 0.16; cam.zoom = (stage.clientWidth < 580) ? 0.7 : 0.86;
       selectedId = null; renderInspector();
     });
 
@@ -717,6 +772,14 @@
           alpha = activeSet ? (isFocusedEdge ? 0.86 : 0.03) : (0.19 + 0.32 * avgD);
           lw = isFocusedEdge ? 1.85 : 1.05;
           colStr = "rgba(242,163,58," + alpha.toFixed(3) + ")";
+        } else if (e.type === "tag" || e.type === "tag_link") {
+          alpha = activeSet ? (isFocusedEdge ? 0.7 : 0.02) : (0.06 + 0.14 * avgD) * (e.type === "tag_link" ? 0.7 : 1);
+          lw = isFocusedEdge ? 1.2 : 0.6;
+          colStr = "rgba(201,160,220," + alpha.toFixed(3) + ")";
+        } else if (e.type === "dept" || e.type === "qa") {
+          alpha = activeSet ? (isFocusedEdge ? 0.75 : 0.02) : (0.07 + 0.16 * avgD);
+          lw = isFocusedEdge ? 1.4 : (e.type === "qa" ? 0.5 + e.weight * 0.25 : 0.7);
+          colStr = "rgba(111,194,176," + alpha.toFixed(3) + ")";
         } else if (e.type === "mtg_link") {
           alpha = activeSet ? (isFocusedEdge ? 0.82 : 0.03) : (0.16 + 0.28 * avgD);
           lw = isFocusedEdge ? 1.65 : 0.95;
@@ -739,7 +802,8 @@
         if (showPhoton) {
           var speed = e.type === "speaker" ? 0.00062 : 0.00045;
           var tProg = ((now * speed) + (idx * 0.37)) % 1;
-          var pCol = e.type === "speaker" ? "255,214,130" : (e.type === "mtg_link" ? "180,228,248" : "205,232,155");
+          var pCol = e.type === "speaker" ? "255,214,130" : (e.type === "mtg_link" ? "180,228,248"
+            : (e.type === "tag" || e.type === "tag_link" ? "232,200,245" : (e.type === "dept" || e.type === "qa" ? "170,236,220" : "205,232,155")));
           var base = isFocusedEdge ? 1 : 0.45 + 0.5 * avgD;
           var twinkle = 0.75 + 0.25 * Math.sin(now * 0.012 + idx * 1.7);
           var head = (isFocusedEdge ? 2.6 : 1.9) * twinkle;
@@ -821,6 +885,8 @@
         if (isTarget) prio = 100;
         else if (n.kind === "member" && lit) prio = 85 + sp.depth;
         else if (n.kind === "issue" && lit) prio = 78 + sp.depth;
+        else if (!focus && n.kind === "dept" && lit && sp.depth > 0.3) prio = 52 + sp.depth;
+        else if (!focus && n.kind === "tag" && lit && (n.count >= 2 || cam.zoom * live.zoom >= 1.25) && sp.depth > 0.35) prio = 40 + n.count + sp.depth;
         else if (focus && activeSet && activeSet[n.id]) prio = 65 + sp.depth;
         else if (!focus && lit && n.isNew && sp.depth > 0.38 && cam.zoom >= 0.78) prio = 48 + sp.depth;
 
