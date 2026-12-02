@@ -244,6 +244,29 @@
       edges.push({ source: v.id, target: "hub:" + v.category, type: "hub", score: 1, reason: v.category });
     });
 
+    // 키워드 태그 노드: 영상 → #태그, 같은 영상에 함께 나온 태그끼리 연결
+    videos.forEach(function (v) {
+      var tids = [];
+      (v.keywords || []).forEach(function (k) {
+        var key = normKw(k);
+        if (!key) return;
+        var tid = "tag:" + key;
+        if (!nodeMap[tid]) {
+          var tn = { id: tid, kind: "tag", label: "#" + k, shortLabel: "#" + k, category: v.category, color: "#c9a0dc", count: 0, isNew: false, vids: [] };
+          nodes.push(tn);
+          nodeMap[tid] = tn;
+        }
+        nodeMap[tid].count++;
+        nodeMap[tid].vids.push(v);
+        if (vMeta[v.id].isNew) nodeMap[tid].isNew = true;
+        edges.push({ source: v.id, target: tid, type: "tag", score: 1, reason: "#" + k });
+        tids.push(tid);
+      });
+      tids.forEach(function (t, i) {
+        tids.slice(i + 1, i + 3).forEach(function (u) { edges.push({ source: t, target: u, type: "tag_link", score: 0.6, reason: "함께 나온 태그" }); });
+      });
+    });
+
     Object.keys(backlinks).forEach(function (id) {
       backlinks[id].sort(function (a, b) { return b.score - a.score; });
     });
@@ -397,11 +420,14 @@
       n.degree = deg[n.id] || 0;
       n.baseR = n.kind === "hub"
         ? (9.5 + Math.sqrt(n.count) * 1.15)
+        : n.kind === "tag" ? (2.2 + Math.min(3.4, Math.sqrt(n.count) * 1.0))
         : (3.8 + n.viewRatio * 3.0 + Math.min(2.6, n.degree * 0.45));
     });
 
     var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var cam = { yaw: 0.35, pitch: 0.18, zoom: 1.0, panX: 0, panY: 0 };
+    var cam = { yaw: 0.35, pitch: 0.18, zoom: 0.86, panX: 0, panY: 0 };
+    // 자동 회전 중에만 더하는 움직임: 기울기 흔들림, 확대·축소 맥동(사용자 조작값 cam은 그대로 둔다)
+    var live = { pitch: 0, zoom: 1 };
     var autoSpin = !reduceMotion;
     var filterMode = "all"; // "all" | "new"
     var searchQuery = "";
@@ -422,7 +448,7 @@
       canvas._h = h;
       canvas._dpr = dpr;
       // 모바일 폭에서는 기본 줌을 살짝 줄여 전체 성운이 다 들어오게 한다
-      if (w < 560 && cam.zoom === 1.0) cam.zoom = 0.78;
+      if (w < 560 && cam.zoom === 0.86) cam.zoom = 0.7;
     }
     resizeCanvas();
     window.addEventListener("resize", resizeCanvas);
@@ -435,13 +461,13 @@
 
     function project3D(p, w, h) {
       var cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
-      var cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+      var cp = Math.cos(cam.pitch + live.pitch), sp = Math.sin(cam.pitch + live.pitch);
       var x1 = p.x * cy + p.z * sy;
       var z1 = -p.x * sy + p.z * cy;
       var y2 = p.y * cp - z1 * sp;
       var z2 = p.y * sp + z1 * cp;
       var fov = 780;
-      var sc = (fov / Math.max(160, fov - z2)) * cam.zoom;
+      var sc = (fov / Math.max(160, fov - z2)) * cam.zoom * live.zoom;
       return {
         x: w * 0.5 + cam.panX + x1 * sc,
         y: h * 0.5 + cam.panY + y2 * sc,
@@ -476,6 +502,23 @@
             catVids.map(function (v) {
               return '<button type="button" class="kg-link-card" data-focus-id="' + esc(v.id) + '">' +
                 '<span class="kg-link-why">' + esc(v.date ? v.date.slice(0, 4) + "." + v.date.slice(4, 6) + "." + v.date.slice(6) : "") + (v.sections ? " · 심층" : "") + '</span>' +
+                '<span class="kg-link-t">' + esc(v.title) + '</span>' +
+              '</button>';
+            }).join("") +
+          '</div>';
+        return;
+      }
+      if (node.kind === "tag") {
+        insp.innerHTML =
+          '<div class="kg-insp-top"><div>' +
+            '<div class="kg-insp-kicker">태그 · 관련 노트 ' + node.vids.length + '편</div>' +
+            '<h3 class="kg-insp-title">' + esc(node.label) + '</h3>' +
+          '</div></div>' +
+          '<div class="kg-insp-links-label" style="margin-top:0.75rem">이 태그가 붙은 노트</div>' +
+          '<div class="kg-insp-links">' +
+            node.vids.slice(0, 8).map(function (v) {
+              return '<button type="button" class="kg-link-card" data-focus-id="' + esc(v.id) + '">' +
+                '<span class="kg-link-why">' + esc(v.category || "") + '</span>' +
                 '<span class="kg-link-t">' + esc(v.title) + '</span>' +
               '</button>';
             }).join("") +
@@ -622,7 +665,7 @@
     if (zIn) zIn.addEventListener("click", function () { cam.zoom = Math.min(2.4, cam.zoom * 1.18); });
     if (zOut) zOut.addEventListener("click", function () { cam.zoom = Math.max(0.5, cam.zoom / 1.18); });
     if (zReset) zReset.addEventListener("click", function () {
-      cam.yaw = 0.35; cam.pitch = 0.18; cam.zoom = (stage.clientWidth < 560) ? 0.78 : 1.0;
+      cam.yaw = 0.35; cam.pitch = 0.18; cam.zoom = (stage.clientWidth < 560) ? 0.7 : 0.86;
       selectedId = null; renderInspector();
     });
 
@@ -675,6 +718,12 @@
             if (activeCategory && n.category === activeCategory) activeSet[n.id] = true;
             return;
           }
+          if (n.kind === "tag") {
+            var tq = !searchQuery || n.label.toLowerCase().indexOf(searchQuery) >= 0;
+            var tc = !activeCategory || n.vids.some(function (x) { return x.category === activeCategory; });
+            if (tq && tc && (searchQuery || activeCategory)) activeSet[n.id] = true;
+            return;
+          }
           var v = n.video;
           var catOk = !activeCategory || v.category === activeCategory;
           var qOk = !searchQuery || [v.title, v.guest, v.one_line].concat(v.keywords || []).join(" ").toLowerCase().indexOf(searchQuery) >= 0;
@@ -698,6 +747,10 @@
           alpha = activeSet ? (isFocusedEdge ? 0.28 : 0.025) : (0.04 + 0.08 * avgD);
           lw = 0.65;
           colStr = "rgba(216,201,176," + alpha.toFixed(3) + ")";
+        } else if (e.type === "tag" || e.type === "tag_link") {
+          alpha = activeSet ? (isFocusedEdge ? 0.72 : 0.02) : (0.06 + 0.15 * avgD) * (e.type === "tag_link" ? 0.7 : 1);
+          lw = isFocusedEdge ? 1.2 : 0.6;
+          colStr = "rgba(201,160,220," + alpha.toFixed(3) + ")";
         } else if (e.type === "speaker") {
           alpha = activeSet ? (isFocusedEdge ? 0.88 : 0.04) : (0.24 + 0.38 * avgD);
           lw = isFocusedEdge ? 1.9 : 1.25;
@@ -716,16 +769,27 @@
         ctx.stroke();
 
         // 반짝이는 광자 입자: 연사 연결선, 포커스 연결선, 주요 맥락선 위를 부드럽게 이동
-        var showPhoton = !reduceMotion && e.type !== "hub" && (isFocusedEdge || (!activeSet && (e.type === "speaker" || idx % 3 === 0)));
+        // 출발 → 도착 방향으로 흐르는 반짝이는 점. 꼬리가 뒤에 남아 방향이 보인다
+        var showPhoton = !reduceMotion && e.type !== "hub" && (isFocusedEdge || !activeSet);
         if (showPhoton) {
-          var speed = e.type === "speaker" ? 0.00042 : 0.00028;
-          var tProg = ((now * speed) + (idx * 0.17)) % 1;
-          var px = p1.x + (p2.x - p1.x) * tProg;
-          var py = p1.y + (p2.y - p1.y) * tProg;
-          var pCol = e.type === "speaker" ? "255,214,130" : "180,228,248";
-          ctx.fillStyle = "rgba(" + pCol + "," + (isFocusedEdge ? 0.95 : 0.65 * avgD + 0.2).toFixed(2) + ")";
+          var speed = e.type === "speaker" ? 0.00062 : 0.00045;
+          var tProg = ((now * speed) + (idx * 0.37)) % 1;
+          var pCol = e.type === "speaker" ? "255,214,130" : (e.type === "tag" || e.type === "tag_link" ? "232,200,245" : "180,228,248");
+          var base = isFocusedEdge ? 1 : 0.45 + 0.5 * avgD;
+          var twinkle = 0.75 + 0.25 * Math.sin(now * 0.012 + idx * 1.7);
+          var head = (isFocusedEdge ? 2.6 : 1.9) * twinkle;
+          for (var k = 4; k >= 0; k--) {
+            var tk = tProg - k * 0.028;
+            if (tk < 0) continue;
+            var fade = 1 - k / 5;
+            ctx.fillStyle = "rgba(" + pCol + "," + (base * fade * (k ? 0.55 : 1)).toFixed(3) + ")";
+            ctx.beginPath();
+            ctx.arc(p1.x + (p2.x - p1.x) * tk, p1.y + (p2.y - p1.y) * tk, head * (k ? 0.45 + 0.4 * fade : 1), 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.fillStyle = "rgba(" + pCol + "," + (base * 0.18 * twinkle).toFixed(3) + ")";
           ctx.beginPath();
-          ctx.arc(px, py, isFocusedEdge ? 2.2 : 1.5, 0, Math.PI * 2);
+          ctx.arc(p1.x + (p2.x - p1.x) * tProg, p1.y + (p2.y - p1.y) * tProg, head * 2.6, 0, Math.PI * 2);
           ctx.fill();
         }
       });
@@ -793,6 +857,7 @@
         var prio = 0;
         if (isTarget) prio = 100;
         else if (n.kind === "hub" && lit) prio = 80 + sp.depth;
+        else if (!focus && n.kind === "tag" && lit && (n.count >= 2 || cam.zoom * live.zoom >= 1.25) && sp.depth > 0.35) prio = 30 + n.count + sp.depth;
         else if (focus && activeSet && activeSet[n.id]) prio = 60 + sp.depth;
         else if (!focus && lit && n.isNew && sp.depth > 0.42 && cam.zoom >= 0.8) prio = 40 + sp.depth;
         else if (!focus && lit && n.viewRatio > 0.78 && sp.depth > 0.5 && cam.zoom >= 0.9) prio = 20 + sp.depth;
@@ -839,7 +904,13 @@
       lastTs = now;
       if (isVisible && !document.hidden) {
         if (autoSpin && !pointerInside && !drag) {
-          cam.yaw += dt * 0.00016;
+          var t = now / 1000;
+          cam.yaw += dt * 0.00036 * (0.75 + 0.45 * Math.sin(t * 0.37));
+          live.pitch = 0.22 * Math.sin(t * 0.29) + 0.06 * Math.sin(t * 0.83);
+          live.zoom = 1 + 0.14 * Math.sin(t * 0.51);
+        } else {
+          live.pitch *= 0.9;
+          live.zoom = 1 + (live.zoom - 1) * 0.9;
         }
         draw(now);
       }
