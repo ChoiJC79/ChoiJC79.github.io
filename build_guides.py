@@ -267,24 +267,39 @@ def page_shell(title, desc, url, body_html, extra_nav=""):
 """
 
 
+# 가이드 목록에 날짜순으로 함께 보여 줄 별도 페이지(로드맵·실무 가이드 등)
+EXTRA_CARDS = [
+    {"href": "/jecheon-ai-roadmap.html", "date": "2026-12-03", "tags": "AI·행정·로드맵",
+     "title": "제천형 AI 로드맵 2027~2030",
+     "excerpt": "전북AI 사례를 바탕으로 제천시가 자체 LLM과 업무·민원 AI를 단계별로 갖추는 계획. 부서별 시나리오 여덟 가지, 분기 일정, 예산, 장애 대비까지.",
+     "more": "로드맵 보기 →"},
+    {"href": "/practice.html", "date": "2026-11-20", "tags": "AI·실무·모음",
+     "title": "업무·연구에 바로 쓰는 AI 실무 가이드 20편",
+     "excerpt": "보고서·민원·논문·코딩·자동화까지, 지방행정 실무자가 정리한 생성형 AI 활용법. 분류별로 골라 복사 프롬프트를 바로 씁니다.",
+     "more": "실무 가이드 보기 →"},
+]
+
+
 def make_list_page(guides):
+    items = [dict(g, href=f'/guides/{g["slug"]}.html', more="가이드 읽기 →") for g in guides] + EXTRA_CARDS
+    items.sort(key=lambda g: g["date"], reverse=True)
     cards = []
-    for g in guides:
+    for g in items:
         tags = "".join(f'<span class="col-tag">{hl.escape(t)}</span>' for t in g["tags"].split("·") if t)
         cards.append(
-            f'<a class="col-card" href="/guides/{hl.escape(g["slug"])}.html">'
+            f'<a class="col-card" href="{hl.escape(g["href"])}">'
             f'<div class="col-meta"><span class="col-date">{hl.escape(g["date"])}</span>{tags}</div>'
             f'<h2 class="col-title">{hl.escape(g["title"])}</h2>'
             f'<p class="col-excerpt">{hl.escape(g["excerpt"] or g["title"])}</p>'
-            f'<span class="col-more">가이드 읽기 →</span></a>'
+            f'<span class="col-more">{g["more"]}</span></a>'
         )
-    last = guides[0]["date"] if guides else ""
+    last = items[0]["date"] if items else ""
     body = f"""
 <section class="hero">
   <div class="hero-label">AI Guides</div>
   <h1>이번 주 GitHub 트렌드,<br>클로드로 직접 써 보기</h1>
   <p>매주 트렌드에서 도구 하나를 골라, 복사해서 따라 할 수 있는 단계로 정리합니다.</p>
-  <div class="hero-meta">마지막 업데이트 · {hl.escape(last)} · <a href="/practice.html">업무·연구에 바로 쓰는 AI 실무 가이드 20편 →</a> · <a href="/jecheon-ai-roadmap.html">제천형 AI 로드맵(2027~2030) →</a></div>
+  <div class="hero-meta">마지막 업데이트 · {hl.escape(last)}</div>
 </section>
 <section class="col-list">
 {''.join(cards)}
