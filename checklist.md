@@ -1,3 +1,14 @@
+# 제천시의회 의정분석 (`council.html`) 줄간격·단락 여백 가독성 개편 및 모바일 표시 보완 (2026-12-03)
+
+범위: `council.html`, `css/knowledge-graph.css`, `js/council-obsidian.js` (클로드코드 3D 성운·태그·데이터 구조 100% 보존).
+
+- [x] 본문 기본 타이포그래피(`15px`, `line-height: 1.85`, `letter-spacing: -0.014em`, `word-break: keep-all`) 및 산문 문장 폭(`max-width: 74ch~78ch`) 적용으로 1,100px 전폭 줄 늘어짐 해소
+- [x] 심층 회의록 카드(`.mn-card`)·한줄 핵심 요약(`line-height: 1.92`)·화자 분리 대화록(`.mn-turn` `1.92`, 대화 간격 `1.25rem`, 턴 내부 간격 `0.85rem`)·분석 포인트(`1.82`) 줄간격 및 패딩 여유 확보
+- [x] 공통 3단 브리핑(`.v-brief-v` `1.85`) 및 부서·장별 심층 요약 리스트(`.v-sec .pts li` `14.6px`, `line-height: 1.95`, 항목 간격 `14px`, 부서 간격 `1.85rem`, `max-width: 74ch`) 가독성 개선 (`jisikinside.html`·`badq.html` 동시 적용)
+- [x] 부서별 질의응답(`.qa-card`, `.qa-sum-box`, `.qa-turn-line` `1.86`)·요구자료(`.req-row` `1.8`)·5단계 발언 해부도·인과 흐름도·의원 14명 프로파일 전 탭 줄간격 및 행간 통일
+- [x] 모바일·노트북 뷰포트에서 `js/motion.js`가 초장문 `<section>`/`<article>` 컨테이너를 `opacity: 0`으로 가리는 현상을 `<div role="region">` 전환으로 해결하고, 640px 이하 모바일 카드 헤더·화자 배지 세로 정렬 보완
+- [x] 다크(`밤의 방`)·라이트(`낮의 방`)·질의응답 탭·모바일 화면 렌더링 검증 후 커밋 및 `origin/main`·`~/council-auto/site` 동기화 푸시
+
 # 제천시 예산과 시정 7개년 분석 (`jecheon_budget_promise.html`) 등록·라운지 컨셉 개편 배포 (2026-12-01)
 
 범위: `jecheon_budget_promise.html`, `research.html`, `minseon9.html`, `c-side.html`, `sitemap.xml`, `publish.py`.

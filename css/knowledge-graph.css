@@ -201,7 +201,7 @@
 .kg-inspector {
   background: var(--surface);
   border-top: 1px solid var(--border);
-  padding: 1rem 1.2rem;
+  padding: 1.2rem 1.4rem;
   color: var(--text);
 }
 .kg-insp-empty {
@@ -210,7 +210,8 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 0.5rem;
-  font-size: 13px;
+  font-size: 13.5px;
+  line-height: 1.75;
   color: var(--muted);
 }
 .kg-insp-top {
@@ -259,28 +260,30 @@
   text-decoration: none;
 }
 .kg-insp-one {
-  font-size: 14px;
+  font-size: 14.5px;
   color: var(--text);
-  margin: 0.55rem 0 0.75rem;
-  line-height: 1.65;
+  margin: 0.65rem 0 0.9rem;
+  line-height: 1.85;
+  max-width: 78ch;
+  word-break: keep-all;
 }
 .kg-insp-links-label {
   font-family: var(--mono, monospace);
   font-size: 11px;
   color: var(--muted);
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.55rem;
   letter-spacing: 0.04em;
 }
 .kg-insp-links {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 0.45rem;
+  gap: 0.55rem;
 }
 .kg-link-card {
   display: flex;
   flex-direction: column;
-  gap: 0.18rem;
-  padding: 0.55rem 0.7rem;
+  gap: 0.28rem;
+  padding: 0.65rem 0.8rem;
   border: 1px solid var(--hair2, var(--border));
   border-radius: 6px;
   background: var(--bg);
@@ -298,10 +301,10 @@
 }
 .kg-link-why.topic { color: var(--lake); }
 .kg-link-t {
-  font-size: 13px;
+  font-size: 13.2px;
   font-weight: 500;
   color: var(--text);
-  line-height: 1.4;
+  line-height: 1.55;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -330,31 +333,31 @@
 .v-brief {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.65rem;
-  margin: 12px 0 0;
-  padding: 12px 14px;
+  gap: 1.15rem;
+  margin: 16px 0 0;
+  padding: 16px 18px;
   background: color-mix(in srgb, var(--surface) 75%, var(--bg));
   border: 1px solid var(--hair2, var(--border));
   border-radius: 6px;
 }
 @media (max-width: 720px) {
-  .v-brief { grid-template-columns: 1fr; gap: 0.55rem; }
+  .v-brief { grid-template-columns: 1fr; gap: 0.9rem; padding: 14px 15px; }
 }
 .v-brief-col {
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 0.42rem;
   min-width: 0;
 }
 @media (min-width: 721px) {
   .v-brief-col + .v-brief-col {
     border-left: 1px solid var(--hair, var(--border));
-    padding-left: 0.65rem;
+    padding-left: 1.15rem;
   }
 }
 .v-brief-k {
   font-family: var(--mono, monospace);
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 600;
   color: var(--amber);
   letter-spacing: 0.04em;
@@ -362,8 +365,10 @@
 .v-brief-col:nth-child(2) .v-brief-k { color: var(--lake); }
 .v-brief-col:nth-child(3) .v-brief-k { color: var(--green); }
 .v-brief-v {
-  font-size: 13.5px;
-  line-height: 1.6;
+  font-size: 14.2px;
+  line-height: 1.85;
+  letter-spacing: -0.012em;
+  word-break: keep-all;
   color: var(--text);
 }
 
@@ -371,31 +376,32 @@
 .v-metrics {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
-  margin: 10px 0 2px;
+  gap: 0.55rem;
+  margin: 14px 0 4px;
 }
 .v-metric {
   display: inline-flex;
   align-items: baseline;
-  gap: 0.4rem;
-  padding: 4px 10px;
+  gap: 0.45rem;
+  padding: 6px 12px;
   border: 1px solid var(--hair2, var(--border));
   border-radius: 4px;
   background: var(--surface);
-  font-size: 12.5px;
+  font-size: 13px;
+  line-height: 1.5;
   font-variant-numeric: tabular-nums;
 }
-.v-metric span { color: var(--muted); font-size: 11.5px; }
+.v-metric span { color: var(--muted); font-size: 11.8px; }
 .v-metric b { color: var(--text); font-weight: 600; }
 
 /* 장별 심층 섹션 */
 .v-sections {
   display: grid;
-  gap: 14px;
-  margin-top: 12px;
+  gap: 1.85rem;
+  margin-top: 18px;
 }
 .v-sec {
-  padding-left: 12px;
+  padding: 3px 0 3px 16px;
   border-left: 2px solid var(--hair2, var(--border));
 }
 .v-sec:hover {
@@ -404,10 +410,11 @@
 .v-sec-head {
   display: flex;
   align-items: baseline;
-  gap: 0.45rem;
-  margin: 0 0 6px;
+  gap: 0.5rem;
+  margin: 0 0 12px;
   font-family: var(--serif);
-  font-size: 15.5px;
+  font-size: 16.2px;
+  line-height: 1.5;
   font-weight: 700;
   color: var(--text);
 }
@@ -419,11 +426,18 @@
 }
 .v-sec .pts {
   margin: 0;
-  padding-left: 1.15em;
+  padding-left: 1.25em;
 }
 .v-sec .pts li {
-  margin-bottom: 6px;
-  line-height: 1.72;
+  margin-bottom: 14px;
+  font-size: 14.6px;
+  line-height: 1.95;
+  letter-spacing: -0.012em;
+  word-break: keep-all;
+  max-width: 74ch;
+}
+.v-sec .pts li:last-child {
+  margin-bottom: 0;
 }
 
 /* 키워드 클릭 필터 버튼화 */

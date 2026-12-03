@@ -1050,7 +1050,7 @@
     var depts = (mn.departments || []).slice(0, 8);
     var members = mn.members || [];
 
-    return '<article class="mn-card" id="mtg-' + esc(mn.id) + '">' +
+    return '<div class="mn-card" id="mtg-' + esc(mn.id) + '">' +
       '<div class="mn-head">' +
         '<div style="min-width:0;flex:1">' +
           '<div class="mn-meta">' +
@@ -1078,7 +1078,7 @@
       dlgHtml +
       agendasHtml +
       blHtml +
-    '</article>';
+    '</div>';
   }
 
   window.CouncilObsidian = {
