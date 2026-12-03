@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>건설업 등록기준 한눈에</title>
+<meta name="description" content="건설산업기본법 시행령 별표2(건설업 등록기준)와 건설업관리규정 별지5(관련종목 기술자격 범위)를 업종별로 정리하고 제도 변천과 실무 시사점을 덧붙인 요약.">
+<meta property="og:title" content="건설업 등록기준 한눈에 | 최승환">
+<meta property="og:description" content="시행령 별표2 등록기준과 건설업관리규정 별지5 관련종목 자격을 종합 5개·전문 14개 업종별로 정리했습니다.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://choijc79.github.io/construction_registration.html">
+<meta property="og:site_name" content="최승환 · Jecheon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 실무 해설서 — 차분하고 정확하게, 결론 먼저
+   IDEA: 건설업 등록증 심사표처럼 행동하는 페이지(요건 3개 + 관련자격 범위표)
+   PICTURE: 등록 = 기술능력 + 자본금 + 시설·장비 도식, 별지5가 기술능력에 꽂히는 구조
+   COLOUR and TYPE: 흰 바탕·검정 잉크·콘크리트 회색 면·안전 노랑 한 곳 / Hanken Grotesk + Noto Sans KR
+   LAYOUT: 결론 → 도식 → 종합 표 → 전문 14업종 선택형 카드 → 비고 → 조사 내용 → 시사점 */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#ececea);--mute:light-dark(#5b5b57,#a9a9a4);--con:light-dark(#d8d8d4,#2c2c2a);--con2:light-dark(#efefec,#232322);--y:#ffe600;--line:light-dark(#c9c9c4,#3b3b38)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Hanken Grotesk","Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.12;margin:0 0 14px;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.2;margin:0 0 18px;font-weight:800;text-wrap:balance}
+h3{font-size:17px;margin:0 0 8px}
+p{margin:0 0 12px;max-width:70ch}
+.lead{font-size:17px;color:var(--mute)}
+.src{font-size:13px;color:var(--mute)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:22px}
+.kpis div{background:var(--bg);padding:14px}
+.kpis b{display:block;font-size:clamp(22px,3vw,30px);line-height:1.1;white-space:nowrap}
+.kpis span{font-size:13px;color:var(--mute)}
+.fig{position:relative;min-height:360px;background:var(--con2)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.grey{background:var(--con2)}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:6px max(5vw,16px)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:10px 12px;border-radius:4px}
+.nav a:hover,.nav a:focus-visible{background:var(--con)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:500}
+td.n{text-align:right;white-space:nowrap}
+.pick{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
+.pick button{font:inherit;font-size:14px;min-height:44px;padding:8px 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px;cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pick button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.card{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;background:var(--bg);border:1px solid var(--line);padding:clamp(16px,2.4vw,28px)}
+.card h3{font-size:22px}
+.tag{display:inline-block;font-size:13px;padding:2px 8px;background:var(--con);border-radius:3px;margin:0 6px 6px 0}
+.tag.hi{background:var(--y);color:#111}
+.req li{margin-bottom:8px}
+.cap{font-size:28px;font-weight:800;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.box{border-top:3px solid var(--ink);padding-top:12px}
+.note{background:var(--y);color:#111;padding:14px 16px;margin-top:18px;max-width:none}
+ol.tl{list-style:none;padding:0;margin:0}
+ol.tl li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+ol.tl b{white-space:nowrap}
+a{color:inherit}
+.scroll{overflow-x:auto}
+@media(max-width:860px){.hero,.card{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid2{grid-template-columns:minmax(0,1fr)}ol.tl li{grid-template-columns:minmax(0,1fr);gap:2px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-size:12px}.stack td:empty{display:none}.fig{min-height:300px}}
+@media(prefers-reduced-motion:no-preference){.card{animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap hero">
+<div>
+<p class="src"><a href="/research.html">← 연구·자료</a> · 건설산업기본법 시행령 [별표 2] (개정 2025.10.1) · 건설업관리규정 [별지 5]</p>
+<h1>건설업 등록은 “사람·돈·장비” 세 가지 심사표다</h1>
+<p class="lead">별표 2는 업종별로 기술인 몇 명, 자본금 얼마, 어떤 장비가 필요한지를 정하고, 별지 5는 그 기술인 요건 중 “관련 종목 기술자격취득자”가 구체적으로 어떤 자격증인지를 업종별로 정한 위임 기준표다.</p>
+<div class="kpis">
+<div><b>5개</b><span>종합공사 업종</span></div>
+<div><b>14개</b><span>전문공사 대업종</span></div>
+<div><b>1.5억</b><span>전문업종 대부분 최저자본금</span></div>
+<div><b>3.5~8.5억</b><span>종합업종 법인 자본금</span></div>
+</div>
+</div>
+<div class="fig" id="fig" role="img" aria-label="건설업 등록요건 구조도: 기술능력, 자본금, 시설·장비가 합쳐져 등록되며 별지5가 기술능력의 관련종목 범위를 정함"><svg id="sv"></svg></div>
+</div>
+</header>
+
+<nav class="nav" aria-label="목차">
+<a href="#s1">두 문서의 관계</a><a href="#s2">종합공사 5개 업종</a><a href="#s3">전문공사 14개 업종</a><a href="#s4">비고 핵심</a><a href="#s5">제도 변천</a><a href="#s6">실무 시사점</a>
+</nav>
+
+<section class="band" id="s1">
+<div class="wrap">
+<h2>두 문서는 “본표”와 “세부 자격표”로 맞물린다</h2>
+<div class="grid2">
+<div class="box"><h3>① 시행령 별표 2 — 건설업의 등록기준(제13조 관련)</h3>
+<p>종합공사 5개 업종과 전문공사 14개 업종(업무분야별)에 대해 기술능력·자본금·시설·장비를 정한다. 전문업종 대부분은 “건설기술인 또는 관련 종목 기술자격취득자 중 2명 이상”이라는 구조로 되어 있다.</p></div>
+<div class="box"><h3>② 건설업관리규정 별지 5 — 관련종목 기술자격취득자의 범위</h3>
+<p>별표 2 비고 1 나목(“관련 종목의 기술자격취득자의 범위는 국토교통부장관이 정하는 바에 따른다”)의 위임에 따라, 14개 전문업종별로 인정되는 국가기술자격을 분야(기계·토목·건축 등) × 등급(기술사~기능사보)으로 나열한다.</p></div>
+</div>
+<p class="note"><b>읽는 법.</b> 예컨대 상·하수도설비공사업은 “기계·토목 분야 초급 이상 건설기술인 <u>또는</u> 관련 종목 자격취득자 중 2명 이상”이면 기술능력을 충족한다. 이때 배관기능사, 굴착기운전기능사, 용접기능사, 토목산업기사 등이 “관련 종목”에 해당하는지는 별지 5의 상·하수도 표로 판단한다.</p>
+</div>
+</section>
+
+<section class="band grey" id="s2">
+<div class="wrap">
+<h2>종합공사 5개 업종: 기사·중급 이상 2명을 포함한 기술인 4~12명</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>업종</th><th>기술능력</th><th>법인 자본금</th><th>개인 자본금</th></tr></thead>
+<tbody id="gen"></tbody>
+</table>
+</div>
+<p class="src" style="margin-top:12px">토목·건축·토목건축공사업의 초급 기술인(기사·중급 이상 제외) 중 1명은 기계 또는 안전관리 분야 초급 이상 기술인으로 갈음 가능(비고 1 라목).</p>
+</div>
+</section>
+
+<section class="band" id="s3">
+<div class="wrap">
+<h2>전문공사 14개 업종: 업종을 고르면 요건과 관련 자격이 함께 보인다</h2>
+<div class="pick" id="pick" role="group" aria-label="전문업종 선택"></div>
+<div id="out"></div>
+<p class="src" style="margin-top:12px">관련 종목은 별지 5의 대표 자격만 추려 적었다. 등급별 전체 목록은 원문 표로 확인해야 한다. 2023.12.31.까지 유효했던 시설물유지관리업(거목, 토목·건축 초급 4명·비파괴 장비·법인 2억)은 업종 전환 기한 경과로 표에서 제외했다.</p>
+</div>
+</section>
+
+<section class="band grey" id="s4">
+<div class="wrap">
+<h2>비고에서 놓치기 쉬운 여섯 가지</h2>
+<div class="grid2" id="notes"></div>
+</div>
+</section>
+
+<section class="band" id="s5">
+<div class="wrap">
+<h2>제도 변천: 28개 전문업종이 14개 대업종과 주력분야로 바뀌었다</h2>
+<ol class="tl" id="tl"></ol>
+<p class="src" style="margin-top:12px">출처: 국토교통부 발표 보도(머니투데이방송·데일리안·이투데이, 2020~2021), 대륜 법령 뉴스레터, 국가법령정보센터, 국민참여입법센터.</p>
+</div>
+</section>
+
+<section class="band grey" id="s6">
+<div class="wrap">
+<h2>실무 시사점</h2>
+<div class="grid2" id="imp"></div>
+</div>
+</section>
+
+<footer class="band"><div class="wrap"><p class="src">원문: 건설산업기본법 시행령 [별표 2] 〈개정 2025.10.1.〉, 건설업관리규정 [별지 5]. 본 요약은 이해를 돕기 위한 정리이며, 등록·처분 판단은 최신 원문(국가법령정보센터)을 기준으로 해야 한다.</p></div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const gen=[
+["토목공사업","토목 분야 초급 이상 6명(토목기사 또는 토목 중급 이상 2명 포함)","5억원","10억원"],
+["건축공사업","건축 분야 초급 이상 5명(건축기사 또는 건축 중급 이상 2명 포함)","3.5억원","7억원"],
+["토목건축공사업","초급 이상 11명: 토목 5명(기사·중급 2명 포함) + 건축 5명(기사·중급 2명 포함)","8.5억원","17억원"],
+["산업·환경설비공사업","초급 이상 건설기술인 또는 11개 분야 산업기사 이상 12명(기사 이상·중급 이상 6명 포함)","8.5억원","17억원"],
+["조경공사업","조경 초급 이상 4명(조경기사·중급 2명 포함) + 토목 초급 1명 + 건축 초급 1명","5억원","10억원"]];
+document.getElementById('gen').innerHTML=gen.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td class="n">${esc(r[2])}</td><td class="n">${esc(r[3])}</td></tr>`).join('');
+
+const sp=[
+{n:"지반조성·포장",f:["토공","포장","보링·그라우팅·파일"],r:["토공: 토목·광업(화약류관리) 초급 이상 또는 관련 자격자 중 2명","포장: 토목 초급 이상 1명 + 관련 자격자 2명","보링·그라우팅·파일: 토목 초급, 응용지질기사·지질및지반기술사, 관련 자격자 중 2명"],e:"없음",c:"1.5억원",q:"굴착기·로더·롤러·불도저·아스팔트피니셔 운전기능사, 토목기사·산업기사, 건설재료시험, 측량, 콘크리트·포장기능사, 화약류관리, 지하수, 지적"},
+{n:"실내건축",f:["실내건축공사"],r:["건축 초급 이상 또는 관련 자격자 중 2명"],e:"없음",c:"1.5억원",q:"실내건축기사·산업기사·기능사, 건축도장, 건축목공, 도배, 유리시공, 목재창호, 가구제작, 용접",k:"건축 분야 기능장 보유 시 자본금 1/2 감경"},
+{n:"금속·창호·지붕·건축물조립",f:["금속구조물·창호·온실","지붕판금·건축물조립"],r:["각 분야: 기계·토목·건축 초급 이상 또는 관련 자격자 중 2명"],e:"없음",c:"1.5억원",q:"판금제관, 금형, 기계가공, 용접, 금속재료, 전기·전기공사, 신재생에너지(태양광), 방수·조적·유리시공, 금속재창호·플라스틱창호",k:"건축 분야 기능장 보유 시 자본금 1/2 감경"},
+{n:"도장·습식·방수·석",f:["도장","습식·방수","석공"],r:["각 분야: 토목·건축 초급 이상 또는 관련 자격자 중 2명"],e:"없음",c:"1.5억원",q:"건축도장·금속도장·광고도장, 도배, 미장, 방수, 조적, 타일, 석공, 축로, 화학분석, 지게차·굴착기 운전",k:"건축 분야 기능장 보유 시 자본금 1/2 감경"},
+{n:"조경식재·시설물",f:["조경식재","조경시설물설치"],r:["각 분야: 조경 초급 이상 또는 관련 자격자 중 2명"],e:"없음",c:"1.5억원",q:"조경기사·산업기사·기능사, 산림, 종자, 시설원예, 식물보호, 화훼·과수재배, 석공, 목공예·석공예"},
+{n:"철근·콘크리트",f:["철근·콘크리트공사"],r:["토목·건축 초급 이상 또는 관련 자격자 중 2명"],e:"없음",c:"1.5억원",q:"철근기능사, 거푸집, 콘크리트, 건설재료시험, 방수, 비계, 포장, 용접, 토목·건축기사"},
+{n:"구조물해체·비계",f:["구조물해체·비계공사"],r:["토목·건축·광업(화약류관리) 초급 이상 또는 관련 자격자 중 2명"],e:"없음",c:"1.5억원",q:"비계, 철근, 거푸집, 굴착기·기중기·천장크레인·천공기 운전, 위험물, 화약류관리·화약취급, 용접"},
+{n:"상·하수도설비",f:["상하수도설비공사"],r:["기계·토목 초급 이상 또는 관련 자격자 중 2명"],e:"없음",c:"1.5억원",q:"배관기능장·산업기사·기능사(건축배관·공업배관), 굴착기운전, 판금제관, 용접, 토목기사·산업기사, 건설재료시험, 측량, 콘크리트, 거푸집, 화약류관리",hi:true},
+{n:"철도·궤도",f:["철도·궤도공사"],r:["토목 초급 이상 2명(토목기사·철도토목기사·토목 중급 1명 포함)","기계 초급 이상 1명","관련 자격자 2명(용접·특수용접기능사 1명 포함)"],e:"운반궤도차(견인력 25t↑) 1, 트롤리(10t↑) 4, 타이탬퍼 2, 레일 특수용접설비 1조, 양로기 1",c:"법인 1.5억 / 개인 3억",q:"철도토목기사·산업기사, 보선기능사, 판금제관, 용접, 신재생에너지(태양광), 측량"},
+{n:"철강구조물",f:["철강구조물공사"],r:["기계·토목·건축 초급 이상 또는 관련 자격자 중 4명"],e:"없음",c:"법인 1.5억 / 개인 3억",q:"판금제관·철골구조물, 용접, 기계설계·가공, 금속재료, 기중기운전, 금속도장, 건축·토목기사"},
+{n:"수중·준설",f:["수중공사","준설공사"],r:["수중: 잠수기능장·산업기사·기능사 1명 + 기계·토목 초급 또는 관련 자격자 1명","준설: 토목 초급 3명(토목기사·중급 1 포함) + 기계 초급 2명(건설기계설비기사·중급 1 포함)"],e:"수중: 표면공급식 잠수설비 2세트, 스쿠버 5세트 / 준설: 준설선 2종 이상, 예선(200마력↑) 1척, 앵커바지 1척",c:"1.5억원",q:"잠수, 준설선·기중기 운전, 항로표지, 시추, 지하수, 화약류관리 — 준설공사는 관련 기능계 자격자 없음"},
+{n:"승강기·삭도",f:["승강기설치공사","삭도설치공사"],r:["승강기: 관련 자격자 2명","삭도: 기계·토목·안전관리 초급 각 1명 + 관련 자격자 2명"],e:"삭도: 기중기(50t↑) 1, 전기용접기(30KVA↑) 1, 동력윈치 1, 발전기 1",c:"1.5억원",q:"승강기기능사·산업기사·기사, 전기·전기공사, 전자, 계측제어, 기계가공·정비, 판금제관, 용접, 철도토목"},
+{n:"기계설비·가스",f:["기계설비공사","가스시설공사(제1종)"],r:["기계설비: 기계·건축 초급 또는 관련 자격자 2명(기계 초급 또는 기계설비법 자격자 1명 포함)","가스 1종: 가스산업기사↑+실무 5년 1명, 토목 초급·용접산업기사·가스기능사 1명, 용접·배관기능사 또는 교육이수자 1명"],e:"가스 1종: 기밀·내압시험설비, 자기압력기록계, 가스누출검지기, 공기호흡기, 전류계·절연저항측정기, 각종 측정기·압력계·온도계",c:"1.5억원",q:"배관, 공조냉동기계, 건설기계설비, 에너지관리, 가스, 용접, 전기, 온수온돌, 소음진동 — 가스시설(1종)은 관련 기능계 자격자 없음"},
+{n:"가스·난방",f:["가스시설 2종","가스시설 3종","난방 1·2·3종"],r:["가스 2종: 가스기능사↑+시공자양성교육 등 1명","가스 3종: 가스·온수온돌기능사+온수보일러시공 교육 등 1명","난방 1종: 관련 자격자·초급 기술인·실무 3년+교육 중 2명 / 2종: 1종 요건자 1명 / 3종: 금속·기계·에너지관리기사 등 1명"],e:"가스: 기밀시험설비·자기압력기록계·가스누출검지기 / 난방 1·2종: 수압시험기 1 / 3종: 가스분석기·광고온계·온도측정기 등",c:"1.5억원",q:"배관, 공조냉동기계, 건설기계설비, 온수온돌·구들온돌, 에너지관리, 전기, 가스 — 가스시설(2·3종)은 관련 기능계 자격자 없음"}
+];
+const pick=document.getElementById('pick'),out=document.getElementById('out');
+pick.innerHTML=sp.map((s,i)=>`<button type="button" id="b${i}" data-i="${i}" aria-pressed="false">${esc(s.n)}</button>`).join('');
+const show=i=>{const s=sp[i];
+ pick.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));
+ out.innerHTML=`<article class="card"><div><h3>${esc(s.n)}공사업</h3><div>${s.f.map(f=>`<span class="tag${s.hi?' hi':''}">${esc(f)}</span>`).join('')}</div>
+ <h3 style="margin-top:14px">기술능력</h3><ul class="req">${s.r.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
+ <h3>시설·장비</h3><p>${esc(s.e)}</p></div>
+ <div><span class="src">최저 자본금</span><div class="cap">${esc(s.c)}</div>${s.k?`<p class="src">${esc(s.k)}</p>`:''}
+ <h3 style="margin-top:16px">별지 5 대표 관련 종목</h3><p>${esc(s.q)}</p>
+ ${s.hi?'<p class="note" style="margin-top:8px">상수도 관로·배수지 등 수도시설 공사 발주 시, 전문업체의 기술능력은 기계·토목 기술인 또는 배관·굴착·용접 계열 자격자 2명으로 충족된다는 점이 적격 확인의 출발점이다.</p>':''}</div></article>`;};
+pick.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+show(7);
+
+const notes=[
+["상시 근무 원칙","기술인은 상시 근무자여야 하고, 자격정지자·업무정지 처분 기술인은 제외된다(비고 1 가목). 심사는 고용보험 가입자료로 확인한다."],
+["관련 자격의 대체 인정","직업능력개발훈련시설의 6개월 이상 관련 직업훈련 수료자, 또는 관련 공사 실무 3년 이상으로 국토부 지정 협회가 인정한 사람으로 갈음할 수 있다(비고 1 다목)."],
+["하·폐수처리수 재이용시설 특례","토목·토목건축공사업자가 재이용시설을 시공할 때 공동 활용 토목기사 1명은 이미 갖춘 것으로 본다(비고 1 마목)."],
+["장비는 자기소유·검사필","장비는 자기 명의 등록 장비여야 하고 형식승인·검사를 마쳐야 한다. 다만 난방공사(제3종)는 임차 장비로 갈음 가능하다(비고 2)."],
+["자본금은 실질자본","총자산−총부채(실질자본)가 등록 자본금보다 작으면 실질자본을 자본금으로 본다(비고 3 나목). 주식회사 외 법인은 출자금 기준."],
+["기능장 자본금 감경","실내건축, 금속·창호·지붕·건축물조립, 도장·습식·방수·석공사업은 건축 분야 기능장 보유 시 최저자본금 1/2 감경(비고 3 다목)."]];
+document.getElementById('notes').innerHTML=notes.map(n=>`<div class="box"><h3>${esc(n[0])}</h3><p>${esc(n[1])}</p></div>`).join('');
+
+const tl=[
+["2018","종합·전문 간 업역 규제 폐지를 담은 건설산업기본법 개정(40여 년 유지된 칸막이 해소)."],
+["2020.12.29","시행령 개정: 시설물유지관리업 제외 28개 전문업종을 14개 대업종으로 통합하는 법적 근거 마련."],
+["2021~2022","업역 폐지가 공공공사 2021년, 민간공사 2022년부터 시행. 대업종 발주는 공공 2022년, 민간 2023년부터."],
+["2022.1.","기존 업종은 주력분야(28개)로 자동 인정. 발주자가 업체의 전문 시공분야를 실적으로 확인하는 주력분야 제도 도입."],
+["2023.12.31","시설물유지관리업 등록기준(별표 2 거목) 효력 종료 — 종합 또는 전문업종으로 전환."],
+["2025","업종 명칭 정비(금속·창호·지붕·건축물조립 / 기계설비·가스 / 가스·난방), 기계설비공사에 기계 분야 1명 포함 요건 신설, 사무실은 사용승인 건축물 소재 등 요건 구체화, 주력분야 추가등록 시 서류 간소화."],
+["2026 입법예고","지붕공사를 경미한 건설공사(1,500만원 이하) 범위에서 제외해 등록업체만 시공하도록 하는 개정안 추진."],
+["중장기","국토부는 업역·업종을 전면 폐지한 ‘건설업 단일 업종체계’를 목표로 제시."]];
+document.getElementById('tl').innerHTML=tl.map(t=>`<li><b>${esc(t[0])}</b><span>${esc(t[1])}</span></li>`).join('');
+
+const imp=[
+["발주 단계","공고에는 대업종과 함께 주력분야를 명시해야 실제 전문성을 가진 업체를 걸러낼 수 있다. 대업종만으로는 업무범위가 넓어 적격 판단이 흐려진다."],
+["적격·계약 단계","등록기준은 등록 시점만이 아니라 상시 유지 요건이다. 기술인 고용보험, 실질자본, 장비 소유 여부를 함께 확인하면 페이퍼컴퍼니를 거를 수 있다."],
+["기술인 판단","‘관련 종목’ 해당 여부는 별표 2가 아니라 별지 5로 판단한다. 같은 용접기능사라도 업종에 따라 인정 여부와 분야가 달라질 수 있다."],
+["제도 흐름","방향은 업종 통합과 실적 중심 평가(주력분야)다. 지자체 소규모 공사 담당자는 업종명 변경과 지붕공사 등 경미공사 범위 변화를 계약 서식에 반영할 필요가 있다."]];
+document.getElementById('imp').innerHTML=imp.map(n=>`<div class="box"><h3>${esc(n[0])}</h3><p>${esc(n[1])}</p></div>`).join('');
+
+const s=document.getElementById('sv'),f=document.getElementById('fig');
+const draw=()=>{const W=f.clientWidth,H=f.clientHeight,sm=W<520;
+ const ink=getComputedStyle(document.body).color;
+ const bw=Math.min(W*0.27,170),bh=sm?70:84,gap=(W-bw*3)/4,y1=H*0.14,y3=H-bh-H*0.1;
+ const xs=[0,1,2].map(i=>gap+i*(bw+gap));
+ const lab=sm?[["기술능력","사람"],["자본금","돈"],["시설·장비","장비"]]:[["기술능력","건설기술인·자격자"],["자본금","실질자본 기준"],["시설·장비","자기소유·검사필"]];
+ let g='';
+ g+=`<rect x="${xs[0]-6}" y="${y1-6}" width="${bw+12}" height="${bh+12}" fill="#ffe600"/>`;
+ lab.forEach((l,i)=>{g+=`<rect x="${xs[i]}" y="${y1}" width="${bw}" height="${bh}" fill="var(--bg)" stroke="${ink}" stroke-width="1.5"/>
+ <text x="${xs[i]+bw/2}" y="${y1+bh/2-4}" text-anchor="middle" font-size="${sm?14:17}" font-weight="800" fill="${i==0?'#111':ink}">${l[0]}</text>
+ <text x="${xs[i]+bw/2}" y="${y1+bh/2+16}" text-anchor="middle" font-size="12" fill="${i==0?'#333':ink}" opacity=".75">${l[1]}</text>
+ <line x1="${xs[i]+bw/2}" y1="${y1+bh+6}" x2="${W/2}" y2="${y3-6}" stroke="${ink}" stroke-width="1.5"/>`});
+ const rw=Math.min(W*0.6,320);
+ g+=`<rect x="${W/2-rw/2}" y="${y3}" width="${rw}" height="${bh}" fill="${ink}"/>
+ <text x="${W/2}" y="${y3+bh/2+6}" text-anchor="middle" font-size="${sm?16:20}" font-weight="800" fill="var(--bg)">건설업 등록 (시행령 별표 2)</text>`;
+ const tx=xs[0]+bw/2,my=(y1+bh+y3)/2;
+ g+=`<rect x="${Math.max(6,tx-bw*0.62)}" y="${my-18}" width="${bw*1.24}" height="36" fill="var(--con)"/>
+ <text x="${Math.max(6,tx-bw*0.62)+bw*0.62}" y="${my+5}" text-anchor="middle" font-size="12" font-weight="700" fill="${ink}">별지 5 → 관련 종목 범위</text>`;
+ s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=g;};
+const ro=new ResizeObserver(draw);ro.observe(f);
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/motion@13.4.6/dist/motion.js" defer></script>
+<script src="/js/motion.js" defer></script>
+</body>
+</html>
