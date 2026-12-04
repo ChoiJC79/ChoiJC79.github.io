@@ -1,3 +1,12 @@
+# 지식 탭 전체(`jisikinside` · `badq` · `ted` · `bigthink` · `knowledge-map` · `uk_korea`) 카드 격자·요약 창 통일 개편 (2026-12-04)
+
+범위: `jisikinside.html`, `badq.html`, `ted.html`, `bigthink.html`, `knowledge-map.html`, `uk_korea.html`, `js/knowledge-graph.js`, `js/read-progress.js`.
+
+- [x] `jisikinside.html`·`badq.html`·`ted.html`·`bigthink.html` 영상 목록(`#list`)을 `moneyinside.html`과 동일한 반응형 3열 카드 격자(모바일 1열 · 데스크톱 최대 3열) 및 클릭 시 전체 요약 창(`<dialog id="vd">`)으로 개편
+- [x] `knowledge-map.html`(연결 지도 8대 주제)과 `uk_korea.html`(영국 최초 × 한국사 30개 항목)도 동일한 반응형 카드 격자와 상세 비교 창(`<dialog id="vd">`)으로 통일하고, `uk_korea.html` 상단 지식 탭에 누락되어 있던 `연결 지도` 링크 추가
+- [x] 3D 옵시디언 성운 인스펙터(`js/knowledge-graph.js`), 조회수 상위 10 목록(`#top`), `#v-` 해시 딥링크가 모두 요약 모달 창으로 바로 열리도록 연동하고, 모달 내 열람 진도도 `js/read-progress.js`에 반영되도록 보완
+- [x] 각 자동화 스크립트(`jisik-auto`, `badq-auto`, `talks-auto`) 정규식 호환성 및 화면 렌더링 검증 후 `origin/main` 푸시·자동화 저장소 동기화
+
 # 제천시의회 의정분석 (`council.html`) 줄간격·단락 여백 가독성 개편 및 모바일 표시 보완 (2026-12-03)
 
 범위: `council.html`, `css/knowledge-graph.css`, `js/council-obsidian.js` (클로드코드 3D 성운·태그·데이터 구조 100% 보존).

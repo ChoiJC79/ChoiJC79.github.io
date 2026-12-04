@@ -362,7 +362,7 @@
   }
 
   function jumpToVideoCard(vid) {
-    if (window.KG_OPEN_CARD) return window.KG_OPEN_CARD(vid); // 카드 격자 페이지(머니인사이드)는 요약 창으로 연다
+    if (window.KG_OPEN_CARD) return window.KG_OPEN_CARD(vid); // 카드 격자 페이지는 요약 창으로 연다
     var el = document.getElementById("v-" + vid);
     if (!el) return;
     el.style.opacity = "";
@@ -537,7 +537,7 @@
             '<h3 class="kg-insp-title">' + esc(v.title) + '</h3>' +
             '<div class="kg-insp-guest">' + esc(v.guest) + '</div>' +
           '</div>' +
-          '<button type="button" class="kg-insp-jump" data-jump-vid="' + esc(v.id) + '">본문 상세 노트로 이동 ↓</button>' +
+          '<button type="button" class="kg-insp-jump" data-jump-vid="' + esc(v.id) + '">' + (window.KG_OPEN_CARD ? '전체 요약 창 열기 ↗' : '본문 상세 노트로 이동 ↓') + '</button>' +
         '</div>' +
         '<p class="kg-insp-one">' + esc(v.one_line) + '</p>' +
         '<div class="kg-insp-links-label">옵시디언 맥락 연결 노트 (' + bl.length + '편)</div>' +

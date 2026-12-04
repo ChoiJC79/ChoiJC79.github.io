@@ -5,7 +5,7 @@
 
   var KEY = 'read-progress', TICK = 800; // 두 번 연속(0.8초 이상) 보인 곳까지만 읽은 것으로 친다
   var UNITS = '.meta,h3,.guest,.one,.v-brief,.v-metrics,summary,.v-sec-head,.pts li,blockquote,.kw,.admin,' +
-              '.uk-year,.uk-a p,.uk-b b,.uk-b p';
+              '.uk-year,.uk-a p,.uk-b b,.uk-b p,.vd-side p';
   var ids = V.map(function (v) { return v.id || v.y + ' ' + v.t; });
   var saved = {}, prev = {};
   try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
@@ -16,7 +16,7 @@
     '[data-rp]{background-image:linear-gradient(90deg,color-mix(in srgb,var(--accent) 4%,transparent),' +
     'color-mix(in srgb,var(--accent) 13%,transparent) var(--rp),transparent var(--rp))}' +
     '#list>[data-rp]{position:relative}' +
-    '#list>[data-done]::before{content:"✓ 다 읽음";position:absolute;top:3px;right:4px;font-size:11px;font-weight:600;color:var(--accent)}' +
+    '#list>[data-done]::before{content:"✓ 다 읽음";position:absolute;top:8px;right:12px;font-size:11px;font-weight:600;color:var(--accent)}' +
     '.rp-sum{display:flex;gap:10px;align-items:center;margin:14px 0;font-size:13px}' +
     '.rp-sum span{flex:1;padding:6px 10px;border:1px solid var(--border);border-radius:6px}' +
     '.rp-sum button{font:inherit;background:none;color:var(--muted);border:1px solid var(--border);border-radius:6px;padding:6px 10px;cursor:pointer}';
@@ -74,6 +74,18 @@
       var r = Math.min(now[k], prev[k] || 0);
       r = r >= 0.98 ? 1 : Math.floor(r * 100) / 100;
       if (r > (saved[k] || 0)) { saved[k] = r; changed = true; }
+    }
+    var vd = document.getElementById('vd');
+    if (vd && vd.open) {
+      var mc = vd.querySelector('[data-id^="v-"],[data-rk]');
+      if (mc) {
+        var mk = mc.hasAttribute('data-rk') ? mc.getAttribute('data-rk') : mc.getAttribute('data-id').slice(2);
+        var vr = vd.getBoundingClientRect();
+        now[mk] = Math.max(now[mk] || 0, seen(mc, Math.min(innerHeight, vr.bottom)));
+        var mr = Math.min(now[mk], prev[mk] || 0);
+        mr = mr >= 0.98 ? 1 : Math.floor(mr * 100) / 100;
+        if (mr > (saved[mk] || 0)) { saved[mk] = mr; changed = true; }
+      }
     }
     prev = now;
     if (changed) { save(); paint(); }

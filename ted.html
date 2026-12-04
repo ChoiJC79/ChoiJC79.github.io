@@ -138,6 +138,22 @@ blockquote{border-left-width:1px;border-left-color:var(--text);font-size:16px}
   .facts li:nth-child(n+3){border-top:1px solid var(--hair)}
   .insight>div{grid-template-columns:2.4em 1fr}
 }
+/* 카드 격자: 휴대폰 1열, 넓은 화면 최대 3열. 카드를 누르면 전체 요약 창(dialog) */
+#list{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;border-top:0}
+#list .card{display:flex;flex-direction:column;border:1px solid var(--hair2);border-radius:8px;padding:16px 18px;cursor:pointer;background:var(--surface)}
+#list .card:hover,#list .card:focus-visible{border-color:var(--accent);outline:none}
+#list .card h3{font-size:16px;max-width:none;text-wrap:pretty;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#list .card .one{font-size:14px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-top:8px}
+#list .card .v-brief,#list .card .v-metrics,#list .card details,#list .card .admin,#list .card .v-backlinks{display:none}
+#list .card::after{content:"자세히 보기 →";margin-top:auto;padding-top:12px;font-size:12.5px;color:var(--accent)}
+#toggleAll{display:none}
+#vd{width:min(860px,100% - 24px);max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--hair2);border-radius:10px;background:var(--bg);color:var(--text)}
+#vd::backdrop{background:rgba(0,0,0,.55)}
+#vd .vd-bar{position:sticky;top:0;display:flex;justify-content:flex-end;padding:10px 12px;background:var(--bg);border-bottom:1px solid var(--hair);z-index:1}
+#vd .vd-bar button{font:inherit;font-size:14px;border:1px solid var(--hair2);background:transparent;color:var(--text);border-radius:6px;padding:4px 12px;cursor:pointer}
+#vd .card{border:0;padding:8px 22px 26px}
+#vd details>summary{pointer-events:none;list-style:none}
+@media (max-width:560px){#vd{width:100%;max-height:100dvh;height:100dvh;border-radius:0;margin:0}}
 </style>
 </head>
 <body>
@@ -216,6 +232,7 @@ blockquote{border-left-width:1px;border-left-color:var(--text);font-size:16px}
     <div class="count" id="count">0편</div>
     <div class="list" id="list">
     </div>
+    <dialog id="vd" aria-label="영상 요약"><div class="vd-bar"><button type="button" id="vd-x">닫기 ✕</button></div><div id="vd-body"></div></dialog>
   </section>
 
   <p class="note" id="note">유튜브 영어 자막을 바탕으로 영상마다 한국어로 요약했다. 번역과 자막 오류 때문에 이름·숫자가 원문과 다를 수 있으니 인용할 때는 영상을 확인하길 바란다. 최근 1년 안에 올라온 공개 영상을 조회수 순으로 골랐고 조회수는 수집 시점(2026.12.01) 기준이다. 회원 전용 영상과 자막이 없는 영상은 빠지고 다음 순위로 채웠다.</p>
@@ -315,10 +332,46 @@ function stats() {
   document.getElementById("top").innerHTML = [...V].sort((a, b) => (b.views || 0) - (a.views || 0)).slice(0, 10)
     .map(v => `<li><a href="#v-${v.id}" title="${esc(v.title)}">${esc(v.title)}</a><span class="v">${man(v.views)}회</span></li>`).join("");
 }
+// 카드 → 요약 창
+const vd = document.getElementById("vd"), vdBody = document.getElementById("vd-body");
+function openCard(id) {
+  const v = V.find(x => x.id === id);
+  if (!v) return;
+  vdBody.innerHTML = window.KnowledgeObsidian.renderCardHtml(v, { model: KG.model, col, ymd, mins, man, allOpen: true }).replace(' id="v-', ' data-id="v-');
+  if (!vd.open) vd.showModal();
+  vd.scrollTop = 0;
+  history.replaceState(null, "", "#v-" + id);
+}
+window.KG_OPEN_CARD = openCard;
+document.getElementById("vd-x").onclick = () => vd.close();
+vd.addEventListener("close", () => history.replaceState(null, "", location.pathname));
+vd.onclick = e => {
+  if (e.target === vd) return vd.close();
+  const kw = e.target.closest("[data-kw]");
+  if (kw) { vd.close(); const k = kw.getAttribute("data-kw"); document.getElementById("q").value = k; q = k.toLowerCase(); cat = ""; onlyDeep = false; render(); document.getElementById("list").scrollIntoView({ behavior: "smooth" }); return; }
+  const j = e.target.closest("[data-jump-card]");
+  if (j) openCard(j.getAttribute("data-jump-card"));
+};
+document.getElementById("list").addEventListener("click", e => {
+  const c = e.target.closest(".card");
+  if (!c || e.target.closest("[data-kw],[data-jump-card]")) return;
+  e.preventDefault();
+  openCard(c.id.slice(2));
+}, true);
+document.getElementById("list").addEventListener("keydown", e => {
+  const c = e.target.closest(".card");
+  if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openCard(c.id.slice(2)); }
+});
+new MutationObserver(() => document.querySelectorAll("#list .card").forEach(c => { c.tabIndex = 0; c.setAttribute("role", "button"); }))
+  .observe(document.getElementById("list"), { childList: true });
+document.getElementById("top").addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#v-"]');
+  if (a) { e.preventDefault(); openCard(a.getAttribute("href").slice(3)); }
+});
 stats();
 render();
 if (location.hash && location.hash.startsWith("#v-")) {
-  window.addEventListener("load", () => setTimeout(() => window.KnowledgeObsidian.jumpToVideoCard(location.hash.slice(3)), 60));
+  window.addEventListener("load", () => setTimeout(() => openCard(location.hash.slice(3)), 60));
 }
 </script>
 <script src="https://cdn.jsdelivr.net/npm/motion@13.4.6/dist/motion.js" defer></script>
