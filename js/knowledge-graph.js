@@ -362,6 +362,7 @@
   }
 
   function jumpToVideoCard(vid) {
+    if (window.KG_OPEN_CARD) return window.KG_OPEN_CARD(vid); // 카드 격자 페이지(머니인사이드)는 요약 창으로 연다
     var el = document.getElementById("v-" + vid);
     if (!el) return;
     el.style.opacity = "";
