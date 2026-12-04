@@ -1,6 +1,20 @@
 // 자동 생성: scripts/build_meeting_notes.py (문맥 오탈자 교정 + 부서별 심층 요약 + 화자 분리 워딩)
 window.MEETING_NOTES = [
   {
+    "short_error": "RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1m33s.",
+    "status": "RESOURCE_EXHAUSTED",
+    "error_code": 429,
+    "code_kind": "http",
+    "retryable": true,
+    "error_id": "7988db04-bc00-4801-8f9e-0bafc8c7b3e7-2",
+    "id": "0_LxlqMbf9g",
+    "title": "제364회 제천시의회 제2차 정례회 제2차 본회의 5분자유발언 이정현 의원(2026. 12. 4.)",
+    "date": "2026-12-04",
+    "session": "제364회 제2차 정례회 (2026. 11.~12.)",
+    "type": "5분 자유발언",
+    "lineCount": 156
+  },
+  {
     "summaryTitle": "청풍호노인사랑병원 위탁·박달재 숲속도서관·포전리 파크골프장 검증",
     "oneLine": "자치행정위원회는 보건소 3개 부서와 시설관리사업소·시립도서관 및 추가 출석한 체육진흥과를 상대로 청풍호노인사랑병원 외주용역비 4억 6,800만 원과 박달재 숲속도서관 26억 원 조성 사업의 타당성을 집중 추궁했다. 아울러 송학면 포전리 파크골프장 부지 변경에 따른 도지사 미승인 문제와 87억 원 규모 체육시설 후보지 비교 누락을 지적하고 사전 절차 이행 및 계획서 제출을 요구했다.",
     "brief": {

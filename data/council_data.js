@@ -1,11 +1,11 @@
 // 제10대 제천시의회(2026년 7월 이후) 의정활동 심층 분석 및 유기적 도식화 데이터베이스
 window.COUNCIL_DATA = {
   "meta": {
-    "updatedAt": "2026-12-04 15:05 KST",
+    "updatedAt": "2026-12-04 19:34 KST",
     "period": "2026. 07. 07. ~ 2026. 12. 04. (제10대 제천시의회 전반기 전 기간)",
-    "totalVideos": 101,
+    "totalVideos": 102,
     "totalStreams": 51,
-    "totalClips": 50,
+    "totalClips": 51,
     "totalMembers": 14,
     "upcomingSession": {
       "name": "제364회 제천시의회 제2차 정례회 진행 중",
@@ -2622,6 +2622,15 @@ window.COUNCIL_DATA = {
   ],
   "videos": [
     {
+      "id": "0_LxlqMbf9g",
+      "title": "제364회 제천시의회 제2차 정례회 제2차 본회의 5분자유발언 이정현 의원(2026. 12. 4.)",
+      "session": "제364회 제2차 정례회 (2026. 11. 23. ~ 12. 18.)",
+      "type": "5분 자유발언",
+      "date": "2026-12-04",
+      "transcriptLines": 156,
+      "excerpt": ""
+    },
+    {
       "id": "LaJEvA6bEig",
       "title": "제364회 제천시의회 제2차 정례회  제2차 본회의(2026. 12.  4.)",
       "session": "제364회 제2차 정례회 (2026. 11. 23. ~ 12. 18.)",
@@ -2735,8 +2744,8 @@ window.COUNCIL_DATA = {
       "session": "제364회 정례회 · 2026 행정사무감사 (11. 25. ~ 12. 3.)",
       "type": "산업건설위",
       "date": "2026-11-25",
-      "transcriptLines": 0,
-      "excerpt": "생중계 진행 중이거나 자동자막 생성 대기 중입니다."
+      "transcriptLines": 62,
+      "excerpt": ""
     },
     {
       "id": "ArnvzfqjJeQ",
