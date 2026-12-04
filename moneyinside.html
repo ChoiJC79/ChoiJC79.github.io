@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<!-- 머니인사이드 유튜브 영상 요약·분석 페이지 (데이터 const V는 ~/money-auto/update.py가 갱신) -->
+<meta charset="utf-8">
+<meta name="description" content="머니인사이드 유튜브 최근 영상 0편의 자막을 읽고 영상별 핵심과 분야·조회수 흐름, 행정 시사점을 정리한 노트.">
+<meta property="og:title" content="머니인사이드 0편 노트 | 최승환">
+<meta property="og:description" content="머니인사이드 유튜브 최근 영상 0편의 자막을 읽고 영상별 핵심과 분야·조회수 흐름, 행정 시사점을 정리한 노트.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://choijc79.github.io/moneyinside.html">
+<meta property="og:site_name" content="최승환 · Jecheon">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/css/motion.css">
+<link rel="stylesheet" href="/css/knowledge-graph.css">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>머니인사이드 0편 노트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&family=Noto+Sans+KR:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 레이아웃: 위에 전체 분석(분야 막대·조회수 상위·흐름), 아래에 필터와 영상 카드 목록 */
+:root{
+  color-scheme:dark;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  /* 홈과 같은 카세트테이프 컨셉 — 밤의 방(갈색) 기본 */
+  --bg:#231c17;--surface:#2f2620;--border:#4a3d32;--text:#efe4cf;--muted:#b3a28a;
+  --accent:#f2a33a;--amber:#f2a33a;--green:#a9c46a;--purple:#c9a0dc;--lake:#7fb3c8;
+  --serif:"Noto Serif KR","AppleMyungjo",ui-serif,Georgia,serif;
+  --sans:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,sans-serif;
+}
+:root[data-theme="light"]{
+  --bg:#f4ecd8;--surface:#fbf6ea;--border:#d8c9a8;--text:#2b2420;--muted:#7a6a56;
+  --accent:#c4571f;--amber:#b06a12;--green:#4f7a2a;--purple:#7a4a8f;--lake:#2f5d8a;color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:300;line-height:1.75;font-size:15px}
+img{max-width:100%}
+[hidden]:not([hidden=until-found i]){display:none!important}
+.wrap{max-width:1040px;margin:0 auto;padding-block:40px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--serif);text-wrap:balance;line-height:1.35;margin:0}
+h1{font-size:clamp(26px,4vw,36px)}
+h2{font-size:21px;margin-bottom:14px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.eyebrow{color:var(--amber);font-size:12px;letter-spacing:.08em;font-weight:500}
+.lede{color:var(--muted);max-width:65ch;margin:10px 0 0}
+section{margin-top:44px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+.grid2>*{min-width:0}
+.bars{display:grid;gap:7px}
+.bar{display:grid;grid-template-columns:7.5em 1fr 2.6em;align-items:center;gap:10px;font-size:13px;background:none;border:0;padding:0;color:var(--text);font-family:inherit;cursor:pointer;text-align:left}
+.bar .track{height:10px;background:rgba(128,128,128,.2);background:color-mix(in srgb,var(--border) 55%,transparent);border-radius:5px;overflow:hidden}
+.bar .fill{display:block;height:100%;border-radius:5px}
+.bar .n{color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.bar:hover .fill{filter:brightness(1.15)}
+.top{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:t}
+.top li{display:grid;grid-template-columns:1.6em 1fr auto;gap:8px;font-size:14px;align-items:baseline;counter-increment:t}
+.top li::before{content:counter(t);color:var(--amber);font-family:var(--serif);font-weight:700}
+.top .v{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.top a{color:var(--text);min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.insight{display:grid;gap:18px;max-width:72ch}
+.insight h3{font-size:16px;margin-bottom:4px}
+.insight p{margin:0}
+.js-only{display:none}
+html.js-enabled .js-only{display:flex}
+.tools{flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.chip{border:1px solid var(--border);background:var(--surface);color:var(--muted);border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer}
+.chip[aria-pressed="true"]{color:var(--text);border-color:var(--accent);background:rgba(242,163,58,.14);background:color-mix(in srgb,var(--accent) 12%,var(--surface))}
+.tools input{flex:1 1 200px;min-width:0;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:8px;padding:7px 12px;font:inherit;font-size:14px}
+.tools select,.tools .btn-toggle{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+.count{color:var(--muted);font-size:13px;margin-bottom:10px}
+.list{display:grid;gap:14px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px 20px;min-width:0;scroll-margin-top:16px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cat{font-weight:500}
+.card h3{font-size:17px;margin:6px 0 2px}.card h3 a{color:var(--text)}
+.guest{font-size:13px;color:var(--muted)}
+.one{margin:10px 0 0}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--accent);font-size:13px;font-weight:500}
+.pts{margin:10px 0 0;padding-left:1.2em}.pts li{margin-bottom:6px}
+blockquote{margin:12px 0 0;padding:2px 0 2px 14px;border-left:2px solid var(--amber);font-family:var(--serif);font-size:15px}
+.kw{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.kw span{font-size:12px;color:var(--muted);border:1px solid var(--border);border-radius:4px;padding:1px 7px}
+.admin{margin-top:12px;font-size:14px;background:rgba(26,127,55,.09);background:color-mix(in srgb,var(--green) 9%,transparent);border-radius:6px;padding:8px 12px}
+.admin b{color:var(--green);font-weight:500;margin-right:6px}
+.note{color:var(--muted);font-size:12px;margin-top:48px}
+@media (prefers-reduced-motion:no-preference){.card{transition:border-color .15s}.card:hover{border-color:var(--accent)}}
+/* ── 편집 디자인 덧씌움(의회 분석과 같은 결): 상자 대신 가는 선, 활자와 번호로 위계 ── */
+:root{--hair:color-mix(in srgb,var(--text) 13%,transparent);--hair2:color-mix(in srgb,var(--text) 30%,transparent);--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+header{border-top:1px solid var(--text);padding-top:22px}
+.eyebrow{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.1em}
+h1{font-size:clamp(28px,4.4vw,42px);letter-spacing:-.025em;line-height:1.25;margin-top:12px}
+.lede{font-size:15.5px;margin-top:14px}
+section{margin-top:56px}
+section>h2,section>div>h2{position:relative;font-size:20px;letter-spacing:-.02em;border-top:1px solid var(--hair);padding-top:14px;margin-bottom:18px}
+.h-rule{position:absolute;left:0;top:-1px;width:56px;height:1px;background:var(--text);transform-origin:0 50%}
+.bars{gap:9px}
+.bar .track{height:6px;border-radius:0;background:var(--hair)}
+.bar .fill{border-radius:0;transform-origin:0 50%}
+.bar:hover .fill{filter:none;opacity:.8}
+.bar .n{font-family:var(--mono);font-size:12px}
+.top{gap:0}
+.top li{padding:9px 0;border-top:1px solid var(--hair);grid-template-columns:2em 1fr auto}
+.top li:first-child{border-top:0;padding-top:0}
+.top li::before{content:counter(t,decimal-leading-zero);font-family:var(--mono);font-size:11px;font-weight:500;color:var(--muted)}
+.top .v{font-family:var(--mono);font-size:11.5px}
+.insight{gap:0;max-width:none;counter-reset:i}
+.insight>div{display:grid;grid-template-columns:3.2em 1fr;gap:0 8px;padding:18px 0;border-top:1px solid var(--hair);counter-increment:i}
+.insight>div:first-child{border-top:0;padding-top:4px}
+.insight>div::before{content:counter(i,decimal-leading-zero);grid-row:1/3;font-family:var(--mono);font-size:12px;color:var(--amber);padding-top:3px}
+.insight h3{font-size:17px;margin-bottom:6px}
+.insight p{color:var(--text);max-width:68ch}
+.chip{border-radius:3px;border-color:var(--hair);background:transparent}
+.chip[aria-pressed="true"]{background:transparent;border-color:var(--text);color:var(--text)}
+.tools input,.tools select,.tools .btn-toggle{border-radius:3px;border-color:var(--hair2);background:transparent}
+.count{font-family:var(--mono);font-size:12px}
+.list{gap:0;border-top:1px solid var(--text)}
+.card{background:transparent;border:0;border-bottom:1px solid var(--hair);border-radius:0;padding:24px 0}
+.meta{font-family:var(--mono);font-size:11.5px}
+.card h3{font-size:19px;letter-spacing:-.015em;margin:8px 0 4px;line-height:1.4}
+.card h3 a:hover{text-decoration:none;color:var(--accent)}
+.one{font-size:15.5px}
+.kw span{border-radius:2px;border-color:var(--hair)}
+blockquote{border-left-width:1px;border-left-color:var(--text);font-size:16px}
+.admin{background:transparent;border-left:2px solid var(--green);border-radius:0;padding:2px 0 2px 12px}
+.note{border-top:1px solid var(--hair);padding-top:14px}
+@media (max-width:640px){
+  .insight>div{grid-template-columns:2.4em 1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+  <div class="kn-topbar"><nav class="kn-tabs" aria-label="지식 탭"><a class="kn-home" href="/">← 홈</a><a href="/jisikinside.html" style="padding:4px 0;border-bottom:2px solid transparent;color:inherit;text-decoration:none;opacity:.6">지식인사이드</a><a href="/badq.html" style="padding:4px 0;border-bottom:2px solid transparent;color:inherit;text-decoration:none;opacity:.6">나쁜질문</a><a href="/moneyinside.html" style="padding:4px 0;border-bottom:2px solid currentColor;color:inherit;text-decoration:none;font-weight:700" aria-current="page">머니인사이드</a><a href="/ted.html" style="padding:4px 12px;border:1px solid currentColor;border-radius:999px;color:inherit;text-decoration:none;opacity:.6">TED</a><a href="/bigthink.html" style="padding:4px 12px;border:1px solid currentColor;border-radius:999px;color:inherit;text-decoration:none;opacity:.6">Big Think</a><a href="/knowledge-map.html" style="padding:4px 12px;border:1px solid currentColor;border-radius:999px;color:inherit;text-decoration:none;opacity:.6">연결 지도</a><a href="/uk_korea.html" style="padding:4px 12px;border:1px solid currentColor;border-radius:999px;color:inherit;text-decoration:none;opacity:.6">영국 최초 × 한국사</a></nav><button type="button" class="kn-theme-btn" id="kn-theme-btn">&#9728; 라이트</button></div>
+    <div class="eyebrow">YOUTUBE · 머니인사이드</div>
+    <h1>머니인사이드 최근 영상 0편, 무엇을 말했나</h1>
+    <div class="tools js-only" style="margin-top:28px"><input id="q" type="search" placeholder="제목·출연자·키워드 검색" aria-label="검색"></div>
+  </header>
+
+  <section class="kg-sec" id="kg-sec" aria-label="옵시디언 지식 맥락 3D 그래프">
+    <div class="kg-shell">
+      <div class="kg-head">
+        <div class="kg-title-wrap">
+          <span class="kg-badge">OBSIDIAN 3D GRAPH</span>
+          <span class="kg-title">지식 맥락 성운</span>
+          <span class="kg-stats" id="kg-stats"></span>
+        </div>
+        <div class="kg-controls">
+          <button type="button" class="kg-btn" id="kg-mode-all" aria-pressed="true">전체 성운</button>
+          <button type="button" class="kg-btn" id="kg-mode-new" aria-pressed="false">최근 심층 노트 연결망</button>
+          <button type="button" class="kg-btn" id="kg-toggle-spin" aria-pressed="true">3D 회전 중</button>
+        </div>
+      </div>
+      <div class="kg-stage" id="kg-stage">
+        <canvas class="kg-canvas" id="kg-canvas" aria-label="지식 노트 간 3D 맥락 연결 그래프"></canvas>
+        <div class="kg-zoom">
+          <button type="button" id="kg-zin" title="확대" aria-label="확대">+</button>
+          <button type="button" id="kg-zout" title="축소" aria-label="축소">&minus;</button>
+          <button type="button" id="kg-zreset" title="처음 위치로" aria-label="처음 위치로">&#8634;</button>
+        </div>
+        <div class="kg-legend" aria-hidden="true">
+          <div class="kg-leg-items">
+            <span class="kg-leg-item"><i class="kg-dot pulse"></i>★ 최근 심층 노트</span>
+            <span class="kg-leg-item"><i class="kg-line-sample" style="background:#f2a33a"></i>동일 연사·연작</span>
+            <span class="kg-leg-item"><i class="kg-line-sample" style="background:#7fb3c8"></i>공통 주제·키워드 맥락</span>
+            <span class="kg-leg-item"><i class="kg-dot" style="background:#c9a0dc"></i>#태그</span>
+          </div>
+          <span>드래그 3D 회전 · Ctrl+휠 확대 · 별 클릭 시 연결 노트 펼침</span>
+        </div>
+      </div>
+      <div class="kg-inspector" id="kg-inspector"></div>
+    </div>
+  </section>
+
+
+
+
+
+
+  <section class="grid2" aria-label="분야와 조회수">
+    <div><h2>분야별 편수</h2><div class="bars" id="bars"></div></div>
+    <div><h2>조회수 상위 10</h2><ol class="top" id="top"></ol></div>
+  </section>
+
+  <section>
+    <h2>최근 영상을 관통하는 흐름</h2>
+    <div class="insight">
+      <div><h3>첫 요약을 만드는 중</h3><p>영상 요약이 끝나면 흐름 분석이 이 자리에 들어간다.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>영상별 요약</h2>
+    <div class="tools js-only">
+      <select id="sort" aria-label="정렬"><option value="date">최신순</option><option value="views">조회수순</option></select>
+      <button id="toggleAll" type="button" class="btn-toggle">핵심 내용 모두 접기</button>
+    </div>
+    <div class="tools js-only" id="cats" role="group" aria-label="분야 필터"></div>
+    <div class="count" id="count">0편</div>
+    <div class="list" id="list">
+    </div>
+  </section>
+
+  <p class="note" id="note">유튜브 자동 자막을 바탕으로 영상마다 요약했다. 자막 오류 때문에 이름·숫자가 원문과 다를 수 있으니 인용할 때는 영상을 확인하길 바란다. 조회수는 수집 시점(2026.12.02) 기준이다. 채널 회원 전용 영상은 자막을 볼 수 없어 빠졌다. 영어 영상은 영어 원문 자막을 읽고 요약했다.</p>
+</div>
+
+<script src="/js/knowledge-graph.js"></script>
+<script>
+document.documentElement.classList.add("js-enabled");
+const V = [];
+const COLOR = {"재테크·저축":"--amber","부동산":"--accent","주식·투자":"--lake","거시경제·금리":"--purple","연금·노후":"--green","창업·부업":"--amber","세금·제도":"--lake","돈의 심리":"--purple"};
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const man = n => n >= 1e4 ? (n / 1e4).toFixed(n >= 1e5 ? 0 : 1) + "만" : (n ?? 0).toLocaleString();
+const ymd = d => d ? `${d.slice(0,4)}.${d.slice(4,6)}.${d.slice(6)}` : "";
+const mins = s => Math.round(s / 60);
+const col = c => `var(${COLOR[c] || "--muted"})`;
+
+
+
+
+let cat = "", q = "", onlyDeep = false, allOpen = true;
+const KG = window.KnowledgeObsidian ? window.KnowledgeObsidian.init({
+  videos: V,
+  colorMap: COLOR,
+  onSelectCategory: c => { cat = c; onlyDeep = false; render(); }
+}) : { model: null, setFilter: () => {}, focusNode: () => {} };
+
+function render() {
+  const sort = document.getElementById("sort").value;
+  const rows = V.filter(v => (!cat || v.category === cat) &&
+      (!onlyDeep || (v.sections && v.sections.length)) &&
+      (!q || [v.title, v.guest, v.one_line, ...(v.keywords || [])].join(" ").toLowerCase().includes(q)))
+    .sort((a, b) => sort === "views" ? (b.views || 0) - (a.views || 0) : b.date.localeCompare(a.date));
+  document.getElementById("count").textContent = `${rows.length}편`;
+  document.getElementById("list").innerHTML = rows.map(v =>
+    window.KnowledgeObsidian.renderCardHtml(v, { model: KG.model, col, ymd, mins, man, allOpen })
+  ).join("");
+  document.querySelectorAll("#cats .chip").forEach(b => {
+    if (b.dataset.deep === "1") b.setAttribute("aria-pressed", String(onlyDeep));
+    else b.setAttribute("aria-pressed", String(!onlyDeep && b.dataset.c === cat));
+  });
+  KG.setFilter(q, cat);
+}
+const pick = c => { cat = c; onlyDeep = false; render(); };
+document.getElementById("cats").onclick = e => {
+  const b = e.target.closest(".chip");
+  if (!b) return;
+  if (b.dataset.deep === "1") { onlyDeep = !onlyDeep; if (onlyDeep) cat = ""; render(); }
+  else pick(b.dataset.c);
+};
+document.getElementById("bars").onclick = e => { const b = e.target.closest(".bar"); if (b) { pick(b.dataset.c); document.getElementById("list").scrollIntoView({behavior: "smooth"}); } };
+document.getElementById("q").oninput = e => { q = e.target.value.trim().toLowerCase(); render(); };
+document.getElementById("q").onkeydown = e => { if (e.key === "Enter") document.getElementById("list").scrollIntoView({ behavior: "smooth" }); };
+document.getElementById("sort").onchange = render;
+document.getElementById("toggleAll").onclick = () => {
+  allOpen = !allOpen;
+  document.getElementById("toggleAll").textContent = allOpen ? "핵심 내용 모두 접기" : "핵심 내용 모두 펼치기";
+  document.querySelectorAll("#list details").forEach(d => d.open = allOpen);
+};
+document.getElementById("list").onclick = e => {
+  const kwBtn = e.target.closest("[data-kw]");
+  if (kwBtn) {
+    const kw = kwBtn.getAttribute("data-kw");
+    const qInput = document.getElementById("q");
+    qInput.value = kw;
+    q = kw.trim().toLowerCase();
+    cat = ""; onlyDeep = false;
+    render();
+    return;
+  }
+  const jumpBtn = e.target.closest("[data-jump-card]");
+  if (jumpBtn) {
+    const targetId = jumpBtn.getAttribute("data-jump-card");
+    if (!document.getElementById("v-" + targetId)) {
+      cat = ""; q = ""; onlyDeep = false;
+      document.getElementById("q").value = "";
+      render();
+    }
+    KG.focusNode(targetId, false);
+    window.KnowledgeObsidian.jumpToVideoCard(targetId);
+  }
+};
+
+function stats() {
+  const n = V.length, deepN = V.filter(v => v.sections && v.sections.length).length;
+  const dates = V.map(v => v.date).filter(Boolean).sort();
+  const by = {};
+  V.forEach(v => { by[v.category] = (by[v.category] || 0) + 1; });
+  const cats = Object.entries(by).sort((a, b) => b[1] - a[1]), max = cats.length ? cats[0][1] : 1;
+  document.getElementById("bars").innerHTML = cats.map(([c, k]) => `<button class="bar" type="button" data-c="${esc(c)}" title="${esc(c)}만 보기"><span>${esc(c)}</span><span class="track"><span class="fill" style="width:${(k / max * 100).toFixed(1)}%;background:${col(c)}"></span></span><span class="n">${k}편</span></button>`).join("");
+  document.getElementById("cats").innerHTML = `<button class="chip" type="button" data-c="" aria-pressed="true">전체 (${n})</button>` +
+    (deepN ? `<button class="chip" type="button" data-deep="1" aria-pressed="false">★ 최근 심층 노트 (${deepN})</button>` : "") +
+    cats.map(([c]) => `<button class="chip" type="button" data-c="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join("");
+  document.getElementById("top").innerHTML = [...V].sort((a, b) => (b.views || 0) - (a.views || 0)).slice(0, 10)
+    .map(v => `<li><a href="#v-${v.id}" title="${esc(v.title)}">${esc(v.title)}</a><span class="v">${man(v.views)}회</span></li>`).join("");
+}
+stats();
+render();
+if (location.hash && location.hash.startsWith("#v-")) {
+  window.addEventListener("load", () => setTimeout(() => window.KnowledgeObsidian.jumpToVideoCard(location.hash.slice(3)), 60));
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/motion@13.4.6/dist/motion.js" defer></script>
+<script src="/js/motion.js" defer></script>
+<script src="/js/read-progress.js" defer></script>
+<script>
+// 머니인사이드 노트 전용 모션: 머리 순차 등장 · 소제목 선 긋기 · 숫자 올리기 · 막대 차오르기 · 필터 결과 등장
+document.addEventListener('DOMContentLoaded', function () {
+  if (!window.Motion) return;
+  var animate = Motion.animate, inView = Motion.inView;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function done(el) { requestAnimationFrame(function () { requestAnimationFrame(function () { el.style.opacity = ''; el.style.transform = ''; }); }); }
+  function rise(el, d, y) {
+    animate(el, { opacity: [0, 1], transform: ['translateY(' + y + 'px)', 'translateY(0px)'] }, { duration: 0.5, ease: 'easeOut', delay: d }).then(done.bind(null, el));
+  }
+
+  document.querySelectorAll('section h2').forEach(function (h) {
+    var r = document.createElement('span');
+    r.className = 'h-rule'; r.setAttribute('aria-hidden', 'true');
+    h.appendChild(r);
+    if (reduce) return;
+    r.style.transform = 'scaleX(0)';
+    inView(h, function () { animate(r, { transform: ['scaleX(0)', 'scaleX(1)'] }, { duration: 0.6, ease: 'easeOut' }); });
+  });
+  if (reduce) return;
+
+  document.querySelectorAll('header .eyebrow, header h1, header .lede').forEach(function (el, i) { rise(el, 0.04 + i * 0.06, 10); });
+
+  var bars = document.getElementById('bars');
+  if (bars) inView(bars, function () {
+    bars.querySelectorAll('.fill').forEach(function (f, i) {
+      animate(f, { transform: ['scaleX(0)', 'scaleX(1)'] }, { duration: 0.7, ease: 'easeOut', delay: i * 0.05 })
+        .then(function () { f.style.transform = ''; });
+    });
+  });
+
+  // 검색·분야·정렬로 목록을 다시 그리면 화면 안 카드만 짧게 등장
+  var base = render;
+  render = function () {
+    base();
+    var cards = document.querySelectorAll('#list .card'), k = 0;
+    for (var i = 0; i < cards.length && k < 8; i++) {
+      var r = cards[i].getBoundingClientRect();
+      if (r.top < innerHeight && r.bottom > 0) rise(cards[i], k++ * 0.04, 8);
+    }
+  };
+});
+</script>
+</body>
+</html>
