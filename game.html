@@ -44,6 +44,11 @@
   <div id="bc-board" class="bc-board" aria-label="8×8 게임판"></div>
   <div id="bc-tray" class="bc-tray"></div>
 
+  <section class="bc-ranking">
+    <h2>순위표 TOP 10</h2>
+    <ol id="bc-rank" class="bc-rank"><li class="empty">불러오는 중…</li></ol>
+  </section>
+
   <p class="bc-help">블록을 끌어 판에 놓으세요. 가로나 세로 한 줄을 채우면 지워집니다. 연달아 지우면 콤보, 판을 모두 비우면 올 클리어입니다.</p>
 </main>
 
@@ -60,6 +65,12 @@
       <div><dt>올 클리어</dt><dd id="st-clear">0</dd></div>
       <div><dt>판 수</dt><dd id="st-games">0</dd></div>
     </dl>
+    <form id="bc-submit" class="bc-submit" hidden>
+      <input id="bc-name" maxlength="12" placeholder="이름 (12자까지)" autocomplete="nickname" required>
+      <button type="submit">순위 등록</button>
+    </form>
+    <p id="bc-submit-msg" class="bc-submit-msg"></p>
+    <ol id="bc-rank-over" class="bc-rank"></ol>
     <button id="bc-again" type="button" class="bc-again">다시 하기</button>
   </div>
 </div>

@@ -10,6 +10,7 @@
     ['##|#.', 3], ['#..|###', 3], ['#..|#..|###', 2],
     ['.#.|###', 2], ['.##|##.', 2], ['#.|.#', 1]
   ];
+  var DRAG_GAIN = 1.45; // 폰에서 블록이 손가락보다 빨리 움직이는 배율
   var COMBO_LIFE = 3; // 줄을 못 지우고 이만큼 놓으면 콤보가 끊긴다
 
   // ── 순수 로직 (node 검사용으로 밖에 내보냄) ──
@@ -194,7 +195,8 @@
     var wrap = document.createElement('div');
     wrap.className = 'bc-drag'; wrap.appendChild(el);
     document.body.appendChild(wrap);
-    drag = { k: k, p: p, wrap: wrap, pitch: size + gap, lift: e.pointerType === 'mouse' ? 0 : 1, r: null, c: null };
+    var touch = e.pointerType !== 'mouse';
+    drag = { k: k, p: p, wrap: wrap, pitch: size + gap, lift: touch, gain: touch ? DRAG_GAIN : 1, sx: e.clientX, sy: e.clientY, r: null, c: null };
     e.currentTarget.setPointerCapture(e.pointerId);
     e.currentTarget.classList.add('lifted');
     sfx.pick();
@@ -203,8 +205,9 @@
   function moveDrag(e) {
     if (!drag) return;
     var w = drag.wrap.offsetWidth, h = drag.wrap.offsetHeight;
-    var x = e.clientX - w / 2;
-    var y = drag.lift ? e.clientY - h - 48 : e.clientY - h / 2; // 손가락에 가리지 않게 위로 띄움
+    // 잡은 지점 기준으로 손가락 이동량의 gain배만큼 움직이고, 손가락에 가리지 않게 위로 띄움
+    var x = drag.sx - w / 2 + (e.clientX - drag.sx) * drag.gain;
+    var y = (drag.lift ? drag.sy - h - 48 : drag.sy - h / 2) + (e.clientY - drag.sy) * drag.gain;
     drag.wrap.style.transform = 'translate(' + x + 'px,' + y + 'px)';
     var o = cellEls[0].getBoundingClientRect();
     var c = Math.round((x - o.left) / drag.pitch), r = Math.round((y - o.top) / drag.pitch);
@@ -232,6 +235,7 @@
     var pts = pointsFor(p.cells.length, res.lines, S.combo, res.allClear);
     S.score += pts;
     if (S.combo > stats.bestCombo) stats.bestCombo = S.combo;
+    if (S.combo > (S.maxCombo || 0)) S.maxCombo = S.combo;
     if (res.allClear) stats.allClears++;
     renderBoard();
     var placed = p.cells.map(function (x) { return (r0 + x[0]) * N + c0 + x[1]; });
@@ -495,10 +499,63 @@
     $('st-combo').textContent = stats.bestCombo;
     $('st-clear').textContent = stats.allClears;
     $('st-games').textContent = stats.games;
+    last = { score: S.score, combo: S.maxCombo || 0 };
+    submitted = false;
+    $('bc-submit').hidden = S.score === 0;
+    $('bc-submit').querySelector('button').disabled = false;
+    $('bc-name').value = localStorage.getItem('bc-name') || '';
+    $('bc-submit-msg').textContent = '';
+    $('bc-rank-over').innerHTML = '';
+    loadRank();
     $('bc-over').hidden = false;
     $('bc-again').focus();
   }
   $('bc-again').addEventListener('click', function () { $('bc-over').hidden = true; unlockAudio(); newGame(); });
+
+  // ── 순위표 (방명록과 같은 Supabase, 테이블 game_scores: docs/game/leaderboard.sql) ──
+  var SB_URL = 'https://jjuefmevllvyyjywxsno.supabase.co', SB_KEY = 'sb_publishable_Jyj8YIWlwGAJWKMqAQAccA_FC1rA-Kz';
+  var last = { score: 0, combo: 0 }, submitted = false;
+  function sb(path, opt) {
+    opt = opt || {};
+    return fetch(SB_URL + '/rest/v1/' + path, { method: opt.method || 'GET', body: opt.body,
+      headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', Prefer: opt.prefer || '' } });
+  }
+  function drawRank(ol, rows, myId) {
+    ol.innerHTML = '';
+    if (!rows.length) { ol.innerHTML = '<li class="empty">아직 기록이 없습니다. 첫 기록을 남겨 보세요.</li>'; return; }
+    rows.forEach(function (r, k) {
+      var li = document.createElement('li'), b = document.createElement('b'), n = document.createElement('span'), m = document.createElement('em');
+      if (r.id === myId) li.className = 'me';
+      b.textContent = k + 1; n.textContent = r.name; m.textContent = r.score.toLocaleString();
+      li.appendChild(b); li.appendChild(n); li.appendChild(m); ol.appendChild(li);
+    });
+  }
+  function loadRank(myId) {
+    return sb('game_scores?select=id,name,score&order=score.desc,created_at.asc&limit=10')
+      .then(function (r) { if (!r.ok) throw r; return r.json(); })
+      .then(function (rows) { drawRank($('bc-rank'), rows, myId); if (!$('bc-over').hidden || myId) drawRank($('bc-rank-over'), rows, myId); })
+      .catch(function () { $('bc-rank').innerHTML = '<li class="empty">순위표를 준비하고 있습니다.</li>'; });
+  }
+  $('bc-submit').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = $('bc-name').value.trim().slice(0, 12), btn = this.querySelector('button'), msg = $('bc-submit-msg');
+    if (!name || submitted) return;
+    localStorage.setItem('bc-name', name);
+    btn.disabled = true; msg.textContent = '등록하는 중…';
+    sb('game_scores', { method: 'POST', prefer: 'return=representation', body: JSON.stringify({ name: name, score: last.score, best_combo: last.combo }) })
+      .then(function (r) { if (!r.ok) throw r; return r.json(); })
+      .then(function (rows) {
+        submitted = true; $('bc-submit').hidden = true;
+        loadRank(rows[0].id);
+        return sb('game_scores?select=id&score=gt.' + last.score, { method: 'HEAD', prefer: 'count=exact' });
+      })
+      .then(function (r) {
+        var cr = r.headers.get('content-range'), above = cr ? parseInt(cr.split('/')[1], 10) : NaN;
+        msg.textContent = isNaN(above) ? '등록했습니다.' : '등록했습니다. 지금 ' + (above + 1) + '위입니다.';
+      })
+      .catch(function () { if (!submitted) { btn.disabled = false; msg.textContent = '등록하지 못했습니다. 잠시 뒤 다시 눌러 주세요.'; } });
+  });
+  loadRank();
 
   // 하던 판이 있으면 이어서
   var saved = readJSON('bc-save');
