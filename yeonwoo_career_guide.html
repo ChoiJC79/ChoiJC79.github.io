@@ -1,0 +1,840 @@
+<!-- 연우 진로·학업 페이지 (홈페이지 공개용 사본) -->
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>연우 진로·학업 설계 가이드 | 최승환</title>
+<meta name="description" content="2027년 고1 입학부터 2030학년도 대입까지의 진로·학업 설계">
+<meta property="og:title" content="연우 진로·학업 설계 가이드 | 최승환">
+<meta property="og:description" content="2027년 고1 입학부터 2030학년도 대입까지의 진로·학업 설계">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://choijc79.github.io/yeonwoo_career_guide.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&family=IBM+Plex+Mono:wght@500&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/css/motion.css">
+<style>
+:root{
+  --bg:#f6f3ec; --surface:#fffdf8; --ink:#1c2230; --muted:#5d6577; --line:#ddd6c6;
+  --accent:#0f6b6b; --accent-soft:#dff0ee; --warn:#a4561a; --warn-soft:#f8e8d6;
+  --info:#2c4f8f; --info-soft:#e3eaf7; --ok:#2f7a45; --ok-soft:#e1f1e5;
+  --shadow:0 1px 2px rgba(28,34,48,.06),0 6px 20px rgba(28,34,48,.05);
+  --r:14px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#12161f; --surface:#1a202c; --ink:#e8e9ee; --muted:#9aa3b5; --line:#2e3646;
+    --accent:#59c2bd; --accent-soft:#17323a; --warn:#e8a060; --warn-soft:#3a2a1a;
+    --info:#8fb0ee; --info-soft:#1b2842; --ok:#74c68b; --ok-soft:#173222;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12161f; --surface:#1a202c; --ink:#e8e9ee; --muted:#9aa3b5; --line:#2e3646;
+  --accent:#59c2bd; --accent-soft:#17323a; --warn:#e8a060; --warn-soft:#3a2a1a;
+  --info:#8fb0ee; --info-soft:#1b2842; --ok:#74c68b; --ok-soft:#173222;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans KR",system-ui,sans-serif;
+  font-size:16px;line-height:1.75;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+header.hero{padding:56px 0 36px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:13px;letter-spacing:.08em;color:var(--accent);font-weight:700;margin:0 0 10px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.25;margin:0 0 14px;letter-spacing:-.02em}
+.lead{font-size:clamp(16px,2vw,19px);color:var(--muted);max-width:760px;margin:0 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:13px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted)}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:40px;padding:28px 0 80px}
+nav.toc{position:sticky;top:20px;align-self:start;font-size:14px;max-height:calc(100vh - 40px);overflow:auto}
+nav.toc ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+nav.toc a{display:block;padding:6px 12px;margin-left:-2px;border-left:2px solid transparent;color:var(--muted);text-decoration:none}
+nav.toc a:hover{color:var(--ink)}
+nav.toc a.on{color:var(--accent);border-left-color:var(--accent);font-weight:700}
+.tools{margin-top:16px;display:flex;gap:8px}
+button,.btn{font:inherit;font-size:13px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent)}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+section{margin:0 0 56px}
+h2{font-size:clamp(22px,3vw,30px);line-height:1.35;margin:0 0 6px;letter-spacing:-.015em}
+h2 .no{display:inline-block;min-width:2.1em;color:var(--accent);font-variant-numeric:tabular-nums}
+.sub{color:var(--muted);margin:0 0 22px}
+h3{font-size:18px;margin:28px 0 10px}
+h4{font-size:15px;margin:0 0 6px}
+p{margin:0 0 14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.callout{border-radius:var(--r);padding:16px 20px;margin:0 0 18px;border:1px solid transparent}
+.callout b.t{display:block;margin-bottom:4px}
+.c-warn{background:var(--warn-soft);border-color:color-mix(in srgb,var(--warn) 35%,transparent)}
+.c-info{background:var(--info-soft);border-color:color-mix(in srgb,var(--info) 35%,transparent)}
+.c-ok{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 35%,transparent)}
+.c-acc{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.callout p:last-child{margin-bottom:0}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surface);margin:0 0 16px}
+.tri>div{padding:16px 18px;border-right:1px solid var(--line)}
+.tri>div:last-child{border-right:0}
+.tri .lab{font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--accent);margin-bottom:6px;display:block}
+.tri p{font-size:15px;margin:0 0 8px}
+.tri ul{margin:0;padding-left:18px;font-size:15px}
+.tri-title{font-weight:800;margin:22px 0 8px;font-size:16px}
+.num{font-size:34px;font-weight:800;letter-spacing:-.02em;color:var(--accent);line-height:1.1;font-variant-numeric:tabular-nums}
+.num small{font-size:14px;color:var(--muted);font-weight:600;margin-left:4px}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.kpi .card{padding:14px 16px}
+.kpi p{margin:6px 0 0;font-size:13px;color:var(--muted);line-height:1.5}
+table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--surface)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);margin:0 0 16px}
+.tw table{min-width:640px}
+th,td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--muted);background:color-mix(in srgb,var(--surface) 70%,var(--bg));white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.k{font-weight:700;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:6px;margin-right:4px}
+.t-ok{background:var(--ok-soft);color:var(--ok)} .t-warn{background:var(--warn-soft);color:var(--warn)} .t-info{background:var(--info-soft);color:var(--info)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.tabs button{padding:8px 16px;font-weight:700}
+.tabs button[aria-selected="true"]{background:var(--accent);color:var(--surface);border-color:var(--accent)}
+.panel[hidden]{display:none}
+.sem{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.sem .card h4{color:var(--accent);font-size:16px}
+.sem dl{margin:0;font-size:14.5px}
+.sem dt{font-weight:800;font-size:12.5px;color:var(--muted);margin-top:10px;letter-spacing:.03em}
+.sem dd{margin:2px 0 0}
+details{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:0 0 10px}
+summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"＋";color:var(--accent);margin-right:8px;font-weight:800}
+details[open] summary::before{content:"－"}
+details .in{padding:0 18px 14px}
+.bars svg{width:100%;height:auto;display:block}
+.bars text{font-size:12px;fill:var(--ink);font-family:inherit}
+.legend{font-size:13px;color:var(--muted);margin:8px 0 0}
+.timeline{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;position:relative;margin:0 0 18px}
+.timeline::before{content:"";position:absolute;left:0;right:0;top:11px;height:2px;background:var(--line)}
+.timeline .ev{position:relative;padding:28px 10px 0 0;font-size:13.5px;line-height:1.5}
+.timeline .ev::before{content:"";position:absolute;top:5px;left:0;width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}
+.timeline .ev b{display:block;font-size:13px;color:var(--accent)}
+.ck{list-style:none;margin:0;padding:0}
+.ck li{border-bottom:1px solid var(--line);padding:10px 0}
+.ck li:last-child{border-bottom:0}
+.ck label{display:flex;gap:12px;cursor:pointer;align-items:flex-start}
+.ck input{margin-top:6px;width:18px;height:18px;accent-color:var(--accent);flex:none}
+.ck .d{font-size:13px;color:var(--muted)}
+.ck input:checked + span > span:first-child{color:var(--muted);text-decoration:line-through}
+.ckhead{font-weight:800;color:var(--accent);margin:22px 0 4px;font-size:15px}
+.prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 4px}
+.prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px}
+.quote{border-left:3px solid var(--accent);padding:2px 0 2px 14px;margin:0 0 14px;color:var(--muted)}
+.src li{margin-bottom:6px;font-size:14px}
+footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--muted);font-size:13.5px}
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:0}
+  nav.toc{min-width:0}
+  nav.toc{position:static;max-height:none;margin-bottom:24px}
+  nav.toc ol{display:flex;flex-wrap:wrap;gap:6px;border-left:0}
+  nav.toc a{border:1px solid var(--line);border-radius:999px;padding:4px 12px;margin:0;background:var(--surface)}
+  nav.toc a.on{border-color:var(--accent)}
+  .g3,.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .g2,.g3,.sem,.kpi{grid-template-columns:1fr}
+  .tri{grid-template-columns:1fr}
+  .tri>div{border-right:0;border-bottom:1px solid var(--line)}
+  .tri>div:last-child{border-bottom:0}
+  .timeline{grid-template-columns:1fr;gap:10px}
+  .timeline::before{left:6px;right:auto;top:0;bottom:0;width:2px;height:auto}
+  .timeline .ev{padding:0 0 0 28px}
+  .timeline .ev::before{top:4px}
+  header.hero{padding-top:36px}
+}
+@media print{
+  nav.toc,.tools,.tabs{display:none}
+  .layout{display:block}
+  .panel[hidden]{display:block}
+  body{background:#fff;color:#000}
+  .card,.tri,details,.tw{box-shadow:none;break-inside:avoid}
+  details{display:block}
+  details .in{display:block}
+}
+</style>
+<link rel="stylesheet" href="/css/yeonwoo.css">
+</head>
+<body>
+<header class="yw-head"><a href="/" class="yw-logo">최승환 · Jecheon</a><nav class="yw-nav" aria-label="연우 자료"><a href="/yeonwoo_suneung_roadmap.html">로드맵</a><a href="/yeonwoo_suneung_map.html">출제지도</a><a href="/yeonwoo_ebs_winter_2028.html">EBS 설명회</a><a href="/yeonwoo_hakpyeong.html">학평 대비</a><a href="/yeonwoo_admission_talk.html">설명회 정리</a><a href="/yeonwoo_career_prep.html">진로 준비</a><a href="/yeonwoo_career_guide.html" class="active" aria-current="page">진로·학업</a></nav><button type="button" id="theme-toggle" onclick="toggleTheme()">☾ 다크</button></header>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">연우의 일상 · 진로·학업 설계 보고서</p>
+    <h1>2027 고1에서 2030학년도 대입까지,<br>연우의 진로·학업 설계 가이드</h1>
+    <p class="lead">입시 제도의 실제 구조, 전자공학·반도체 진로의 현실, 보유 자료 두 건의 충돌 지점을 분석하고, 학기별 로드맵과 12개월 실행 체크리스트로 정리했습니다. 목표는 합격 자체보다 연우가 지치지 않고 3년을 완주하는 구조를 만드는 것입니다.</p>
+    <div class="chips">
+      <span class="chip">작성 2026-11-05</span>
+      <span class="chip">대상 연우(중3)</span>
+      <span class="chip">2027.03 고1 입학 → 2030학년도 대입</span>
+      <span class="chip">프로젝트 자료 3건 + 보도 8건</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <nav class="toc" aria-label="목차">
+    <ol id="tocList">
+      <li><a href="#s0">0. 전제와 사용법</a></li>
+      <li><a href="#s1">1. 핵심 판단 6가지</a></li>
+      <li><a href="#s2">2. 입시 환경 분석</a></li>
+      <li><a href="#s3">3. 진로 분석</a></li>
+      <li><a href="#s4">4. 보유 자료 대조</a></li>
+      <li><a href="#s5">5. 3년 로드맵</a></li>
+      <li><a href="#s6">6. 과목 선택 설계</a></li>
+      <li><a href="#s7">7. 학생부 작성 원칙</a></li>
+      <li><a href="#s8">8. 전형·지원 전략</a></li>
+      <li><a href="#s9">9. 지속 가능성 설계</a></li>
+      <li><a href="#s10">10. 분기점과 대안</a></li>
+      <li><a href="#s11">11. 12개월 체크리스트</a></li>
+      <li><a href="#s12">12. 한계와 출처</a></li>
+    </ol>
+    <div class="tools">
+      <button type="button" onclick="window.print()">인쇄·PDF</button>
+    </div>
+  </nav>
+
+  <main>
+
+<!-- 0 -->
+<section id="s0">
+  <h2><span class="no">0</span>전제와 사용법</h2>
+  <p class="sub">이 가이드가 무엇을 근거로, 어떤 가정 위에 서 있는지 먼저 밝힙니다.</p>
+
+  <div class="callout c-warn">
+    <b class="t">가정 1. 대상은 연우이며, 방향 가설은 전자공학(반도체·전기 현상)입니다.</b>
+    <p>프로젝트 "연우의 일상"에 올라온 「전자공학과 학기별 탐구전략 안내서」(2026-10-31)가 전자공학을 전제로 작성되어 있어 이를 방향 가설로 삼았습니다. 다만 이 자료만으로 연우 본인의 흥미가 확인된 것은 아니므로, 본 가이드는 전자공학을 확정안이 아니라 <b>검증할 가설</b>로 다룹니다(10장 분기점 참조).</p>
+  </div>
+  <div class="callout c-warn">
+    <b class="t">가정 2. 연우의 성적·성향 데이터는 없습니다.</b>
+    <p>중학교 성적, 과목별 강약, 체력, 선호하는 학습 방식은 입력되지 않았습니다. 따라서 목표 대학 수준이나 합격 가능성은 제시하지 않았고, 모든 전략은 "어떤 조건이면 무엇을 한다"는 구조로 작성했습니다. 11장 체크리스트 첫 항목이 이 공백을 메우는 작업입니다.</p>
+  </div>
+  <div class="callout c-info">
+    <b class="t">대입 연도 계산</b>
+    <p>2027년 3월 고1 입학이면 고3은 2029년이고, 수능은 2029년 11월, 대입은 <b>2030학년도</b>입니다. 2025년 고1부터 적용된 2022 개정 교육과정과 2028 대입 개편이 그대로 적용되는 코호트입니다.</p>
+  </div>
+
+  <div class="timeline" aria-label="핵심 일정">
+    <div class="ev"><b>2026.12~2027.02</b>고입 마무리, 겨울방학 준비</div>
+    <div class="ev"><b>2027.03</b>고1 입학</div>
+    <div class="ev"><b>2027.04경</b>2030학년도 대학별 주요 사항 예고(추정)</div>
+    <div class="ev"><b>2028.04경</b>2030학년도 대학별 시행계획 공개(추정)</div>
+    <div class="ev"><b>2029.09</b>수시 원서 접수(6회)</div>
+    <div class="ev"><b>2029.11</b>수능, 이후 정시</div>
+  </div>
+  <p class="legend">"추정" 표시는 2028학년도 시행계획이 2026년 4월에 공개된 전례에서 유추한 것으로, 2030학년도의 실제 일정은 대교협 공지로 확인해야 합니다.</p>
+
+  <div class="card">
+    <h4>각 장의 읽는 법</h4>
+    <p style="margin:0">분석 장(2~4장)은 <b>근거 → 해석 → 시사점</b> 순서로 썼습니다. 실행 장(5~11장)은 바로 쓸 수 있는 표와 체크리스트 중심입니다. 사실로 확인한 내용과 제가 해석한 내용은 문장에서 구분했으며, 확인하지 못한 항목은 12장에 모아 두었습니다.</p>
+  </div>
+</section>
+
+<!-- 1 -->
+<section id="s1">
+  <h2><span class="no">1</span>핵심 판단 6가지</h2>
+  <p class="sub">전체 분석에서 의사결정에 직접 영향을 주는 결론만 추렸습니다.</p>
+  <div class="grid g2">
+    <div class="card"><h4>① 고1의 목표는 "전공 확정"이 아니라 "방향 + 습관"</h4>
+      <p style="margin:0">강연 자료는 1학년은 계열 방향만, 2학년에 전공, 3학년에 심화로 가는 순서를 제시하고, 너무 이른 전공 특성 표출은 오히려 독이 된다고 경고합니다. 고1은 측정·모델링·코딩이라는 폭 넓은 축으로 시작하고 반도체는 2학년부터 비중을 키웁니다.</p></div>
+    <div class="card"><h4>② 승부처는 고1~고2 내신과 탐구의 연속성</h4>
+      <p style="margin:0">내신은 5등급 상대평가로 바뀌고, 서울 주요대의 정시 비율은 줄었습니다. 수시 학생부 비중이 큰 구조에서 고3 1학기까지의 기록이 전부입니다. 한 번 시작한 질문을 끝맺는 이력이 학종의 핵심입니다.</p></div>
+    <div class="card"><h4>③ 반도체 수요는 실재하나 학사 신입의 문은 좁다</h4>
+      <p style="margin:0">채용은 늘고 있지만 기업은 석·박사와 경력자를 우선하고 채용은 수시로 바뀌고 있습니다. 학부 입학 시점부터 대학원 진학을 선택지로 열어 두는 설계가 안전합니다. 반도체 한 곳에 전부 거는 구조는 피해야 합니다.</p></div>
+    <div class="card"><h4>④ 안내서의 35개 탐구는 "메뉴"이지 "과제"가 아니다</h4>
+      <p style="margin:0">3년 동안 35개를 모두 수행하는 것은 현실적이지 않고, 안내서 스스로도 학기당 2~3개 연결을 권합니다. 연우의 의문에서 출발한 4~5개 줄기를 끝까지 완결하는 편이 훨씬 강합니다.</p></div>
+    <div class="card"><h4>⑤ 진로선택과목은 "수강 이유"를 만들기 좋은 자리</h4>
+      <p style="margin:0">전자기와 양자, 미적분Ⅱ, 기하 같은 과목은 전공 연계 근거가 분명하고 상대등급 부담이 적은 것으로 안내됩니다. 다만 학교가 개설하는지가 먼저이며, 개설되지 않으면 공동교육과정이나 온라인학교를 확인해야 합니다.</p></div>
+    <div class="card"><h4>⑥ 행복은 결과가 아니라 설계 변수</h4>
+      <p style="margin:0">수면, 체력, 관계, 연우 본인의 선택권을 계획의 제약 조건으로 넣었습니다. 3년 지속이 불가능한 계획은 성적과 무관하게 실패한 계획입니다(9장).</p></div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2><span class="no">2</span>입시 환경 분석</h2>
+  <p class="sub">제도 변화가 연우의 3년 설계에 어떤 제약과 기회를 만드는지 분석합니다.</p>
+
+  <p class="tri-title">2-1. 내신은 5등급 상대평가로 바뀌었다</p>
+  <div class="tri">
+    <div><span class="lab">근거</span>
+      <ul>
+        <li>2028 대입 개편 확정안에 따라 내신이 9등급에서 5등급으로 바뀌고, 과목마다 성취도(A~E)와 상대 등급(1~5)이 함께 기재됩니다.</li>
+        <li>1등급 비율이 상위 4%에서 10%로 넓어집니다.</li>
+        <li>사회·과학 융합선택 9과목은 상대 등급을 산출하지 않습니다.</li>
+      </ul></div>
+    <div><span class="lab">해석</span>
+      <p>1등급 문턱은 낮아졌지만, 등급 구간이 넓어진 만큼 같은 등급 안의 학생은 구별되지 않습니다. 대학은 성취도(A~E), 원점수, 세부 기재로 변별하려 할 가능성이 높아, 등급만 맞추는 학습은 한계가 있습니다. 반대로 구간 경계에서의 하락은 한 등급을 통째로 잃게 하므로 실수 관리가 중요해집니다.</p></div>
+    <div><span class="lab">시사점</span>
+      <ul>
+        <li>고1 공통과목 4학기 시험을 "한 번도 크게 무너지지 않는 것"이 첫 목표입니다.</li>
+        <li>진로선택·융합선택의 정확한 평가 방식은 학교 학업성적관리규정으로 확인합니다.</li>
+      </ul></div>
+  </div>
+
+  <div class="card bars" style="margin:0 0 20px">
+    <h4>등급 구간 폭 비교(누적 상위 %)</h4>
+    <svg viewBox="0 0 600 150" role="img" aria-label="9등급제와 5등급제의 구간 폭 비교">
+      <text x="0" y="14" style="font-weight:700">기존 9등급</text>
+      <g id="b9"></g>
+      <text x="0" y="86" style="font-weight:700">5등급(2022 개정)</text>
+      <g id="b5"></g>
+    </svg>
+    <p class="legend">9등급은 4·7·12·17·20·17·12·7·4%, 5등급은 10·24·32·24·10%입니다. 5등급제의 1등급은 상위 10%, 2등급까지는 상위 34%입니다.</p>
+  </div>
+
+  <p class="tri-title">2-2. 수능은 통합형이 되고, 정시 비중은 줄어드는 중이다</p>
+  <div class="tri">
+    <div><span class="lab">근거</span>
+      <ul>
+        <li>2028 수능은 선택과목 없이 모든 수험생이 같은 시험을 보며, 사회·과학은 통합사회·통합과학으로 출제됩니다. 심화수학(미적분Ⅱ·기하)은 수능에서 제외됩니다.</li>
+        <li>2028학년도 전국 모집은 수시 80.8%, 정시 19.2%이고 정시 비율은 2026학년도 20.1%, 2027학년도 19.7%에 이어 줄고 있습니다.</li>
+        <li>서울대 정시 비율은 41.5%에서 34.3%로, 연세대는 43.1%에서 33.8%로 낮아졌습니다.</li>
+      </ul></div>
+    <div><span class="lab">해석</span>
+      <p>수능 범위가 공통 중심으로 좁아지면 수능 자체의 변별은 약해지고, 대학은 내신과 서류로 변별을 보완합니다. 실제로 일부 대학은 정시에서도 교과나 서류를 반영합니다. 연우의 시점(2030학년도)에는 이 경향이 더 진행되었을 수도, 조정되었을 수도 있어 단정할 수 없습니다.</p></div>
+    <div><span class="lab">시사점</span>
+      <ul>
+        <li>"내신·서류·수능 중 하나만 믿는" 전략은 위험합니다. 내신을 기반으로 하되 수능 기본기를 병행합니다.</li>
+        <li>미적분Ⅱ·기하는 수능 대비가 아니라 전공 준비와 수강 근거를 위한 선택입니다.</li>
+      </ul></div>
+  </div>
+
+  <p class="tri-title">2-3. 고교학점제는 이수 기준이 완화되는 방향으로 조정 중이다</p>
+  <div class="tri">
+    <div><span class="lab">근거</span>
+      <ul>
+        <li>2026학년도부터 선택과목은 출석률(3분의 2 이상)만으로 이수를 판단합니다. 기존에는 학업성취율 40% 이상도 요구했습니다.</li>
+        <li>공통과목의 최소 성취수준 보장지도와 학업성취율 반영을 두고 교원단체는 저성취 학생 배제 우려를 제기했고, 교육부는 보완하겠다는 입장입니다.</li>
+        <li>과목 개설 여건을 위해 온라인학교·공동교육과정 거점학교에 교원이 추가 배치됩니다.</li>
+      </ul></div>
+    <div><span class="lab">해석</span>
+      <p>제도는 아직 조정 중이어서 세부 기준이 연우 입학 시점까지 바뀔 수 있습니다. 한편 소규모 학교나 농산어촌에서 과목 개설이 제한되는 문제를 온라인학교와 공동교육과정으로 메우는 방향은 분명합니다.</p></div>
+    <div><span class="lab">시사점</span>
+      <ul>
+        <li>진학할 학교가 정해지면 첫 작업은 그 학교의 교육과정 편성표 확인입니다.</li>
+        <li>원하는 선택과목이 없으면 공동교육과정·온라인학교 수강 가능 여부를 고1 2학기에 문의합니다.</li>
+      </ul></div>
+  </div>
+
+  <p class="tri-title">2-4. 수시는 6회 제한이 있고, 과학기술원은 별도다</p>
+  <div class="tri">
+    <div><span class="lab">근거</span>
+      <ul>
+        <li>2027학년도 수시 지원 수험생은 1인당 평균 4.96회 지원했고, 6회 제한을 위반한 사례가 428명 확인되었습니다(대교협, 2026-10-15 보도).</li>
+        <li>강연 자료는 KAIST·GIST·DGIST·UNIST·KENTECH 등 과학기술원이 6회 제한과 별도로 지원 가능하다고 안내합니다.</li>
+        <li>서울대 수시 지역균형전형은 자사고·외고·국제고·과학고·영재학교 학생이 지원할 수 없습니다.</li>
+      </ul></div>
+    <div><span class="lab">해석</span>
+      <p>전자공학은 과학기술원과 일반 대학 양쪽에 지원 선택지가 있는 전공이어서, 8장의 지원 카드를 6개 안에서 어떻게 배치하느냐가 전략의 일부가 됩니다. 고교 유형 선택이 일부 전형의 지원 자격을 바꾼다는 점도 고입 판단의 변수입니다.</p></div>
+    <div><span class="lab">시사점</span>
+      <ul>
+        <li>고1부터 "나의 6장 카드"를 가설 상태로 두고 학기마다 갱신합니다(8장).</li>
+        <li>과학기술원의 모집 시기와 전형은 해마다 확인합니다.</li>
+      </ul></div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2><span class="no">3</span>진로 분석 · 전자공학·반도체</h2>
+  <p class="sub">"수요가 많다"는 말의 실제 의미와 한계를 숫자로 확인합니다.</p>
+
+  <div class="kpi">
+    <div class="card"><div class="num">84.4<small>%</small></div><p>전자·반도체 업종의 2026 신입 채용 확정 기업 비율(17개 업종 중 최고, 전년 대비 +23.8%p)</p></div>
+    <div class="card"><div class="num">~1.2<small>만 명/년</small></div><p>삼성전자 신입 채용 규모(5년 6만 명 로드맵)</p></div>
+    <div class="card"><div class="num">8,500<small>명</small></div><p>SK그룹 2026 채용 목표(500명 상향, 증원분 대부분 하이닉스 신규 라인)</p></div>
+    <div class="card"><div class="num">+2.8<small>%</small></div><p>2026 상반기 반도체 고용 증가율(약 4,000명 순증, 10대 주력 업종 중 유일하게 증가)</p></div>
+  </div>
+
+  <div class="tri">
+    <div><span class="lab">근거</span>
+      <ul>
+        <li>수요는 확대되고 있으나 기업은 학사 신입보다 석·박사급 전문 인력과 직무 숙련자 확보에 초점을 두고 있습니다.</li>
+        <li>채용이 수시 중심으로 바뀌며 경력자에게 유리해졌고, 신입 진입 장벽이 높아졌다는 지적이 있습니다.</li>
+        <li>다른 업종의 채용이 좁아지며 이공계 지원자가 반도체로 몰려 경쟁이 심해졌다는 분석이 있습니다.</li>
+        <li>청주 패키징 팹, 용인 클러스터 등 신규 라인 소식이 있어 충북 거주 학생에게는 지역 접근성이 장점입니다.</li>
+      </ul></div>
+    <div><span class="lab">해석</span>
+      <p>연우가 학부를 마치는 시점은 2034년 전후입니다. 지금의 호황 수치는 8년 뒤를 보장하지 않습니다. 반대로 "신입이 어렵다"는 지금의 단기 병목도 8년 뒤에는 달라질 수 있습니다. 이 불확실성 앞에서 합리적인 전략은 반도체를 목표로 하되, 반도체 밖으로도 이동 가능한 <b>전자공학의 공통 기반</b>(회로, 신호, 임베디드, 데이터)을 두껍게 쌓는 것입니다.</p></div>
+    <div><span class="lab">시사점</span>
+      <ul>
+        <li>학부 선택 기준에 "대학원 연계(학석사 연계과정, 연구실 개방성)"를 포함합니다.</li>
+        <li>탐구 줄기는 소자·물리에만 몰리지 않게, 회로·계측과 신호·SW를 절반 이상 유지합니다(안내서 4장 원칙과 일치).</li>
+        <li>"반도체를 좋아한다"는 말과 "전자공학을 직업으로 하고 싶다"는 말은 다릅니다. 이 둘을 구별하는 검증 질문을 10장에 두었습니다.</li>
+      </ul></div>
+  </div>
+
+  <h3>진로 갈래 지도</h3>
+  <div class="tw"><table>
+    <thead><tr><th>갈래</th><th>하는 일</th><th>필요 기반</th><th>학부 이후 경로</th><th>유의점</th></tr></thead>
+    <tbody>
+      <tr><td class="k">소자·공정</td><td>소자 구조 설계, 공정 개발, 수율 개선</td><td>물리전자, 반도체공학·공정, 통계</td><td>대학원 비중 높음</td><td>대형 제조사 중심, 근무지가 정해지는 편</td></tr>
+      <tr><td class="k">회로·집적회로 설계</td><td>아날로그·디지털 회로, VLSI, SoC, 팹리스</td><td>전자회로, 논리회로, HDL, EDA 툴</td><td>대학원 또는 설계 직군 공채</td><td>학부 때 툴 경험이 차이를 만듦</td></tr>
+      <tr><td class="k">신호·통신·AI</td><td>신호처리, 통신, 영상, 머신러닝, 인공지능 반도체</td><td>신호와시스템, 확률, 프로그래밍</td><td>산업 폭이 넓어 전환이 쉬움</td><td>소프트웨어 직군과 경쟁</td></tr>
+      <tr><td class="k">임베디드·시스템</td><td>마이크로컨트롤러, 펌웨어, 로봇·자동차·의료기기</td><td>컴퓨터구조, 임베디드, C 언어</td><td>학부 취업 비중이 상대적으로 높음</td><td>반도체 외 산업으로의 이동성이 가장 큼</td></tr>
+      <tr><td class="k">연구·학계·공공</td><td>출연연, 대학, 표준·정책</td><td>대학원, 논문 역량</td><td>박사 과정</td><td>소요 기간이 길고 선택과 집중이 필요</td></tr>
+    </tbody>
+  </table></div>
+  <p class="legend">갈래별 "학부 취업 비중"은 정량 근거를 확인하지 못한 일반적 경향이므로 참고용입니다. 지원 단계에서 대학별 졸업생 진로 통계로 대체해야 합니다.</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2><span class="no">4</span>보유 자료 대조 · 두 문서가 말하는 것과 충돌하는 지점</h2>
+  <p class="sub">프로젝트에 있는 「학생부 설계 강연 노트·PDF」와 「전자공학과 탐구전략 안내서」를 함께 읽으면 서로 긴장하는 부분이 있습니다.</p>
+
+  <div class="tw"><table>
+    <thead><tr><th>쟁점</th><th>강연 자료의 입장</th><th>안내서의 설계</th><th>본 가이드의 조정</th></tr></thead>
+    <tbody>
+      <tr><td class="k">전공 노출 시기</td><td>1학년은 계열 방향만, 너무 이른 구체적 전공 표출은 독</td><td>1학년 1학기부터 반도체 중심 탐구(1-1-① 등)</td><td>1학년은 측정·모델링·코딩 축, 반도체 비중은 낮게. 2학년부터 전공 좁히기</td></tr>
+      <tr><td class="k">주제의 수준</td><td>고교 수준을 넘는 기록은 오히려 독. 얕은 지식으로 전문성을 드러내면 간파됨</td><td>2·3학년에 밴드갭, 동적 저항, 푸리에 스펙트럼 등 대학 개념 도입</td><td>대학 개념은 "고교 개념으로 해석 가능한 범위"까지만. 서술은 직접 확인한 것과 문헌으로 아는 것을 구분</td></tr>
+      <tr><td class="k">기록 방식</td><td>역량을 판단하는 문장보다 역량이 보이는 장면. 실패·변인 분석·수정 장면이 좋음</td><td>"기대 세특 기록 예시" 제시</td><td>예시 문장은 형식 참고용. 실제 기록은 연우의 실험 장면에서 나온 내용만 사용</td></tr>
+      <tr><td class="k">분량</td><td>한 질문을 오래, 여러 관점에서. 미완의 탐구가 없어야 함</td><td>학기당 교과 7개 + 창체 3개, 총 35개</td><td>학기당 2~3개 완결. 나머지 후보는 "씨앗 노트"에만 보관</td></tr>
+      <tr><td class="k">수강 이유</td><td>수강 목록은 비슷하므로 "왜 이 과목을 골랐는가"가 차이를 만듦</td><td>고교-대학 연계표 제공</td><td>6장의 수강 이유 문장 틀로 과목별 한 줄을 미리 준비</td></tr>
+      <tr><td class="k">포트폴리오</td><td>모든 트랙을 채울 필요 없음. 강점 트랙은 3학년에서 완결, 약한 트랙은 한 꼭지 보완</td><td>소자·회로·신호 절반 이상 유지</td><td>7장의 트랙 매트릭스로 고2 겨울에 강약을 점검</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="callout c-acc">
+    <b class="t">종합 판단</b>
+    <p>두 자료는 모순이 아니라 단계가 다릅니다. 안내서는 3년 후에 도달할 모습을 보여 주고, 강연 자료는 거기에 이르는 속도와 표현을 제한합니다. 따라서 안내서의 방향은 받아들이되 1학년 시기의 전공 노출과 대학 수준 개념의 사용은 강연 기준으로 낮춰야 합니다.</p>
+  </div>
+  <div class="callout c-warn">
+    <b class="t">안내서의 실행상 주의점 3가지</b>
+    <p>첫째, 안내서의 과목 배치는 일반 편성 예시이므로 연우의 학교에서 해당 학기에 해당 과목이 열리지 않을 수 있습니다. 둘째, 플랑크 상수 "측정"이 아니라 "추정"으로 쓰라는 안내서 자신의 원칙을 끝까지 지켜야 합니다. 셋째, 교사 지도 아래 5V 이하로 실험할 환경이 학교에 없으면 동아리나 가정 실험으로 대체하되 안전 수칙을 먼저 정합니다.</p>
+  </div>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2><span class="no">5</span>3년 로드맵</h2>
+  <p class="sub">학년을 선택하면 학기별 카드가 바뀝니다. 탐구 번호(예 1-1-③)는 안내서의 번호입니다.</p>
+
+  <div class="tabs" role="tablist" aria-label="학년 선택">
+    <button role="tab" id="tab1" aria-selected="true" aria-controls="p1">고1 (2027)</button>
+    <button role="tab" id="tab2" aria-selected="false" aria-controls="p2">고2 (2028)</button>
+    <button role="tab" id="tab3" aria-selected="false" aria-controls="p3">고3 (2029)</button>
+  </div>
+
+  <div class="panel" id="p1" role="tabpanel" aria-labelledby="tab1">
+    <div class="callout c-acc"><b class="t">고1의 목표 · 넓게 재고, 기록하는 습관을 만들고, 내신 기반을 세운다</b>
+      <p>성공 기준은 세 가지입니다. 공통과목 네 번의 시험에서 큰 하락이 없을 것, 끝까지 마친 탐구가 최소 2건 있을 것, "씨앗 노트"에 질문이 20개 이상 쌓일 것.</p></div>
+    <div class="sem">
+      <div class="card"><h4>1학기 (3~7월)</h4><dl>
+        <dt>학업</dt><dd>시험 준비 루틴 확립(시험 3주 전 계획표, 오답 노트). 공통수학1에서 행렬과 방정식의 개념 연결에 시간을 더 배분.</dd>
+        <dt>탐구(택 2~3)</dt><dd>1-1-② 멀티미터 측정 오차 / 1-1-③ 키르히호프와 행렬 / 1-1-⑦ 이진수와 논리 게이트</dd>
+        <dt>창체</dt><dd>동아리는 실험·코딩 계열 우선. 없으면 교사 지도 아래 브레드보드 활동을 교내 프로그램으로 제안.</dd>
+        <dt>점검</dt><dd>중간고사 후 과목별 실수 유형 3가지 분류. 탐구 노트에 "예상과 달랐던 것" 항목이 채워졌는가.</dd></dl></div>
+      <div class="card"><h4>여름방학</h4><dl>
+        <dt>학업</dt><dd>1학기 취약 단원 복습 1회전. 2학기 공통과목 예습은 개념 수준까지만.</dd>
+        <dt>탐구</dt><dd>1학기 탐구 중 하나를 "같은 방법으로 무엇을 바꿔볼까"로 한 단계 확장(강연 자료의 심화 질문 틀).</dd>
+        <dt>휴식</dt><dd>최소 7일은 학습 계획 없는 기간으로 확보.</dd></dl></div>
+      <div class="card"><h4>2학기 (8~12월)</h4><dl>
+        <dt>학업</dt><dd>영어 독해량 확대(영문 데이터시트·기사는 탐구 소재로 활용). 통합과학에서 전기·물질 단원 심화.</dd>
+        <dt>탐구(택 2~3)</dt><dd>1-2-③ 전압-전류 그래프 / 1-2-② 서미스터 전자 온도계 / 1-2-⑦ 파이썬 그래프</dd>
+        <dt>창체</dt><dd>진로활동으로 대학 전자공학과 교육과정 읽기(안내서 1-2 진로활동). 개념어 20개 추출.</dd>
+        <dt>점검</dt><dd>2학년 선택과목 수요조사 시기(학교별 상이)를 놓치지 않기.</dd></dl></div>
+      <div class="card"><h4>고1 겨울 (12~2월)</h4><dl>
+        <dt>의사결정</dt><dd>트랙 매트릭스(7장) 1차 작성. 흥미가 오른 장면 상위 3개와 지루했던 장면 상위 3개를 연우가 직접 기록.</dd>
+        <dt>설계</dt><dd>2학년 선택과목 확정 전 "수강 이유 한 줄" 초안 작성.</dd></dl></div>
+    </div>
+  </div>
+
+  <div class="panel" id="p2" role="tabpanel" aria-labelledby="tab2" hidden>
+    <div class="callout c-acc"><b class="t">고2의 목표 · 전공을 좁히고, 하나의 질문을 깊게 판다</b>
+      <p>안내서 6장의 LED 심화 사다리를 중심 줄기로 삼되, 학기 말마다 "이 줄기를 계속 팔 것인가"를 연우가 스스로 결정합니다. 고2 1학기 말이 전공 분기점입니다.</p></div>
+    <div class="sem">
+      <div class="card"><h4>1학기</h4><dl>
+        <dt>학업</dt><dd>선택과목 첫 학기. 일반선택(대수, 물리학, 화학)은 내신 5등급에 직접 반영되므로 시험 관리를 우선.</dd>
+        <dt>탐구(택 2~3)</dt><dd>2-1-④ 로그 그래프와 지수함수 / 2-1-① RC 회로 / 2-1-⑥ 데이터시트 읽기</dd>
+        <dt>동아리</dt><dd>LED 특성 실험 설계(가설·변인·안전 수칙 문서화).</dd>
+        <dt>점검</dt><dd>학기 말에 10장 분기점 질문에 연우가 직접 답하기.</dd></dl></div>
+      <div class="card"><h4>2학기</h4><dl>
+        <dt>학업</dt><dd>미적분Ⅰ 진행. 변화율 개념을 회로 곡선 해석으로 연결.</dd>
+        <dt>탐구(택 2~3)</dt><dd>2-2-① 플랑크 상수 추정(경로 B) / 2-2-⑤ 저항값 분포 / 2-2-③ 가시광 통신(경로 F) 중 선택</dd>
+        <dt>동아리</dt><dd>아두이노 자동 측정기(경로 D)로 손 측정 결과 검증.</dd>
+        <dt>점검</dt><dd>"귀환" 문장 작성 · 새로 배운 개념으로 처음 실험을 다시 해석한 내용.</dd></dl></div>
+      <div class="card"><h4>고2 겨울</h4><dl>
+        <dt>의사결정</dt><dd>트랙 매트릭스 2차 평가. 강점 트랙 1개, 보완 트랙 1개를 확정.</dd>
+        <dt>지원 카드</dt><dd>지원 후보 대학 8~10곳의 교육과정과 전형을 표로 정리(8장).</dd>
+        <dt>시험</dt><dd>3학년 선택과목 확정. 수능 최저 요구 여부를 후보 대학별로 확인.</dd></dl></div>
+      <div class="card"><h4>시행계획 확인 시점</h4><dl>
+        <dt>일정</dt><dd>2028년 4월경 2030학년도 대학별 시행계획이 공개될 것으로 추정됩니다. 공개 즉시 후보 대학의 전형 구조와 수능 최저를 갱신합니다.</dd></dl></div>
+    </div>
+  </div>
+
+  <div class="panel" id="p3" role="tabpanel" aria-labelledby="tab3" hidden>
+    <div class="callout c-acc"><b class="t">고3의 목표 · 새 탐구를 늘리지 않고, 완결하고, 말할 수 있게 만든다</b>
+      <p>안내서가 지적하듯 3학년 2학기는 수시 서류에 반영되지 않습니다. 3학년 1학기까지 쌓은 기록을 종합하고, 면접과 수능으로 에너지를 옮깁니다.</p></div>
+    <div class="sem">
+      <div class="card"><h4>1학기</h4><dl>
+        <dt>탐구</dt><dd>3-1-① LED 연구 종합 보고서 완결, 3-1-⑥ 영어 초록. 새 주제는 시작하지 않음.</dd>
+        <dt>학업</dt><dd>내신 마지막 학기. 수능 기본기(국·수·영·통합사회·통합과학) 병행.</dd>
+        <dt>준비</dt><dd>탐구 4~5개를 각각 1분 안에 "질문 → 방법 → 결과 → 다음 질문"으로 말하는 연습.</dd></dl></div>
+      <div class="card"><h4>여름방학</h4><dl>
+        <dt>지원</dt><dd>8장 카드 확정(상향·적정·안정 배치). 수능 최저 충족 가능성을 모의고사 기준으로 점검.</dd>
+        <dt>면접</dt><dd>"왜 신소재·물리가 아니라 전자공학인가"에 답하는 근거를 실험 장면으로 정리.</dd></dl></div>
+      <div class="card"><h4>2학기 (9~11월)</h4><dl>
+        <dt>9월</dt><dd>수시 원서(최대 6회). 과학기술원은 별도 일정 확인.</dd>
+        <dt>10~11월</dt><dd>면접·구술, 수능 최저 대비. 수능 후 정시 병행 여부 결정.</dd></dl></div>
+      <div class="card"><h4>마무리</h4><dl>
+        <dt>기록</dt><dd>3년 탐구 발표회와 후배 멘토링(안내서 3-1 자율활동)은 부담이 되지 않는 범위에서만.</dd>
+        <dt>정리</dt><dd>결과와 무관하게 3년 탐구 노트를 한 권으로 제본해 보관.</dd></dl></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2><span class="no">6</span>과목 선택 설계</h2>
+  <p class="sub">전자공학 가설 기준의 선택과목 후보와 수강 이유 문장 틀입니다. 학교 개설 여부가 모든 것에 우선합니다.</p>
+
+  <div class="tw"><table>
+    <thead><tr><th>영역</th><th>후보 과목</th><th>전공 연계</th><th>수강 이유 문장 틀(예)</th></tr></thead>
+    <tbody>
+      <tr><td class="k">수학</td><td>대수, 미적분Ⅰ, 확률과 통계 → 미적분Ⅱ, 기하</td><td>미분방정식·선형대수·확률및랜덤변수, 전자기학의 벡터</td><td>"RC 회로 충전 곡선의 기울기를 해석하려면 순간변화율이 필요하여 미적분Ⅰ을 수강함"</td></tr>
+      <tr><td class="k">물리</td><td>물리학 → 전자기와 양자, 역학과 에너지</td><td>물리전자, 전자기학, 신호와시스템</td><td>"LED 색마다 문턱 전압이 다른 이유를 설명할 이론이 필요하여 전자기와 양자를 선택함"</td></tr>
+      <tr><td class="k">화학</td><td>화학</td><td>반도체 재료, 도핑, 공정</td><td>"규소 도핑의 원리를 원자 구조에서 이해하기 위해 화학을 수강함"</td></tr>
+      <tr><td class="k">정보</td><td>정보, 인공지능 기초, 데이터 과학</td><td>프로그래밍, 머신러닝, 측정 자료 처리</td><td>"측정 자료의 반복 처리를 자동화하려고 정보와 데이터 과학을 수강함"</td></tr>
+      <tr><td class="k">영어</td><td>영어Ⅰ·Ⅱ, 직무 영어</td><td>전공 영어강좌 3과목 이상(경희대 졸업요건 예시)</td><td>"영문 데이터시트를 읽고 보고하기 위해 영어 독해를 강화함"</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="callout c-info">
+    <b class="t">진로선택과목의 활용 원칙</b>
+    <p>일반선택과목은 5등급 상대평가가 적용되어 내신 관리의 중심이 되고, 전자기와 양자·미적분Ⅱ·기하 같은 진로선택과목은 성취도 중심 평가로 안내되어 도전 부담이 상대적으로 낮습니다. 따라서 일반선택에서 내신 기반을 만들고, 진로선택에서 전공 연계 근거를 쌓는 순서가 효율적입니다. 이 평가 방식은 학교 학업성적관리규정으로 반드시 재확인해야 합니다.</p>
+  </div>
+  <div class="callout c-warn">
+    <b class="t">강연 자료의 경고</b>
+    <p>합격자들의 과목 목록은 대부분 비슷해서 과목명만으로는 차이가 나지 않습니다. 같은 기하를 들어도 "수업을 잘 이해함"에서 끝나는 학생과 "직조 구조를 평면벡터 내적으로 모델링함"까지 가는 학생의 기록이 갈립니다. 과목을 고르는 시점에 이미 그 과목에서 무엇을 확인해 볼지를 한 줄이라도 정해 두십시오.</p>
+  </div>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2><span class="no">7</span>학생부 작성 원칙</h2>
+  <p class="sub">강연 자료와 안내서의 공통 원칙을 연우가 쓸 수 있는 형태로 압축했습니다. 학생부는 교사가 관찰한 내용을 기재하므로, 연우가 할 일은 "기록될 만한 장면을 만드는 것"입니다.</p>
+
+  <div class="card" style="margin-bottom:16px">
+    <h4>탐구 한 건의 표준 구조</h4>
+    <p class="mono" style="margin:0">교과 개념에서 출발한 질문 → 확인 방법(측정·비교) → 직접 확인한 것 → 예상과 달랐던 것 → 같은 방법으로 바꿔 본 변수 → 결과와 한계 → 다음 질문</p>
+  </div>
+
+  <div class="grid g2">
+    <div class="card"><h4><span class="tag t-ok">좋은 기록</span></h4>
+      <ul style="margin:0;padding-left:18px">
+        <li>실패, 변인 분석, 단계적 수정, 스스로 도출의 장면이 있다.</li>
+        <li>하나의 질문을 학기를 넘어 이어 간다.</li>
+        <li>수강 이유가 명확하다.</li>
+        <li>측정한 것과 문헌으로 확인한 것을 구분한다.</li>
+        <li>"추정"과 "측정"을 정확히 구분해 쓴다.</li>
+      </ul></div>
+    <div class="card"><h4><span class="tag t-warn">피할 기록</span></h4>
+      <ul style="margin:0;padding-left:18px">
+        <li>"조사함, 체험함, 발표함"으로 끝나는 동사 나열</li>
+        <li>측정기에서 치료법으로 옮겨 가는 식의 주제 이동</li>
+        <li>"탁월한", "깊은" 같은 근거 없는 판정어</li>
+        <li>정책을 비판하거나 해법을 제시하는 얕은 전문성</li>
+        <li>하나의 소재(LED)를 여러 과목에서 반복</li>
+      </ul></div>
+  </div>
+
+  <h3>트랙 매트릭스 · 고1 겨울, 고2 겨울에 연우가 직접 채우는 표</h3>
+  <div class="tw"><table>
+    <thead><tr><th>트랙</th><th>지금까지 한 것</th><th>흥미(1~5)</th><th>기록의 깊이(1~5)</th><th>다음 학기 한 꼭지</th></tr></thead>
+    <tbody>
+      <tr><td class="k">소자·물리</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="k">회로·계측</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="k">신호·소프트웨어</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="k">전자기·파동</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="k">산업·사회적 책임</td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table></div>
+  <p class="legend">모든 트랙을 채울 필요는 없습니다. 흥미와 깊이가 모두 높은 트랙은 3학년에서 완결하고, 약한 트랙은 한 꼭지만 보완합니다(강연 자료의 포트폴리오 원칙).</p>
+
+  <div class="callout c-warn">
+    <b class="t">반드시 지킬 선</b>
+    <p>활동을 대신 수행하거나 학생부 문장을 대신 만들어 주지 않습니다. 평가자는 얕은 지식과 대필의 흔적을 간파하고, 이는 학생 본인에게 가장 큰 손해로 돌아옵니다. 보호자의 역할은 재료(키트, 도서, 질문)를 준비하는 데까지입니다. 모든 실험은 5V 이하 저전압, 전류 제한 저항, 단락 방지를 지킵니다.</p>
+  </div>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <h2><span class="no">8</span>전형·지원 전략</h2>
+  <p class="sub">전형 구조는 해마다 바뀝니다. 아래는 구조를 이해하기 위한 틀이며, 확정 전략은 2028년 4월 시행계획 공개 후 세웁니다.</p>
+
+  <div class="tw"><table>
+    <thead><tr><th>전형 축</th><th>특징</th><th>연우 설계에서의 의미</th></tr></thead>
+    <tbody>
+      <tr><td class="k">학생부종합</td><td>2028학년도 8만 4,806명 선발, 수도권에서 증가. 서류와 면접으로 평가</td><td>탐구 연속성이 가장 직접 반영. 7장 원칙의 적용 대상</td></tr>
+      <tr><td class="k">학생부교과</td><td>2028학년도 15만 8,501명 선발. 내신 중심, 수능 최저 요구가 흔함</td><td>고1~고3 1학기 내신이 전부. 5등급 관리의 가치가 가장 큰 축</td></tr>
+      <tr><td class="k">지역인재</td><td>2028학년도 2만 7,446명 선발. 지역 소재 고교 졸업자 대상</td><td>충북 소재 고교 진학 시 충북권 대학 지역인재전형 자격 여부를 대학별로 확인</td></tr>
+      <tr><td class="k">과학기술원 등</td><td>6회 제한 밖에서 별도 지원(강연 자료 기준)</td><td>전자공학 지원자에게 추가 카드. 모집 시기·전형이 일반 대학과 다름</td></tr>
+      <tr><td class="k">정시(수능)</td><td>전국 19.2%, SKY는 줄어드는 추세. 일부 대학은 교과·서류 병행</td><td>수시 실패 시의 보험이자 수능 기본기의 이유. 단독 전략으로는 비중이 작음</td></tr>
+    </tbody>
+  </table></div>
+
+  <details><summary>수시 6장 카드의 배치 원칙(고2 겨울부터 가설로 운영)</summary><div class="in">
+    <p>① 상향 1~2장, 적정 2~3장, 안정 1~2장을 기본 비율로 두되, 학생부종합과 학생부교과를 한쪽으로 몰지 않습니다.<br>
+    ② 후보 대학마다 전자공학과(또는 전기전자·반도체 관련 학과)의 교육과정에서 연우의 탐구가 이어지는 과목 3개를 표로 연결합니다(안내서 3장 방식).<br>
+    ③ 수능 최저를 요구하는 카드는 모의고사 성적 기준으로 충족 가능성을 학기마다 갱신합니다.<br>
+    ④ 반도체 계약학과, 학석사 연계과정, 지역인재전형 같은 특수 트랙은 모집 인원과 의무 조건(재직 의무 등)이 대학마다 달라 개별 확인이 필요합니다. 본 가이드는 이 조건을 검증하지 못했습니다.</p>
+  </div></details>
+  <details><summary>고입 단계에서 확인할 것(진학 학교 확정 전)</summary><div class="in">
+    <p>고입 일정은 이미 막바지이므로 새 결정을 만들기보다 점검 중심으로 접근합니다. 진학할 학교의 2022 개정 교육과정 편성표, 물리·화학·정보·진로선택 개설 현황, 공동교육과정·온라인학교 연계 여부, 동아리 중 실험·코딩 계열 유무를 확인합니다. 자사고·외고·국제고 등 유형별 제도는 최근 변경 논의가 있어 현재 상태를 본 조사에서 확정하지 못했습니다. 해당 유형을 고려하는 경우에 한해 교육청 공지로 직접 확인하십시오.</p>
+  </div></details>
+</section>
+
+<!-- 9 -->
+<section id="s9">
+  <h2><span class="no">9</span>지속 가능성 설계 · 연우가 행복하게 완주하기 위하여</h2>
+  <p class="sub">프로젝트의 취지("연우가 행복하게 인생을 살기 위한 밑 작업")를 계획의 제약 조건으로 번역했습니다. 의지가 아니라 환경과 루틴으로 해결하는 방식입니다.</p>
+
+  <div class="tri">
+    <div><span class="lab">근거</span>
+      <ul>
+        <li>강연 자료는 기록의 문제를 "열심히 안 해서"가 아니라 "여러 교사의 기록을 한 줄로 이어 볼 사람이 없는 구조"에서 찾습니다.</li>
+        <li>3년·5학기 동안 한 학생에게 70~120개의 기록이 쌓이고, 이 모두를 학생 혼자 관리하는 것은 부담입니다.</li>
+      </ul></div>
+    <div><span class="lab">해석</span>
+      <p>연우에게도 같은 구조적 문제가 생깁니다. 기록을 이어 보는 역할을 연우의 의지에 맡기면 지치고, 시스템으로 줄이면 지속됩니다. 가정은 "감독자"가 아니라 "시스템 관리자"가 되는 편이 효과적입니다.</p></div>
+    <div><span class="lab">시사점</span>
+      <ul>
+        <li>월 1회 30분 점검 대화, 씨앗 노트 1권, 트랙 매트릭스 1장이라는 최소 시스템만 운영합니다.</li>
+      </ul></div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card"><h4>환경과 루틴(권장 최소 세트)</h4>
+      <ul style="margin:0;padding-left:18px">
+        <li>수면 시간은 시험 기간에도 줄이지 않는 고정 값으로 둡니다.</li>
+        <li>주 1회 학습과 무관한 활동(운동, 친구, 취미)을 일정표에 먼저 적습니다.</li>
+        <li>실험 키트는 집에 한 상자로 두어 "시작 비용"을 낮춥니다.</li>
+        <li>시험 3주 전 계획표와 시험 후 실수 유형 분류를 양식으로 고정합니다.</li>
+        <li>방학마다 7일 이상 완전한 휴식 구간을 둡니다.</li>
+      </ul></div>
+    <div class="card"><h4>월 1회 30분 점검 대화 5문항</h4>
+      <ol style="margin:0;padding-left:20px">
+        <li>이번 달 가장 재미있었던 장면은 무엇이었나요.</li>
+        <li>가장 지루하거나 힘들었던 장면은 무엇이었나요.</li>
+        <li>예상과 달랐던 것 하나를 말해 주세요.</li>
+        <li>다음 달 하고 싶은 것과 하기 싫은 것은 무엇인가요.</li>
+        <li>제가 도울 일, 하지 말아야 할 일은 무엇인가요.</li>
+      </ol></div>
+  </div>
+
+  <div class="callout c-info" style="margin-top:14px">
+    <b class="t">가정에서 만들고 있는 학습 앱의 활용</b>
+    <p>고1 공통과목 학습 보조 앱은 연우의 내신 기반을 돕는 도구입니다. 연우가 사용자 입장에서 기능 요청이나 오류 제보를 해 보는 경험은 정보 과목의 문제 해결 감각을 키울 수 있습니다. 다만 가족 프로젝트는 학생부 소재로 쓰지 않고, 학교 활동과 분리해 순수한 학습 자산으로 둡니다. 참여는 연우가 원할 때만 합니다.</p>
+  </div>
+
+  <div class="callout c-warn">
+    <b class="t">하지 않을 것</b>
+    <p>다른 학생과의 비교, 학기 초의 과도한 선행, 연우의 흥미가 확인되기 전의 전공 선언, 실험과 보고서의 대리 수행, 시험 직전 새 탐구 시작.</p>
+  </div>
+</section>
+
+<!-- 10 -->
+<section id="s10">
+  <h2><span class="no">10</span>분기점과 대안 경로</h2>
+  <p class="sub">전자공학이 맞는지를 틀린 뒤에 알면 늦습니다. 언제, 무엇을 보고 판단할지 미리 정해 둡니다.</p>
+
+  <div class="tw"><table>
+    <thead><tr><th>시점</th><th>검증 질문(연우가 답)</th><th>긍정 신호</th><th>부정 신호 시 이동</th></tr></thead>
+    <tbody>
+      <tr><td class="k">고1 1학기 말</td><td>측정하고 그래프를 그리는 일이 지루하지 않았는가</td><td>예상과 달랐던 값을 스스로 따져 봄</td><td>계열 폭을 넓혀 생명·화학·수리 탐구도 1건 시도</td></tr>
+      <tr><td class="k">고1 겨울</td><td>회로·코딩·물리 중 가장 오래 붙잡고 있던 것은</td><td>하나의 질문에 3주 이상 머묾</td><td>트랙 매트릭스 재조정</td></tr>
+      <tr><td class="k">고2 1학기 말</td><td>반도체 소자 자체가 좋은가, 만드는 시스템이 좋은가, 데이터가 좋은가</td><td>선택한 갈래의 심화 개념을 즐겁게 공부함</td><td>소자 → 회로·시스템/신호·AI로 이동</td></tr>
+      <tr><td class="k">고2 겨울</td><td>이 전공의 4년과 그 이후 일을 구체적으로 상상할 수 있는가</td><td>대학 교육과정 과목명에서 설렘이 있음</td><td>인접 전공(아래 표)으로 지원 카드 조정</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>인접 전공으로의 이동 비용</h3>
+  <div class="tw"><table>
+    <thead><tr><th>인접 전공</th><th>기존 탐구가 그대로 쓰이는 부분</th><th>추가로 필요한 것</th></tr></thead>
+    <tbody>
+      <tr><td class="k">전기·전자·반도체 계열</td><td>거의 전부</td><td>대학별 교육과정 확인</td></tr>
+      <tr><td class="k">컴퓨터공학·AI</td><td>정보, 데이터 분석, 자동 측정 코드</td><td>알고리즘·자료구조 관련 기록 한 꼭지</td></tr>
+      <tr><td class="k">신소재·재료</td><td>반도체 재료, 도핑, 온도 특성, 화학 탐구</td><td>화학·재료 관점의 탐구 한 꼭지</td></tr>
+      <tr><td class="k">물리·응용물리</td><td>플랑크 상수 추정, 양자 개념, 전자기</td><td>이론적 해석의 깊이</td></tr>
+      <tr><td class="k">의공학·바이오</td><td>센서, 신호처리, 계측</td><td>생체 신호 소재의 탐구 한 꼭지</td></tr>
+    </tbody>
+  </table></div>
+  <p class="legend">탐구를 "전자공학 전용"으로 쓰지 않고 측정·모델링·코딩 같은 이동 가능한 역량으로 쓰면, 방향이 바뀌어도 기록이 사라지지 않습니다. 이것이 1학년 반도체 비중을 낮춘 또 하나의 이유입니다.</p>
+</section>
+
+<!-- 11 -->
+<section id="s11">
+  <h2><span class="no">11</span>12개월 실행 체크리스트</h2>
+  <p class="sub">2026년 11월부터 2027년 하반기까지의 실행 항목입니다. 체크 상태는 이 브라우저에만 저장됩니다.</p>
+  <div class="card" style="margin-bottom:14px">
+    <b id="progText">0 / 0 완료</b>
+    <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+    <button type="button" id="ckReset" style="margin-top:6px">체크 초기화</button>
+  </div>
+  <div class="card"><ul class="ck" id="ckList"></ul></div>
+</section>
+
+<!-- 12 -->
+<section id="s12">
+  <h2><span class="no">12</span>한계와 출처</h2>
+  <p class="sub">확인하지 못한 항목을 숨기지 않고 모았습니다.</p>
+
+  <div class="callout c-warn">
+    <b class="t">확인하지 못했거나 불확실한 항목</b>
+    <ul style="margin:6px 0 0;padding-left:18px">
+      <li>연우 본인의 흥미, 성적, 진학 예정 학교(개설 과목, 공동교육과정, 동아리).</li>
+      <li>진로선택·융합선택과목의 정확한 평가·기재 방식(학교 학업성적관리규정 확인 필요).</li>
+      <li>2030학년도 대학별 전형 구조와 일정(2027년 4월경 주요 사항, 2028년 4월경 시행계획으로 추정).</li>
+      <li>자사고·외고·국제고 제도의 현재 상태와 시행 시기.</li>
+      <li>반도체 계약학과, 학석사 연계과정, 지역인재전형의 대학별 세부 조건.</li>
+      <li>갈래별 학부 취업 비중 등 정량 통계(지원 단계에서 대학별 졸업생 진로 통계로 확인).</li>
+      <li>8년 뒤(2034년경) 반도체 채용 시장은 예측하지 않았습니다.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h4>출처</h4>
+    <ol class="src" style="margin:0;padding-left:20px">
+      <li>프로젝트 자료 · 「전자공학과 학기별 탐구전략 안내서」(2026-10-31), 학생부 설계 메모, 연수 자료 「권장과목 너머의 설계전략」(청주신흥고 최명한, 충북교육청 대입지원단).</li>
+      <li><a href="https://dhnews.co.kr/news/view/1065582804564237" target="_blank" rel="noopener">대학저널, 2028 대입 선택과목 없는 통합형 수능, 내신 5등급 체제</a></li>
+      <li><a href="https://mobile.newsis.com/view/NISX20250102_0003019022" target="_blank" rel="noopener">뉴시스, 올해 신입생부터 고교 현장 격변 1등급 4→10%</a> (제목 기준 확인)</li>
+      <li><a href="https://www.heraldk.com/article/2026042919000056717" target="_blank" rel="noopener">헤럴드경제, 2028 대입 수시 80% 돌파, SKY 정시모집 축소 (2026-04-29)</a></li>
+      <li><a href="https://www.heraldk.com/article/2026012719000012142" target="_blank" rel="noopener">헤럴드경제, 고교학점제 시행 1년 학업성취율 제외 (2026-01-27)</a></li>
+      <li><a href="https://m.seoul.co.kr/news/2026/02/20/20260220029002" target="_blank" rel="noopener">서울신문, 높은 곳만 훈훈한 반도체 일자리 (2026-02-20)</a></li>
+      <li><a href="https://www.localnaeil.com/News/View/653573?AreaId=1&amp;pageidx=19" target="_blank" rel="noopener">내일교육, 서울대 2028학년도 입학전형 주요 사항</a></li>
+      <li><a href="https://etoday.co.kr/news/view/2636092" target="_blank" rel="noopener">이투데이, 수시 지원자 1인당 평균 4.96회 지원, 428명 6회 제한 위반 (2026-10-15)</a></li>
+      <li><a href="https://dhnews.co.kr/news/view/179524458299963" target="_blank" rel="noopener">대학저널, 2024 대입부터 독서활동 미반영</a> (안내서 인용 출처)</li>
+    </ol>
+  </div>
+</section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">연우의 일상 · 진로·학업 설계 가이드 · 2026-11-05 작성. 제도와 수치는 시점이 지나면 바뀔 수 있으므로 의사결정 직전에 대교협·교육청·각 대학 공지로 재확인하십시오.</div>
+</footer>
+
+<script>
+(function(){
+  // 등급 구간 막대
+  var NS="http://www.w3.org/2000/svg";
+  function bar(id,vals,y,fills,long){
+    var g=document.getElementById(id),x=0;
+    vals.forEach(function(v,i){
+      var w=v*6;
+      var r=document.createElementNS(NS,"rect");
+      r.setAttribute("x",x);r.setAttribute("y",y);r.setAttribute("width",Math.max(w-2,1));r.setAttribute("height",34);r.setAttribute("rx",5);
+      r.setAttribute("style","fill:var(--accent);fill-opacity:"+fills[i]);
+      g.appendChild(r);
+      if(w>=40){
+        var t=document.createElementNS(NS,"text");
+        t.setAttribute("x",x+w/2-1);t.setAttribute("y",y+21);t.setAttribute("text-anchor","middle");
+        t.textContent=long?((i+1)+"등급 "+v+"%"):(v+"%");
+        g.appendChild(t);
+      }
+      x+=w;
+    });
+  }
+  bar("b9",[4,7,12,17,20,17,12,7,4],22,[.9,.75,.6,.5,.4,.32,.26,.2,.14],false);
+  bar("b5",[10,24,32,24,10],94,[.9,.7,.5,.32,.18],true);
+
+  // 탭
+  var tabs=document.querySelectorAll('[role="tab"]');
+  tabs.forEach(function(t){
+    t.addEventListener("click",function(){
+      tabs.forEach(function(o){
+        var on=o===t;
+        o.setAttribute("aria-selected",on?"true":"false");
+        document.getElementById(o.getAttribute("aria-controls")).hidden=!on;
+      });
+    });
+  });
+
+  // 목차 활성 표시
+  var links=[].slice.call(document.querySelectorAll("#tocList a"));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute("href"))});
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          links.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id)});
+        }
+      });
+    },{rootMargin:"-20% 0px -70% 0px"});
+    secs.forEach(function(s){if(s)io.observe(s)});
+  }
+
+  // 체크리스트
+  var items=[
+    ["2026.11~12 · 먼저 할 일",null],
+    ["연우와 30분 대화 · 최근 재미있었던 수업·활동 장면 3개와 지루했던 장면 3개를 연우가 직접 말하게 하기","질문은 9장의 5문항을 변형. 전공 이야기는 꺼내지 않는 것이 좋음"],
+    ["중학교 성적·학생부 현황 확인 · 과목별 강약, 특히 수학·과학의 취약 단원 파악","0장 가정 2의 공백을 메우는 데이터"],
+    ["진학 학교 확정 후 2022 개정 교육과정 편성표 입수 · 물리학, 화학, 정보, 진로선택 개설 현황 확인","없는 과목은 공동교육과정·온라인학교 가능 여부 문의"],
+    ["학교 학업성적관리규정에서 일반선택·진로선택·융합선택의 평가 방식 확인","6장의 가정을 검증"],
+    ["씨앗 노트 1권 준비(날짜·본 장면·떠오른 질문)","안내서 7장 양식 사용"],
+    ["2027.01~02 · 겨울방학",null],
+    ["중3 수학의 공백 단원 복습(선행보다 우선)","공통수학1 대비는 개념 수준까지만"],
+    ["브레드보드 키트 한 상자 준비 · LED, 저항, 건전지(5V 이하), 멀티미터","안전 수칙 카드 1장 함께 보관. 220V와 충전기 내부는 다루지 않음"],
+    ["파이썬 또는 아두이노 입문 하루 30분, 총 20시간 이내","정보 과목 예습. 반도체 이야기는 아직 꺼내지 않아도 됨"],
+    ["가정 학습 앱 시범 사용과 피드백(연우가 원할 때만)","학생부 소재로 쓰지 않음"],
+    ["2027.03~07 · 고1 1학기",null],
+    ["시험 3주 전 계획표 양식 + 시험 후 실수 유형 3분류 양식 확정","시스템으로 만들어 의지에 의존하지 않기"],
+    ["동아리 선택 · 실험·코딩 계열 우선","없으면 교내 프로그램 제안"],
+    ["탐구 2~3건 선택(1-1-②, 1-1-③, 1-1-⑦ 중)","하나라도 끝까지 완결"],
+    ["2027.04경 2030학년도 대학별 주요 사항 공개 여부 확인","대교협 공지"],
+    ["여름방학 중 휴식 7일 이상 확보","계획표에 먼저 적기"],
+    ["2027.08~12 · 고1 2학기와 겨울",null],
+    ["2학기 탐구 2~3건(1-2-③, 1-2-②, 1-2-⑦ 중) 진행","1학기 탐구 중 한 건은 변수를 바꿔 확장"],
+    ["대학 전자공학과 교육과정 읽고 개념어 20개 추출","강연 자료의 개념어 추출 방식"],
+    ["2학년 선택과목 수요조사 일정 확인 및 수강 이유 한 줄씩 초안","6장 문장 틀 사용"],
+    ["트랙 매트릭스 1차 작성(연우 본인이)","7장 표"],
+    ["고1 말 분기점 점검 · 10장의 두 질문","'계속' 또는 '조정'을 연우가 결정"]
+  ];
+  var KEY="yw-ck-v1", st={};
+  try{st=JSON.parse(safeGet(KEY)||"{}")||{}}catch(e){st={}}
+  var ul=document.getElementById("ckList"), n=0, boxes=[];
+  items.forEach(function(it,i){
+    var li=document.createElement("li");
+    if(it[1]===null){
+      li.className="ckhead";li.style.border="0";li.style.padding="14px 0 2px";li.textContent=it[0];
+      ul.appendChild(li);return;
+    }
+    var lb=document.createElement("label"),cb=document.createElement("input");
+    cb.type="checkbox";cb.checked=!!st[i];cb.dataset.i=i;
+    var d=document.createElement("div");d.className="d";d.textContent=it[1];
+    var wrap=document.createElement("span");wrap.style.display="block";
+    var s1=document.createElement("span");s1.appendChild(document.createTextNode(it[0]));
+    wrap.appendChild(s1);wrap.appendChild(d);
+    lb.appendChild(cb);lb.appendChild(wrap);li.appendChild(lb);ul.appendChild(li);
+    boxes.push(cb);n++;
+    cb.addEventListener("change",function(){st[cb.dataset.i]=cb.checked;safeSet(KEY,JSON.stringify(st));upd()});
+  });
+  function upd(){
+    var c=boxes.filter(function(b){return b.checked}).length;
+    document.getElementById("progText").textContent=c+" / "+n+" 완료";
+    document.getElementById("progBar").style.width=(n?c/n*100:0)+"%";
+  }
+  document.getElementById("ckReset").addEventListener("click",function(){
+    boxes.forEach(function(b){b.checked=false});st={};safeSet(KEY,"{}");upd();
+  });
+  upd();
+})();
+</script>
+<script src="/js/theme-toggle.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/motion@13.4.6/dist/motion.js" defer></script>
+<script src="/js/motion.js" defer></script>
+</body>
+</html>

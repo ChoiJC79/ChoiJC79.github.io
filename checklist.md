@@ -178,3 +178,8 @@
 - [x] `ted.html`·`bigthink.html`, 탭 링크, sitemap, publish.py
 - [ ] 50편 전체 요약
 - [ ] 운영자 확인 뒤 push, launchd load
+
+## 연우 자료 4편 공개 (2026-12-05)
+- [x] 학평 대비·설명회 정리·진로 준비·진로·학업 가이드 공개 사본 생성
+- [x] css/yeonwoo.css, 홈 위 메뉴, publish.py 연결
+- [ ] 실제 휴대폰에서 확인

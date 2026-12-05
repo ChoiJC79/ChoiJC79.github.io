@@ -1,0 +1,23 @@
+/* 연우 자료 4편의 색·글꼴·상단 바를 기존 연우 페이지와 맞춘다. 각 페이지의 style 뒤에 불러온다 */
+html:root[data-theme="light"]{
+  --bg:#f5f6f8; --surface:#ffffff; --paper:#ffffff; --panel:#ffffff; --faint:#eef0f4; --line:#dde1e8;
+  --fg:#1b2230; --ink:#1b2230; --muted:#5b6474; --mute:#5b6474; --accent:#0e7c6b; --accent-soft:#e3f3ef; --warn:#b4541a; --warn-soft:#fbeadd;
+  --g:#0e7c6b; --g2:#e3f3ef; --o:#b4541a; --o2:#fbeadd; --hot:#b4541a; --sky:#1f5fbf; --pale:#a9bbd6; --dim:#d3d8e0; color-scheme:light}
+html:root[data-theme="dark"]{
+  --bg:#13171e; --surface:#1b2129; --paper:#1b2129; --panel:#1b2129; --faint:#252c37; --line:#2c3440;
+  --fg:#e8ebf0; --ink:#e8ebf0; --muted:#9aa4b4; --mute:#9aa4b4; --accent:#4fc3ad; --accent-soft:#17352f; --warn:#f0a06a; --warn-soft:#3a2819;
+  --g:#4fc3ad; --g2:#17352f; --o:#f0a06a; --o2:#3a2819; --hot:#f0a06a; --sky:#7fb0f5; --pale:#c9d3e3; --dim:#454e5c; color-scheme:dark}
+body{margin:0;background:var(--bg)}
+h1,h2,h3{font-family:"IBM Plex Sans KR","Noto Sans KR",sans-serif}
+
+.yw-head{margin-bottom:12px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;padding:12px clamp(16px,3vw,32px);background:var(--bg);border-bottom:1px solid var(--line);font:13px/1.6 "Noto Sans KR",sans-serif}
+.yw-head a{text-decoration:none}
+.yw-logo{font:700 15px "IBM Plex Sans KR",sans-serif;color:var(--accent)}
+.yw-nav{display:flex;flex-wrap:wrap;gap:4px 16px;flex:1 1 320px}
+.yw-nav a{color:var(--muted)}
+.yw-nav a:hover,.yw-nav a.active{color:var(--accent)}
+.yw-nav a.active{font-weight:700}
+.yw-head #theme-toggle{border:0;background:none;color:var(--muted);font:inherit;cursor:pointer;padding:4px 0;margin-left:auto}
+@media print{.yw-head{display:none}}
+/* 원본의 .layout 이 .wrap 좌우 여백을 지우는 것을 되살린다 */
+.wrap.layout{padding-left:16px;padding-right:16px}
