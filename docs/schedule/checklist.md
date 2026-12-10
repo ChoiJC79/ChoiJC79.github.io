@@ -7,7 +7,7 @@
 - [x] 일정 추가 칸: 구글 기본·공개·네이버(대기 캘린더 경유)
 - [x] scripts/naver_sync.py: 네이버(CalDAV) → 구글 「네이버」 캘린더 복사, 「네이버로 보내기」 → 네이버 옮기기
 - [x] tests/naver_sync_check.py: 비교 계획(추가·수정·삭제) 검사
-- [x] .github/workflows/naver-sync.yml: 30분마다 실행 (Secrets 없으면 건너뜀)
+- [ ] (맥에만 있음, push 안 됨: GitHub 토큰에 workflow 권한 필요 → `gh auth refresh -h github.com -s workflow` 뒤 `gh auth setup-git` 하고 커밋) .github/workflows/naver-sync.yml: 30분마다 실행 (Secrets 없으면 건너뜀)
 - [x] widgets/schedule.widget: Übersicht 바탕화면 위젯 (icalBuddy로 맥 캘린더 읽기, 사이트와 같은 카세트 테마)
 - [x] 홈 A면 내비·sitemap 등록
 - [x] docs/schedule/setup.md: 운영자 설정 안내
