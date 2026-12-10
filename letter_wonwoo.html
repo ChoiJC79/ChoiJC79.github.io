@@ -872,13 +872,33 @@ function changeSlide(d) { goSlide(current + d); }
 function startAuto() { timer = setInterval(function(){ goSlide(current + 1); }, 3800); }
 
 (function loadPhotos() {
-  fetch('/img/wonwoo/manifest.json')
-    .then(function(r){ return r.ok ? r.json() : []; })
-    .then(function(files){
-      var arr = files.map(function(f){ return '/img/wonwoo/' + f; });
-      buildSlideshow(arr);
-    })
-    .catch(function(){});
+  // 사진 목록을 페이지 안에 직접 적는다(회원 전용으로 옮길 때 주소를 바꿀 수 있도록)
+  buildSlideshow([
+    '/img/wonwoo/1.jpg',
+    '/img/wonwoo/12.jpg',
+    '/img/wonwoo/15.jpg',
+    '/img/wonwoo/2.jpg',
+    '/img/wonwoo/7.jpg',
+    '/img/wonwoo/8.jpg',
+    '/img/wonwoo/IMG_0159.JPG',
+    '/img/wonwoo/IMG_1397.JPG',
+    '/img/wonwoo/IMG_2055.JPG',
+    '/img/wonwoo/IMG_2068.JPG',
+    '/img/wonwoo/IMG_2150.JPG',
+    '/img/wonwoo/IMG_2342.JPG',
+    '/img/wonwoo/IMG_2409.JPG',
+    '/img/wonwoo/IMG_2930.JPG',
+    '/img/wonwoo/IMG_3513.JPG',
+    '/img/wonwoo/IMG_3793.JPG',
+    '/img/wonwoo/IMG_3882.JPG',
+    '/img/wonwoo/IMG_4387.JPG',
+    '/img/wonwoo/IMG_5402.JPG',
+    '/img/wonwoo/IMG_6873.JPG',
+    '/img/wonwoo/IMG_7658.JPG',
+    '/img/wonwoo/IMG_8622.JPG',
+    '/img/wonwoo/IMG_9669.JPG',
+    '/img/wonwoo/IMG_9970.PNG'
+  ]);
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/motion@13.4.6/dist/motion.js" defer></script>
