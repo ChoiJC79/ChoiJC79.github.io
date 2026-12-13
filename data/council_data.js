@@ -1,8 +1,8 @@
 // 제10대 제천시의회(2026년 7월 이후) 의정활동 심층 분석 및 유기적 도식화 데이터베이스
 window.COUNCIL_DATA = {
   "meta": {
-    "updatedAt": "2026-12-12 19:32 KST",
-    "period": "2026. 07. 07. ~ 2026. 12. 12. (제10대 제천시의회 전반기 전 기간)",
+    "updatedAt": "2026-12-13 19:30 KST",
+    "period": "2026. 07. 07. ~ 2026. 12. 13. (제10대 제천시의회 전반기 전 기간)",
     "totalVideos": 111,
     "totalStreams": 59,
     "totalClips": 52,
@@ -3429,8 +3429,8 @@ window.COUNCIL_DATA = {
       "session": "기타 의정활동·간담회",
       "type": "의정영상",
       "date": "2026-10-24",
-      "transcriptLines": 0,
-      "excerpt": "생중계 진행 중이거나 자동자막 생성 대기 중입니다."
+      "transcriptLines": 22,
+      "excerpt": ""
     },
     {
       "id": "c8iSKomel-k",
