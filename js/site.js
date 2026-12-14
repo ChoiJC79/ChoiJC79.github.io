@@ -1,5 +1,5 @@
-(function(){var t=localStorage.getItem('choijc-theme')||'light';document.documentElement.setAttribute('data-theme',t);var tb=document.getElementById('theme-btn');if(tb)tb.textContent=t==='dark'?'라이트':'다크';})();
-function toggleTheme(){var h=document.documentElement;var n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('choijc-theme',n);var tb=document.getElementById('theme-btn');if(tb)tb.textContent=n==='dark'?'라이트':'다크';}
+(function(){var t=localStorage.getItem('choijc-theme')||'dark';document.documentElement.setAttribute('data-theme',t);var tb=document.getElementById('theme-btn');if(tb)tb.textContent=t==='dark'?'\u2600 라이트':'\u263e 다크';var mc=document.querySelector('meta[name="theme-color"]');if(mc)mc.setAttribute('content',t==='dark'?'#201a15':'#f4eee1');})();
+function toggleTheme(){var h=document.documentElement;var n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('choijc-theme',n);var tb=document.getElementById('theme-btn');if(tb)tb.textContent=n==='dark'?'\u2600 라이트':'\u263e 다크';var mc=document.querySelector('meta[name="theme-color"]');if(mc)mc.setAttribute('content',n==='dark'?'#201a15':'#f4eee1');}
 /* -- 제천 맛집 위젯 열기/닫기 -- */
 (function(){
   var corner=document.getElementById('jc-corner');

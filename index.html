@@ -1,236 +1,331 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="light">
+<!-- 최승환 개인 홈페이지 — 1979 라운지 조감도와 편집형 작업·글 목차 -->
+<html lang="ko" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#F5F2EB">
+<meta name="theme-color" content="#201a15">
 <title>최승환 | 제천에서 기록하는 사람</title>
-<meta name="description" content="제천에서 지방세와 지역을 공부하고 사는 이야기를 기록하는 최승환의 개인 사이트.">
+<meta name="description" content="제천에서 지방세와 도시를 공부하고 일상의 생각을 기록하는 최승환의 개인 사이트.">
 <meta property="og:title" content="최승환 | 제천에서 기록하는 사람">
-<meta property="og:description" content="제천에서 지방세와 지역을 공부하고 사는 이야기를 기록하는 최승환의 개인 사이트.">
+<meta property="og:description" content="제천에서 지방세와 도시를 공부하고 일상의 생각을 기록하는 최승환의 개인 사이트.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://choijc79.github.io/">
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Noto+Sans+KR:wght@300;400;500;700&family=Do+Hyeon&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/synthwave.css">
-<link rel="stylesheet" href="/css/pages.css">
-<link rel="stylesheet" href="/css/index.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/jc-picker.css">
 <link rel="stylesheet" href="/css/dusk.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/theme.css">
-<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/tape.css">
 <link rel="stylesheet" href="/css/motion.css">
-<link rel="stylesheet" href="/css/lounge-hero.css">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/jcard.css">
-<link rel="stylesheet" href="/css/bento.css">
+<link rel="stylesheet" href="/css/home.css">
 </head>
 <body>
+<a href="#main-content" class="skip-link">본문으로 건너뛰기</a>
+
 <header id="navbar">
-  <a href="/" class="nav-logo">최승환 · Jecheon</a>
-  <button id="theme-btn" type="button" onclick="toggleTheme()">라이트</button>
-  <div class="tm" role="navigation" aria-label="사이트 메뉴">
-    <div class="tm-row"><span class="tm-k">A면 · 일하는 시간</span><a href="/about.html" title="프로필">소개</a><a href="/research.html" title="지방세·납세지">연구·분석</a><a href="/column.html" title="행정·삶의 기록">칼럼</a><a href="/memo.html" title="업무·학습 메모">정리노트</a><a href="/council.html" title="워딩·행간·관계망">시의회 분석</a><a href="/minseon9.html" title="이상천 시장 글로 읽는 시정">민선9기</a><a href="/work.html" title="하루 한 장 업무 기록">업무노트</a><a href="/vibe.html" title="단계별 12편·도구 상자">바이브 코딩 과정</a><a href="/retire.html" title="연금·소득 공백 계산">퇴직이후</a><a href="/schedule.html" title="구글·네이버 일정">일정</a><a href="/construction_registration.html" title="업종·자격증 찾기">건설업 등록기준</a><a href="https://integrated-care-national-dashboard.xgfox54.chatgpt.site/" target="_blank" rel="noopener" title="전국 복지서비스·돌봄지원 찾기">복지FIND</a></div>
-    <div class="tm-row"><span class="tm-k">B면 · 쉬는 시간</span><a href="/local.html" title="청풍호·의림지">제천 소개</a><a href="/tour.html" title="라이딩·여행기">바이크·여행</a><a href="/whisky.html" title="싱글몰트 가이드">위스키</a><a href="/guestbook.html" title="공중전화">방명록</a><a href="/career-compass.html" title="청소년 진로 탐색">진로 나침반</a><a href="/flights.html" title="구글 플라이츠 최저가">항공권 검색</a><a href="/game.html" title="블록 퍼즐 게임">블록 카세트</a><a href="/guides.html" title="주간·실무 가이드">AI 가이드</a><a href="/leaflet.html" title="인쇄물 도구">리플릿 제작기</a><a href="/jisikinside.html" title="지식인사이드·나쁜질문·머니인사이드·영국 최초">지식</a></div>
-    <div class="tm-row"><span class="tm-k">연원우</span><a href="/yeonwoo_suneung_roadmap.html" title="수능 로드맵">연우 로드맵</a><a href="/yeonwoo_suneung_map.html" title="수능 출제지도">연우 출제지도</a><a href="/yeonwoo_ebs_winter_2028.html" title="2028 수능 전략 요약">EBS 겨울 설명회</a><a href="/yeonwoo_hakpyeong.html" title="고1 3월·6월 학평 대비 핵심정리 카드와 6과목 변형 예상문제">연우 학평 대비</a><a href="/yeonwoo_admission_talk.html" title="고입 설명회로 정리한 2030학년도 대입 제도">연우 설명회 정리</a><a href="/yeonwoo_career_prep.html" title="중3 겨울부터 고1 1학기 말까지의 진로 준비 안내와 기록장">연우 진로 준비</a><a href="/yeonwoo_career_guide.html" title="2027년 고1 입학부터 2030학년도 대입까지의 진로·학업 설계">연우 진로·학업</a><a href="/c-side.html" title="위스키·제천 분석·여행 모음">숨은 페이지</a><a href="/uirim-final-notes.html" title="11월 3~5일">보너스 트랙 · 의림여중 기말노트</a></div>
+  <div class="nav-bar">
+    <a href="/" class="nav-logo">최승환 <small>제천</small></a>
+    <nav class="nav-primary" aria-label="주요 메뉴">
+      <a href="/about.html">소개</a>
+      <a href="/research.html">연구</a>
+      <a href="/column.html">칼럼</a>
+      <a href="/council.html">시의회</a>
+      <a href="/jisikinside.html">지식</a>
+      <a href="/guides.html">AI 가이드</a>
+      <a href="/memo.html">정리노트</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="nav-drawer-btn tm-handle" type="button" aria-expanded="false" aria-controls="site-drawer">전체 목차</button>
+      <button id="theme-btn" type="button" onclick="toggleTheme()">☀ 라이트</button>
+    </div>
   </div>
-  <button class="tm-handle" type="button" aria-label="메뉴 열기">MENU</button>
+  <div class="tm" id="site-drawer" role="navigation" aria-label="전체 사이트 메뉴">
+    <div class="tm-inner">
+      <div class="tm-row"><span class="tm-k">A면 · 일과 연구</span><a href="/about.html">소개</a><a href="/research.html">연구·분석</a><a href="/column.html">칼럼</a><a href="/memo.html">정리노트</a><a href="/council.html">시의회 분석</a><a href="/minseon9.html">민선9기</a><a href="/work.html">업무노트</a><a href="/vibe.html">바이브 코딩 과정</a><a href="/retire.html">퇴직이후</a><a href="/schedule.html">일정</a><a href="https://integrated-care-national-dashboard.xgfox54.chatgpt.site/" target="_blank" rel="noopener">복지FIND</a><a href="/construction_registration.html">건설업 등록기준</a></div>
+      <div class="tm-row"><span class="tm-k">B면 · 삶과 도구</span><a href="/local.html">제천 소개</a><a href="/tour.html">바이크·여행</a><a href="/whisky.html">위스키</a><a href="/jisikinside.html">지식 노트</a><a href="/guides.html">AI 가이드</a><a href="/guestbook.html">방명록</a><a href="/career-compass.html">진로 나침반</a><a href="/flights.html">항공권 검색</a><a href="/game.html">블록 카세트</a><a href="/leaflet.html">리플릿 제작기</a></div>
+      <div class="tm-row"><span class="tm-k">가족 학습 · 보관함</span><a href="/yeonwoo_suneung_roadmap.html">연우 로드맵</a><a href="/yeonwoo_suneung_map.html">연우 출제지도</a><a href="/yeonwoo_ebs_winter_2028.html">EBS 겨울 설명회</a><a href="/yeonwoo_hakpyeong.html">연우 학평 대비</a><a href="/yeonwoo_admission_talk.html">연우 설명회 정리</a><a href="/yeonwoo_career_prep.html">연우 진로 준비</a><a href="/yeonwoo_career_guide.html">연우 진로·학업</a><a href="/uirim-final-notes.html">의림여중 기말노트</a><a href="/c-side.html">숨은 페이지</a></div>
+    </div>
+  </div>
 </header>
 
-<!-- ── 첫 화면: 1979 라운지 조감도 (물건에 마우스를 올리면 메뉴 탭이 떠오름) ── -->
-<section id="lounge-hero" aria-label="1979 라운지 메뉴">
-  <div class="lounge-head">
-    <div class="lounge-title"><small>SINCE 1979</small>최승환의 라운지</div>
-    <p><span class="hint-mouse">물건에 마우스를 올리면 메뉴가 떠오릅니다</span><span class="hint-touch">물건을 누르면 해당 페이지로 이동합니다</span></p>
-  </div>
-  <div class="lounge">
-    <img src="/img/lounge1979.jpg" alt="벽돌 벽 바, 위스키 선반, 레코드 책장, 스크린과 소파가 있는 1979 라운지 조감도" width="1024" height="571">
-    <a class="spot" href="/about.html" style="left:21%;top:44%;width:8%;height:36%" aria-label="소개 — 문"><span class="tab"><b>소개</b><i>프로필</i></span></a>
-    <a class="spot down" href="/whisky.html" style="left:50%;top:3%;width:16%;height:33%" aria-label="위스키 — 위스키 선반"><span class="tab"><b>위스키</b><i>싱글몰트 가이드</i></span></a>
-    <a class="spot" href="/research.html" style="left:67%;top:10%;width:26%;height:32%" aria-label="연구·분석 — 책장"><span class="tab"><b>연구·분석</b><i>지방세·납세지</i></span></a>
-    <a class="spot" href="/column.html" style="left:66%;top:44%;width:24%;height:26%" aria-label="칼럼 — 턴테이블"><span class="tab"><b>칼럼</b><i>행정·삶의 기록</i></span></a>
-    <a class="spot" href="/jisikinside.html" style="left:33%;top:49%;width:11%;height:22%" aria-label="지식, 스크린"><span class="tab"><b>지식</b><i>유튜브 요약·한국사 비교</i></span></a>
-    <a class="spot" href="/minseon9.html" style="left:72.5%;top:70%;width:6.5%;height:13%" aria-label="민선9기 — 붉은 안락의자"><span class="tab"><b>민선9기</b><i>시정 노트</i></span></a>
-    <a class="spot down" href="/memo.html" style="left:33%;top:71%;width:13%;height:13%" aria-label="정리노트 — 탁자"><span class="tab"><b>정리노트</b><i>업무·학습 메모</i></span></a>
-    <a class="spot" href="/guides.html" style="left:56%;top:60%;width:8%;height:14%" aria-label="AI 가이드 — 라운지 체어"><span class="tab"><b>AI 가이드</b><i>주간·실무 가이드</i></span></a>
-    <a class="spot" href="/council.html" style="left:64%;top:55%;width:8%;height:40%" aria-label="시의회 분석 — 커튼"><span class="tab"><b>시의회 분석</b><i>워딩·행간·관계망</i></span></a>
-    <a class="spot" href="/work.html" style="left:34%;top:37%;width:24%;height:12%" aria-label="업무노트, 바 카운터"><span class="tab"><b>업무노트</b><i>일하며 남긴 기록</i></span></a>
-    <a class="spot" href="/career-compass.html" style="left:17%;top:28%;width:9%;height:15%" aria-label="진로 나침반, 욕실 거울"><span class="tab"><b>진로 나침반</b><i>진로 탐색</i></span></a>
-    <a class="spot" href="/guestbook.html" style="left:37%;top:76%;width:21%;height:24%" aria-label="방명록 — 소파"><span class="tab"><b>방명록</b><i>공중전화</i></span></a>
-  </div>
-</section>
+<main id="main-content" class="home-main">
+  <!-- ── 1. 대표 화면: 머리말 & 1979 라운지 조감도 ── -->
+  <section id="lounge-hero" aria-label="1979 라운지">
+    <div class="masthead">
+      <div class="masthead-copy">
+        <h1>제천에서 일하고 기록하는 서재</h1>
+        <p class="masthead-sub"><span class="masthead-greeting" id="hero-greeting"></span>지방세와 도시의 구조를 데이터로 살피고, 현장에서 건진 생각과 소소한 하루를 적어 둡니다.</p>
+      </div>
+      <p class="lounge-hint"><span class="hint-mouse">조감도 속 물건 위에 커서를 올리면 각 공간으로 이동합니다</span><span class="hint-touch">조감도 속 물건을 누르거나 아래 목차에서 바로 이동합니다</span></p>
+    </div>
 
-<section id="tape-hero" aria-label="소개">
-  <div class="tape-main">
-    <div class="tape-id">
-      <div class="tape-greeting" id="hero-greeting"></div>
-      <h1 style="position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap">최승환</h1>
+    <div class="lounge">
+      <img src="/img/lounge1979.jpg" alt="벽돌 벽 바, 위스키 선반, 레코드 책장, 스크린과 소파가 있는 1979 라운지 조감도" width="1024" height="571" fetchpriority="high">
+      <a class="spot" href="/about.html" style="left:21%;top:44%;width:8%;height:36%" aria-label="소개 — 문"><span class="tab"><b>소개</b><i>프로필</i></span></a>
+      <a class="spot down" href="/whisky.html" style="left:50%;top:3%;width:16%;height:33%" aria-label="위스키 — 위스키 선반"><span class="tab"><b>위스키</b><i>싱글몰트 가이드</i></span></a>
+      <a class="spot" href="/research.html" style="left:67%;top:10%;width:26%;height:32%" aria-label="연구·분석 — 책장"><span class="tab"><b>연구·분석</b><i>지방세·납세지</i></span></a>
+      <a class="spot" href="/column.html" style="left:66%;top:44%;width:24%;height:26%" aria-label="칼럼 — 턴테이블"><span class="tab"><b>칼럼</b><i>행정·삶의 기록</i></span></a>
+      <a class="spot" href="/jisikinside.html" style="left:33%;top:49%;width:11%;height:22%" aria-label="지식 — 스크린"><span class="tab"><b>지식</b><i>유튜브 요약·비교</i></span></a>
+      <a class="spot" href="/minseon9.html" style="left:72.5%;top:70%;width:6.5%;height:13%" aria-label="민선9기 — 안락의자"><span class="tab"><b>민선9기</b><i>시정 노트</i></span></a>
+      <a class="spot down" href="/memo.html" style="left:33%;top:71%;width:13%;height:13%" aria-label="정리노트 — 탁자"><span class="tab"><b>정리노트</b><i>업무·학습 메모</i></span></a>
+      <a class="spot" href="/guides.html" style="left:56%;top:60%;width:8%;height:14%" aria-label="AI 가이드 — 라운지 체어"><span class="tab"><b>AI 가이드</b><i>주간·실무 가이드</i></span></a>
+      <a class="spot" href="/council.html" style="left:64%;top:55%;width:8%;height:40%" aria-label="시의회 분석 — 커튼"><span class="tab"><b>시의회 분석</b><i>워딩·행간·관계망</i></span></a>
+      <a class="spot" href="/work.html" style="left:34%;top:37%;width:24%;height:12%" aria-label="업무노트 — 바 카운터"><span class="tab"><b>업무노트</b><i>일하며 남긴 기록</i></span></a>
+      <a class="spot" href="/career-compass.html" style="left:17%;top:28%;width:9%;height:15%" aria-label="진로 나침반 — 거울"><span class="tab"><b>진로 나침반</b><i>진로 탐색</i></span></a>
+      <a class="spot" href="/guestbook.html" style="left:37%;top:76%;width:21%;height:24%" aria-label="방명록 — 소파"><span class="tab"><b>방명록</b><i>인사 남기기</i></span></a>
     </div>
-    <div class="deck turntable">
-    <div class="tt-photo" id="hero-tape" role="img" aria-label="빈티지 턴테이블: 제천 사랑방, 1979 라운지 재즈">
-      <img src="/img/turntable-garrard.jpg" alt="" width="900" height="520">
-      <div class="tt-glint" aria-hidden="true"><i></i></div>
-    </div>
-    <div class="tt-panel">
-      <div class="tt-now"><span id="tape-title-display">제천 사랑방 · 1979 재즈</span><span id="tape-track-name">1. 심야 색소폰 라운지</span></div>
-      <span class="deck-lamp" aria-hidden="true">PLAY</span><span class="tape-counter" id="tape-counter" aria-hidden="true">0 0 0 0</span>
-    </div>
-    <div class="tape-deck" role="group" aria-label="턴테이블 조작">
-      <button type="button" id="deck-prev" title="이전 곡 (되감기)">◀◀<span>이전 곡</span></button>
-      <button type="button" id="deck-play" class="play" title="재생 / 일시정지">▶<span id="deck-play-label">재생</span></button>
-      <button type="button" id="deck-stop" title="정지">■<span>정지</span></button>
-      <button type="button" id="deck-next" title="다음 곡 (빨리 감기)">▶▶<span>다음 곡</span></button>
-    </div>
-    </div>
-    <p class="tape-intro">제천에서 살며 공부합니다.<br>일상에서 건진 생각과 소소한 하루를 레코드에 한 곡씩 새기듯 적어 둡니다.</p>
-  </div>
 
-  <div class="tape-tracks">
-    <div class="pager photo" aria-label="삐삐 새 글 알림">
-      <div class="pager-top"><span class="pager-btn"></span><span class="pager-led"></span></div>
-      <a class="pager-lcd" id="pager-lcd" href="/column.html">
-        <span class="pager-row"><span id="pager-clock">--:--</span><span>NEW 1</span></span>
-        <span class="pager-num" id="pager-num">0000</span>
-        <span class="pager-msg"><span id="pager-text">새 글을 받는 중…</span></span>
-      </a>
-      <div class="pager-brand">MOTOROLA <small>012-79-1115</small></div>
-    </div>
-  </div>
-</section>
+    <!-- 최신 글 티커 + 1979 라운지 재즈 BGM 바 -->
+    <div class="studio-strip" id="tape-hero">
+      <div class="pager-wire">
+        <span class="pager-badge" id="pager-num">NEW</span>
+        <a class="pager-link" id="pager-lcd" href="/column.html">
+          <span class="pager-msg"><span id="pager-text">최근 글을 불러오는 중…</span></span>
+          <span class="pager-clock" id="pager-clock" aria-hidden="true"></span>
+        </a>
+      </div>
 
-<!-- ── 모달: 제천 날씨·노을 (푸터 버튼으로 연다) ── -->
+      <div class="deck turntable">
+        <div class="tt-photo" id="hero-tape" role="img" aria-label="1979 라운지 재즈 턴테이블">
+          <img src="/img/turntable-garrard.jpg" alt="" width="104" height="72" loading="lazy">
+          <div class="tt-glint" aria-hidden="true"></div>
+        </div>
+        <div class="tt-now">
+          <span id="tape-title-display">라운지 BGM</span>
+          <span id="tape-track-name">1. 심야 색소폰 라운지</span>
+        </div>
+        <span class="tape-counter" id="tape-counter" aria-hidden="true">0 0 0 0</span>
+        <div class="tape-deck" role="group" aria-label="배경음악 조작">
+          <button type="button" id="deck-prev" aria-label="이전 곡" title="이전 곡">◀◀<span>이전 곡</span></button>
+          <button type="button" id="deck-play" class="play" aria-label="배경음악 재생 또는 일시정지" title="재생 / 일시정지">▶<span id="deck-play-label">재생</span></button>
+          <button type="button" id="deck-stop" aria-label="정지" title="정지">■<span>정지</span></button>
+          <button type="button" id="deck-next" aria-label="다음 곡" title="다음 곡">▶▶<span>다음 곡</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 2. 최근 올린 글 (js/site.js가 column.html·guides.html에서 자동 수집) ── -->
+  <section id="recent" aria-label="최근 올린 글" hidden>
+    <div class="sec-head">
+      <h2>최근 올린 글</h2>
+      <a class="sec-more" href="/column.html">칼럼 전체 보기</a>
+    </div>
+    <div class="recent-list" id="recent-list"></div>
+  </section>
+
+  <!-- ── 3. 편집형 전체 목차 (A면 · B면) ── -->
+  <section id="directory" aria-label="사이트 전체 목차">
+    <div class="dir-grid">
+      <div class="dir-col side-a">
+        <h2>A면 · 일과 연구 <small>지방행정 · 데이터 · 자동화</small></h2>
+        <ol class="dir-list">
+          <li><a href="/about.html"><span class="dir-no">A01</span><span class="dir-title">소개</span><span class="dir-desc">이력과 연구 관심사</span></a></li>
+          <li><a href="/research.html"><span class="dir-no">A02</span><span class="dir-title">연구·분석</span><span class="dir-desc">납세지 불일치 · 예산 · 정책 보고서</span></a></li>
+          <li><a href="/column.html"><span class="dir-no">A03</span><span class="dir-title">칼럼·기고</span><span class="dir-desc">행정 현장에서 건진 에세이</span></a></li>
+          <li><a href="/council.html"><span class="dir-no">A04</span><span class="dir-title">제천시의회 분석</span><span class="dir-desc">회의록 문맥 교정 · 대화록 · 관계망</span></a></li>
+          <li><a href="/minseon9.html"><span class="dir-no">A05</span><span class="dir-title">민선9기 시정 노트</span><span class="dir-desc">공약과 시정 흐름 정리</span></a></li>
+          <li><a href="/memo.html"><span class="dir-no">A06</span><span class="dir-title">정리노트</span><span class="dir-desc">업무·학습 아카이브</span></a></li>
+          <li><a href="/work.html"><span class="dir-no">A07</span><span class="dir-title">업무노트</span><span class="dir-desc">하루 한 장 실무 기록</span></a></li>
+          <li><a href="/vibe.html"><span class="dir-no">A08</span><span class="dir-title">바이브 코딩 과정</span><span class="dir-desc">단계별 실습 12편 · 자동화 도구 상자</span></a></li>
+          <li><a href="/retire.html"><span class="dir-no">A09</span><span class="dir-title">퇴직이후 설계</span><span class="dir-desc">연금 개시 · 소득 공백 계산</span></a></li>
+          <li><a href="/schedule.html"><span class="dir-no">A10</span><span class="dir-title">일정관리</span><span class="dir-desc">구글 · 네이버 캘린더 연동</span></a></li>
+          <li><a href="https://integrated-care-national-dashboard.xgfox54.chatgpt.site/" target="_blank" rel="noopener"><span class="dir-no">A11</span><span class="dir-title">복지FIND</span><span class="dir-desc">전국 복지서비스 · 돌봄지원 찾기</span></a></li>
+          <li><a href="/construction_registration.html"><span class="dir-no">A12</span><span class="dir-title">건설업 등록기준</span><span class="dir-desc">업종 · 자격증 양방향 찾기</span></a></li>
+        </ol>
+      </div>
+
+      <div class="dir-col side-b">
+        <h2>B면 · 삶과 도구 <small>지식 노트 · 취향 · 작은 도구</small></h2>
+        <ol class="dir-list">
+          <li><a href="/jisikinside.html"><span class="dir-no">B01</span><span class="dir-title">지식 노트</span><span class="dir-desc">지식인사이드 · 나쁜질문 · 머니인사이드 · TED</span></a></li>
+          <li><a href="/guides.html"><span class="dir-no">B02</span><span class="dir-title">AI 가이드</span><span class="dir-desc">주간 오픈소스 · 실무 프롬프트 · 로드맵</span></a></li>
+          <li><a href="/local.html"><span class="dir-no">B03</span><span class="dir-title">제천 소개</span><span class="dir-desc">청풍호와 의림지, 지역의 결</span></a></li>
+          <li><a href="/tour.html"><span class="dir-no">B04</span><span class="dir-title">바이크·여행</span><span class="dir-desc">전국 라이딩과 도시 기행</span></a></li>
+          <li><a href="/whisky.html"><span class="dir-no">B05</span><span class="dir-title">위스키 가이드</span><span class="dir-desc">싱글몰트 테이스팅 노트</span></a></li>
+          <li><a href="/career-compass.html"><span class="dir-no">B06</span><span class="dir-title">진로 나침반</span><span class="dir-desc">청소년 진로 · 학과 탐색</span></a></li>
+          <li><a href="/flights.html"><span class="dir-no">B07</span><span class="dir-title">항공권 검색</span><span class="dir-desc">구글 플라이츠 실시간 비교</span></a></li>
+          <li><a href="/leaflet.html"><span class="dir-no">B08</span><span class="dir-title">리플릿 제작기</span><span class="dir-desc">안내문 · 인쇄물 레이아웃 도구</span></a></li>
+          <li><a href="/game.html"><span class="dir-no">B09</span><span class="dir-title">블록 카세트</span><span class="dir-desc">8×8 블록 퍼즐</span></a></li>
+          <li><a href="/guestbook.html"><span class="dir-no">B10</span><span class="dir-title">방명록</span><span class="dir-desc">들르신 분들 인사 남기기</span></a></li>
+        </ol>
+      </div>
+    </div>
+
+    <details class="family-shelf">
+      <summary>가족 학습 자료 · 숨은 페이지 보관함 (9)</summary>
+      <div class="shelf-links">
+        <a href="/yeonwoo_suneung_roadmap.html">연우 수능 로드맵 <span>학습 설계</span></a>
+        <a href="/yeonwoo_suneung_map.html">연우 출제지도 <span>과목별 구조</span></a>
+        <a href="/yeonwoo_ebs_winter_2028.html">EBS 겨울 설명회 <span>2028 전략</span></a>
+        <a href="/yeonwoo_hakpyeong.html">연우 학평 대비 <span>핵심·예상문제</span></a>
+        <a href="/yeonwoo_admission_talk.html">연우 설명회 정리 <span>2030 대입</span></a>
+        <a href="/yeonwoo_career_prep.html">연우 진로 준비 <span>기록장</span></a>
+        <a href="/yeonwoo_career_guide.html">연우 진로·학업 <span>고교 3년</span></a>
+        <a href="/uirim-final-notes.html">의림여중 기말노트 <span>보너스 트랙</span></a>
+        <a href="/c-side.html">C면 · 숨은 페이지 <span>전체 색인</span></a>
+      </div>
+    </details>
+  </section>
+</main>
+
+<!-- ── 모달: 제천 날씨·노을 ── -->
 <div class="jmodal" id="modal-sky" role="dialog" aria-modal="true" aria-label="제천 날씨와 노을" hidden>
   <div class="jmodal-card">
     <button type="button" class="jmodal-close" aria-label="닫기">닫기</button>
     <section id="weather-strip">
-  <div class="wx-inner">
-    <div class="wx-label">제천 주간 날씨 <span id="wx-updated"></span></div>
-    <div class="wx-days" id="wx-days">
-      <div class="wx-err">날씨 불러오는 중...</div>
-    </div>
-  </div>
-</section>
+      <div class="wx-inner">
+        <div class="wx-label">제천 주간 날씨 <span id="wx-updated"></span></div>
+        <div class="wx-days" id="wx-days">
+          <div class="wx-err">날씨 불러오는 중…</div>
+        </div>
+      </div>
+    </section>
     <section id="dusk-strip" aria-label="제천 저녁노을 지수와 일출 일몰, 오늘의 달">
-  <div class="dusk-inner">
-    <div class="dusk-kicker">제천 · 저녁노을 <span id="dusk-updated"></span></div>
-    <div class="dusk-main">
-      <div class="dusk-times">
-        <div class="dusk-time">
-          <span class="dusk-time-label">일출</span>
-          <span class="dusk-time-val" id="dusk-sunrise">—</span>
+      <div class="dusk-inner">
+        <div class="dusk-kicker">제천 · 저녁노을 <span id="dusk-updated"></span></div>
+        <div class="dusk-main">
+          <div class="dusk-times">
+            <div class="dusk-time">
+              <span class="dusk-time-label">일출</span>
+              <span class="dusk-time-val" id="dusk-sunrise">—</span>
+            </div>
+            <div class="dusk-sunarc" aria-hidden="true">
+              <svg id="dusk-arc">
+                <path class="dusk-arc-base"/>
+                <path class="dusk-arc-done" id="dusk-arc-done" pathLength="100"/>
+              </svg>
+              <i class="dusk-sun" id="dusk-sun"></i>
+            </div>
+            <div class="dusk-time dusk-time-set">
+              <span class="dusk-time-label">일몰</span>
+              <span class="dusk-time-val" id="dusk-sunset">—</span>
+            </div>
+          </div>
+          <div class="dusk-score">
+            <div class="dusk-score-num" id="dusk-score">—</div>
+            <div class="dusk-score-meta">
+              <span class="dusk-grade" id="dusk-grade"></span>
+              <span class="dusk-score-label">노을지수</span>
+            </div>
+          </div>
         </div>
-        <div class="dusk-sunarc" aria-hidden="true">
-          <svg id="dusk-arc">
-            <path class="dusk-arc-base"/>
-            <path class="dusk-arc-done" id="dusk-arc-done" pathLength="100"/>
+        <p class="dusk-note" id="dusk-note">제천 하늘을 불러오는 중…</p>
+        <div class="dusk-facts" id="dusk-facts"></div>
+        <div class="dusk-week" id="dusk-week" aria-label="이번 주 노을 전망"></div>
+        <div class="dusk-moon" id="dusk-moon" hidden>
+          <svg class="dusk-moon-disc" viewBox="-50 -50 100 100" aria-hidden="true">
+            <circle class="dusk-moon-dark" r="44"/>
+            <path class="dusk-moon-lit" id="dusk-moon-lit" d=""/>
           </svg>
-          <i class="dusk-sun" id="dusk-sun"></i>
-        </div>
-        <div class="dusk-time dusk-time-set">
-          <span class="dusk-time-label">일몰</span>
-          <span class="dusk-time-val" id="dusk-sunset">—</span>
-        </div>
-      </div>
-      <div class="dusk-score">
-        <div class="dusk-score-num" id="dusk-score">—</div>
-        <div class="dusk-score-meta">
-          <span class="dusk-grade" id="dusk-grade"></span>
-          <span class="dusk-score-label">노을지수</span>
+          <div class="dusk-moon-body">
+            <div class="dusk-moon-head"><span class="dusk-moon-name" id="dusk-moon-name"></span><span class="dusk-moon-meta" id="dusk-moon-meta"></span></div>
+            <p class="dusk-moon-desc" id="dusk-moon-desc"></p>
+            <div class="dusk-moon-pos" id="dusk-moon-pos"></div>
+          </div>
         </div>
       </div>
-    </div>
-    <p class="dusk-note" id="dusk-note">제천 하늘을 불러오는 중.</p>
-    <div class="dusk-facts" id="dusk-facts"></div>
-    <div class="dusk-week" id="dusk-week" aria-label="이번 주 노을 전망"></div>
-    <div class="dusk-moon" id="dusk-moon" hidden>
-      <svg class="dusk-moon-disc" viewBox="-50 -50 100 100" aria-hidden="true">
-        <circle class="dusk-moon-dark" r="44"/>
-        <path class="dusk-moon-lit" id="dusk-moon-lit" d=""/>
-      </svg>
-      <div class="dusk-moon-body">
-        <div class="dusk-moon-head"><span class="dusk-moon-name" id="dusk-moon-name"></span><span class="dusk-moon-meta" id="dusk-moon-meta"></span></div>
-        <p class="dusk-moon-desc" id="dusk-moon-desc"></p>
-        <div class="dusk-moon-pos" id="dusk-moon-pos"></div>
-      </div>
-    </div>
-  </div>
-</section>
+    </section>
   </div>
 </div>
 
 <footer id="jfoot">
-  <div class="jf-links" role="navigation" aria-label="즐겨찾기">
-    <span class="jf-k">AI</span>
-    <a href="/guides.html">AI 가이드</a><a href="https://claude.ai" target="_blank" rel="noopener">Claude</a><a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a><a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a><a href="https://www.perplexity.ai" target="_blank" rel="noopener">Perplexity</a><a href="https://notebooklm.google.com" target="_blank" rel="noopener">NotebookLM</a><a href="https://github.com/trending?since=weekly" target="_blank" rel="noopener">GitHub Trending</a><a href="https://huggingface.co" target="_blank" rel="noopener">Hugging Face</a><a href="https://chris.gomdori.app/" target="_blank" rel="noopener" title="광진구청 류주임이 퇴근 후에 만든 AI 업무 도구">딴짓하는 류주임</a>
-    <span class="jf-k">뉴스</span>
-    <a href="https://news.naver.com" target="_blank" rel="noopener">네이버뉴스</a><a href="https://news.kbs.co.kr" target="_blank" rel="noopener">KBS뉴스</a><a href="https://www.yna.co.kr" target="_blank" rel="noopener">연합뉴스</a><a href="https://www.ytn.co.kr" target="_blank" rel="noopener">YTN</a><a href="https://www.inews365.com" target="_blank" rel="noopener">충북일보</a><a href="http://www.jcinews.co.kr/" target="_blank" rel="noopener">제천인터넷뉴스</a><a href="http://www.jnjl.kr/" target="_blank" rel="noopener">제천뉴스저널</a><a href="https://naver-news-monitor.netlify.app/" target="_blank" rel="noopener">뉴스 모니터</a>
-    <span class="jf-k">취미</span>
-    <a href="https://www.ex.co.kr/user/kor/road/cctv/realtimeCctv.do" target="_blank" rel="noopener">고속도로 CCTV</a><a href="https://www.weather.go.kr/w/index.do" target="_blank" rel="noopener">기상청 날씨</a><a href="https://www.windy.com" target="_blank" rel="noopener">Windy</a><a href="https://www.whiskybase.com" target="_blank" rel="noopener">WhiskyBase</a>
-    <span class="jf-k">SNS</span>
-    <a href="https://www.instagram.com" target="_blank" rel="noopener">인스타그램</a><a href="https://www.youtube.com" target="_blank" rel="noopener">유튜브</a><a href="https://www.reddit.com" target="_blank" rel="noopener">레딧</a><a href="https://x.com" target="_blank" rel="noopener">X</a>
-    <span class="jf-k">기타</span>
-    <a href="https://www.gov.kr" target="_blank" rel="noopener">정부24</a><a href="https://www.wetax.go.kr" target="_blank" rel="noopener">위택스</a><a href="https://www.data.go.kr" target="_blank" rel="noopener">공공데이터포털</a><a href="https://www.jecheon.go.kr" target="_blank" rel="noopener">제천시청</a><a href="https://www.google.com" target="_blank" rel="noopener">구글</a><a href="https://www.daum.net" target="_blank" rel="noopener">다음</a><a href="https://www.naver.com" target="_blank" rel="noopener">네이버</a><a href="https://map.kakao.com" target="_blank" rel="noopener">다음지도</a><a href="https://www.coupang.com" target="_blank" rel="noopener">쿠팡</a><a href="https://www.aliexpress.com" target="_blank" rel="noopener">알리익스프레스</a>
-    <span class="jf-k">이 사이트</span>
-    <a href="/workreport.html">업무보고 시스템</a><a href="/guestbook.html">방명록</a><a href="/worklog.html">작업기록</a><a href="/letter_wonwoo.html">원우에게</a>
-  </div>
-  <div class="jf-tools">
-    <button type="button" class="jf-btn" data-modal="modal-sky">제천 날씨·노을</button>
-    <div id="jc-corner">
-      <div id="jc-corner-panel">
-        <button id="jc-corner-close" type="button" aria-label="닫기">닫기</button>
-        <div id="jc-picker">
-  <svg width="0" height="0" style="position:absolute;">
-    <filter id="jc-ink">
-      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="noise"/>
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3"/>
-    </filter>
-  </svg>
-
-  <div class="jc-nails"><span class="n2"></span><span class="n3"></span></div>
-
-  <div class="jc-head">
-    <span class="jc-eyebrow">JECHEON · 오늘의 한 끼</span>
-    <h2>오늘 뭐 먹지?</h2>
-    <p class="jc-sub">제비뽑기로 정하는 제천 맛집</p>
-  </div>
-
-  <div class="jc-select-wrap">
-    <span class="jc-select-tag">메뉴판</span>
-    <select id="jc-catSelect">
-      <option value="__all__">전체 메뉴 중 랜덤</option>
-    </select>
-  </div>
-
-  <div id="jc-ticket" class="jc-ticket">
-    <div id="jc-stamp" class="jc-stamp">당첨</div>
-    <div id="jc-progress" class="jc-progress"></div>
-    <div id="jc-result">
-      <p class="jc-placeholder">도장을 찍어 오늘의 메뉴를 정해보세요</p>
-    </div>
-  </div>
-
-  <button id="jc-pickBtn" class="jc-btn">뽑기 도장 찍기</button>
-  <button id="jc-excludeBtn" class="jc-exclude">방금 나온 곳 빼고 다시 뽑기</button>
+  <div class="jf-bar">
+    <div class="jf-tools">
+      <button type="button" class="jf-btn" data-modal="modal-sky">제천 날씨·노을</button>
+      <div id="jc-corner">
+        <div id="jc-corner-panel">
+          <button id="jc-corner-close" type="button" aria-label="닫기">닫기</button>
+          <div id="jc-picker">
+            <div class="jc-head">
+              <span class="jc-eyebrow">제천 · 오늘의 한 끼</span>
+              <h2>오늘 뭐 먹지?</h2>
+              <p class="jc-sub">제비뽑기로 정하는 제천 식당</p>
+            </div>
+            <div class="jc-select-wrap">
+              <label class="jc-select-tag" for="jc-catSelect">메뉴판</label>
+              <select id="jc-catSelect">
+                <option value="__all__">전체 메뉴 중 무작위</option>
+              </select>
+            </div>
+            <div id="jc-ticket" class="jc-ticket">
+              <div id="jc-stamp" class="jc-stamp">당첨</div>
+              <div id="jc-progress" class="jc-progress"></div>
+              <div id="jc-result">
+                <p class="jc-placeholder">도장을 찍어 오늘의 메뉴를 정해보세요</p>
+              </div>
+            </div>
+            <button id="jc-pickBtn" class="jc-btn" type="button">뽑기 도장 찍기</button>
+            <button id="jc-excludeBtn" class="jc-exclude" type="button">방금 나온 곳 빼고 다시 뽑기</button>
+          </div>
         </div>
+        <button id="jc-corner-toggle" class="jf-btn" type="button" aria-label="제천 맛집 뽑기 열기">오늘 뭐 먹지?</button>
       </div>
-      <button id="jc-corner-toggle" class="jf-btn" type="button" aria-label="제천 맛집 랜덤 뽑기 열기">오늘 뭐 먹지?</button>
     </div>
+
+    <nav class="jf-internal" aria-label="사이트 보조 링크">
+      <a href="/workreport.html">업무보고 시스템</a>
+      <a href="/worklog.html">작업기록</a>
+      <a href="/guestbook.html">방명록</a>
+      <a href="/letter_wonwoo.html">원우에게</a>
+      <a href="/private.html">회원 공간</a>
+    </nav>
   </div>
-  <div class="jf-name"><b>최승환</b> 충청북도 제천 <span class="jf-copy">&copy; 2026 choijc79.github.io</span></div>
-  <div class="jf-credit">BGM: Night on the Docks, Bossa Antigua, Groove Grove by Kevin MacLeod (CC BY 4.0) · 턴테이블 사진: <a href="https://commons.wikimedia.org/wiki/File:Vintage_Garrard_Automatic_Turntable,_Model_AT60,_Oiled_Walnut_Base,_Made_In_England,_Circa_1964_(36777408065).jpg" rel="noopener">Joe Haupt</a> (CC BY-SA 2.0, 잘라 씀) · 삐삐 사진: <a href="https://commons.wikimedia.org/wiki/File:Beeper_Motorola_Bravo_Express_-_CTC_Chile_-_1.jpg" rel="noopener">Jorgebarrios</a> (CC BY-SA 4.0, 배경 지움)</div>
+
+  <details class="jf-bookmarks">
+    <summary>자주 가는 외부 사이트 모음</summary>
+    <div class="jf-links" role="navigation" aria-label="즐겨찾기">
+      <span class="jf-k">AI</span>
+      <a href="/guides.html">AI 가이드</a><a href="https://claude.ai" target="_blank" rel="noopener">Claude</a><a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a><a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a><a href="https://www.perplexity.ai" target="_blank" rel="noopener">Perplexity</a><a href="https://notebooklm.google.com" target="_blank" rel="noopener">NotebookLM</a><a href="https://github.com/trending?since=weekly" target="_blank" rel="noopener">GitHub Trending</a><a href="https://huggingface.co" target="_blank" rel="noopener">Hugging Face</a><a href="https://chris.gomdori.app/" target="_blank" rel="noopener" title="광진구청 류주임이 퇴근 후에 만든 AI 업무 도구">딴짓하는 류주임</a>
+      <span class="jf-k">뉴스</span>
+      <a href="https://news.naver.com" target="_blank" rel="noopener">네이버뉴스</a><a href="https://news.kbs.co.kr" target="_blank" rel="noopener">KBS뉴스</a><a href="https://www.yna.co.kr" target="_blank" rel="noopener">연합뉴스</a><a href="https://www.ytn.co.kr" target="_blank" rel="noopener">YTN</a><a href="https://www.inews365.com" target="_blank" rel="noopener">충북일보</a><a href="http://www.jcinews.co.kr/" target="_blank" rel="noopener">제천인터넷뉴스</a><a href="http://www.jnjl.kr/" target="_blank" rel="noopener">제천뉴스저널</a><a href="https://naver-news-monitor.netlify.app/" target="_blank" rel="noopener">뉴스 모니터</a>
+      <span class="jf-k">취미 · 기상</span>
+      <a href="https://www.ex.co.kr/user/kor/road/cctv/realtimeCctv.do" target="_blank" rel="noopener">고속도로 CCTV</a><a href="https://www.weather.go.kr/w/index.do" target="_blank" rel="noopener">기상청 날씨</a><a href="https://www.windy.com" target="_blank" rel="noopener">Windy</a><a href="https://www.whiskybase.com" target="_blank" rel="noopener">WhiskyBase</a>
+      <span class="jf-k">SNS</span>
+      <a href="https://www.instagram.com" target="_blank" rel="noopener">인스타그램</a><a href="https://www.youtube.com" target="_blank" rel="noopener">유튜브</a><a href="https://www.reddit.com" target="_blank" rel="noopener">레딧</a><a href="https://x.com" target="_blank" rel="noopener">X</a>
+      <span class="jf-k">행정 · 포털</span>
+      <a href="https://www.gov.kr" target="_blank" rel="noopener">정부24</a><a href="https://www.wetax.go.kr" target="_blank" rel="noopener">위택스</a><a href="https://www.data.go.kr" target="_blank" rel="noopener">공공데이터포털</a><a href="https://www.jecheon.go.kr" target="_blank" rel="noopener">제천시청</a><a href="https://www.google.com" target="_blank" rel="noopener">구글</a><a href="https://www.daum.net" target="_blank" rel="noopener">다음</a><a href="https://www.naver.com" target="_blank" rel="noopener">네이버</a><a href="https://map.kakao.com" target="_blank" rel="noopener">카카오맵</a><a href="https://www.coupang.com" target="_blank" rel="noopener">쿠팡</a><a href="https://www.aliexpress.com" target="_blank" rel="noopener">알리익스프레스</a>
+    </div>
+  </details>
+
+  <div class="jf-meta">
+    <div class="jf-name"><b>최승환</b> 충청북도 제천 <span class="jf-copy">&copy; 2026 choijc79.github.io</span></div>
+  </div>
+  <div class="jf-credit">BGM: Night on the Docks, Bossa Antigua, Groove Grove by Kevin MacLeod (CC BY 4.0) · 턴테이블 사진: <a href="https://commons.wikimedia.org/wiki/File:Vintage_Garrard_Automatic_Turntable,_Model_AT60,_Oiled_Walnut_Base,_Made_In_England,_Circa_1964_(36777408065).jpg" rel="noopener" target="_blank">Joe Haupt</a> (CC BY-SA 2.0)</div>
 </footer>
+
+<nav id="mqb" aria-label="모바일 하단 메뉴">
+  <a href="/" aria-current="page">홈</a>
+  <a href="/about.html">소개</a>
+  <a href="/research.html">연구</a>
+  <a href="/column.html">칼럼</a>
+  <a href="/guides.html">가이드</a>
+</nav>
 
 <script src="/js/jc-picker.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/suncalc/1.9.0/suncalc.min.js"></script>
 <script src="/js/dusk.js"></script>
 <script src="/js/site.js"></script>
 <script src="/js/tape.js"></script>
-<script>/* 위 메뉴: 터치 화면에서는 MENU를 눌러 연다 */(function(){var n=document.getElementById('navbar');n.querySelector('.tm-handle').addEventListener('click',function(){n.classList.toggle('open')})})();</script>
+<script>
+(function(){
+  var nav = document.getElementById('navbar');
+  var btn = nav.querySelector('.tm-handle');
+  if (!btn) return;
+  function sync(open) {
+    nav.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', String(open));
+  }
+  btn.addEventListener('click', function(){ sync(!nav.classList.contains('open')); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && nav.classList.contains('open')) { sync(false); btn.focus(); } });
+  document.addEventListener('click', function(e){ if (nav.classList.contains('open') && !nav.contains(e.target)) sync(false); });
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/motion@13.4.6/dist/motion.js" defer></script>
 <script src="/js/motion.js" defer></script>
 </body>

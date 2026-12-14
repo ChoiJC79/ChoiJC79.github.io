@@ -1,8 +1,9 @@
 <!DOCTYPE html>
+<!-- 최승환 칼럼·기고 목록 — 지방행정 현장에서 건진 생각과 삶의 기록 -->
 <html lang="ko" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>칼럼 · 기고 | 최승환</title>
 <meta name="description" content="지방행정 현장에서 건진 생각들. 현장에서 건진 생각으로 쓴 칼럼과 에세이.">
 <meta property="og:title" content="칼럼 · 기고 | 최승환">
@@ -10,33 +11,34 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://choijc79.github.io/column.html">
 <meta property="og:site_name" content="최승환 · Jecheon">
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/css/synthwave.css">
 <link rel="stylesheet" href="/css/pages.css">
 <link rel="stylesheet" href="/css/column-list.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/theme.css">
-<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/tape.css">
 <link rel="stylesheet" href="/css/motion.css">
 </head>
 <body>
 <header class="site-header">
-  <div class="logo">최승환 · 칼럼</div>
-  <nav class="nav-links">
+  <a href="/" class="logo">최승환 · 칼럼</a>
+  <nav class="nav-links" aria-label="주요 메뉴">
     <a href="/">← 홈</a>
     <a href="/about.html">소개</a>
     <a href="/research.html">연구</a>
+    <a href="/column.html" aria-current="page">칼럼</a>
+    <a href="/council.html">시의회</a>
+    <a href="/jisikinside.html">지식</a>
     <a href="/guides.html">가이드</a>
     <a href="/memo.html">정리노트</a>
   </nav>
   <button id="theme-toggle" onclick="toggleTheme()">&#9728; 라이트</button>
 </header>
-<div class="page-header">
-  <div class="page-header-eyebrow">최승환 · Jecheon</div>
-  <h1 class="page-header-title">칼럼<span class="page-header-dot"></span></h1>
-  <p class="page-header-sub">지방행정 현장에서 건진 생각들 · 현장에서 건진 생각으로 쓴 칼럼과 에세이</p>
+<div class="page-header" style="text-align:left;max-width:1100px;padding:3.8rem 2rem 1.4rem;">
+  <h1 class="page-header-title" style="font-size:clamp(1.85rem,4vw,2.6rem);">칼럼·기고</h1>
+  <p class="page-header-sub" style="margin:0.55rem 0 0;max-width:60ch;">지방행정 현장에서 건진 생각과 일상에서 마주한 기록을 모았습니다.</p>
 </div>
 <div class="filter-section"><div class="cat-bar"><button class="cat-btn active" onclick="filterType(this,'')">전체</button><button class="cat-btn" onclick="filterType(this,'policy')"><b>SIDE A</b>행정·정책</button><button class="cat-btn" onclick="filterType(this,'life')"><b>SIDE B</b>삶의 기록</button></div><div class="detail-wrap" id="detail-wrap"><div class="detail-bar"><!--AUTO:TAGS-->
 <button class="tag-btn" onclick="filterCol(this,'공직문화')">공직문화</button><button class="tag-btn" onclick="filterCol(this,'행정에세이')">행정에세이</button><button class="tag-btn" onclick="filterCol(this,'인구정책')">인구정책</button><button class="tag-btn" onclick="filterCol(this,'기업유치')">기업유치</button><button class="tag-btn" onclick="filterCol(this,'지역경제')">지역경제</button><button class="tag-btn" onclick="filterCol(this,'에세이')">에세이</button><button class="tag-btn" onclick="filterCol(this,'일상')">일상</button><button class="tag-btn" onclick="filterCol(this,'육아')">육아</button><button class="tag-btn" onclick="filterCol(this,'삼겹살')">삼겹살</button><button class="tag-btn" onclick="filterCol(this,'도시경관')">도시경관</button><button class="tag-btn" onclick="filterCol(this,'지방행정')">지방행정</button><button class="tag-btn" onclick="filterCol(this,'행정혁신')">행정혁신</button><button class="tag-btn" onclick="filterCol(this,'도시행정')">도시행정</button><button class="tag-btn" onclick="filterCol(this,'관광정책')">관광정책</button><button class="tag-btn" onclick="filterCol(this,'청풍호')">청풍호</button><button class="tag-btn" onclick="filterCol(this,'가족')">가족</button><button class="tag-btn" onclick="filterCol(this,'건축')">건축</button><button class="tag-btn" onclick="filterCol(this,'여행')">여행</button><button class="tag-btn" onclick="filterCol(this,'에스파냐')">에스파냐</button><button class="tag-btn" onclick="filterCol(this,'공직')">공직</button><button class="tag-btn" onclick="filterCol(this,'삶의기록')">삶의기록</button><button class="tag-btn" onclick="filterCol(this,'도시환경')">도시환경</button><button class="tag-btn" onclick="filterCol(this,'도시안전')">도시안전</button><button class="tag-btn" onclick="filterCol(this,'행정연구')">행정연구</button><button class="tag-btn" onclick="filterCol(this,'자기이해')">자기이해</button><button class="tag-btn" onclick="filterCol(this,'일상단상')">일상단상</button><button class="tag-btn" onclick="filterCol(this,'지역공동체')">지역공동체</button><button class="tag-btn" onclick="filterCol(this,'마을기업')">마을기업</button><button class="tag-btn" onclick="filterCol(this,'사회적경제')">사회적경제</button><button class="tag-btn" onclick="filterCol(this,'제도설계')">제도설계</button><button class="tag-btn" onclick="filterCol(this,'스포츠마케팅')">스포츠마케팅</button><button class="tag-btn" onclick="filterCol(this,'도시경영')">도시경영</button><button class="tag-btn" onclick="filterCol(this,'재산관리')">재산관리</button><button class="tag-btn" onclick="filterCol(this,'자원봉사')">자원봉사</button><button class="tag-btn" onclick="filterCol(this,'지역행정')">지역행정</button><button class="tag-btn" onclick="filterCol(this,'스마트행정')">스마트행정</button><button class="tag-btn" onclick="filterCol(this,'빈집활용')">빈집활용</button><button class="tag-btn" onclick="filterCol(this,'환경설계')">환경설계</button><button class="tag-btn" onclick="filterCol(this,'관광')">관광</button><button class="tag-btn" onclick="filterCol(this,'공간재활용')">공간재활용</button><button class="tag-btn" onclick="filterCol(this,'아동문화')">아동문화</button><button class="tag-btn" onclick="filterCol(this,'지역커뮤니티')">지역커뮤니티</button><button class="tag-btn" onclick="filterCol(this,'납세편의')">납세편의</button><button class="tag-btn" onclick="filterCol(this,'디지털행정')">디지털행정</button><button class="tag-btn" onclick="filterCol(this,'아동정책')">아동정책</button><button class="tag-btn" onclick="filterCol(this,'공공시설')">공공시설</button><button class="tag-btn" onclick="filterCol(this,'보안')">보안</button><button class="tag-btn" onclick="filterCol(this,'사회복지')">사회복지</button><button class="tag-btn" onclick="filterCol(this,'나눔문화')">나눔문화</button><button class="tag-btn" onclick="filterCol(this,'70년대생')">70년대생</button><button class="tag-btn" onclick="filterCol(this,'말과 글')">말과 글</button>
@@ -135,14 +137,14 @@
 <!--/AUTO:CARDS-->
 </div>
 
-<footer>&copy; 2026 최승환 · choijc79.github.io · 마지막 업데이트 2026년 07월 05일 15:38</footer>
-<div id="mqb">
-  <a href="/">🏠<br>홈</a>
-  <a href="/about.html">👤<br>소개</a>
-  <a href="/column.html" aria-current="page">💬<br>칼럼</a>
-  <a href="/guides.html">⚙️<br>가이드</a>
-  <a href="/memo.html">📋<br>노트</a>
-</div>
+<footer>&copy; 2026 최승환 · choijc79.github.io</footer>
+<nav id="mqb" aria-label="모바일 하단 메뉴">
+  <a href="/">홈</a>
+  <a href="/about.html">소개</a>
+  <a href="/research.html">연구</a>
+  <a href="/column.html" aria-current="page">칼럼</a>
+  <a href="/guides.html">가이드</a>
+</nav>
 <script>
 
 

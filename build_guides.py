@@ -50,15 +50,12 @@ function copyBlock(btn){
 
 HEAD_FONTS = (
     '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
-    '<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700'
-    '&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono:wght@400'
-    '&family=Noto+Sans+KR:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400'
-    '&display=swap" rel="stylesheet">\n'
+    '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
     '<link rel="stylesheet" href="/css/synthwave.css">\n'
     '<link rel="stylesheet" href="/css/pages.css">\n'
     '<link rel="stylesheet" href="/css/guides.css">\n'
     '<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">\n'
-    '<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">\n'
+    '<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">\n'
     '<link rel="stylesheet" href="/css/theme.css">\n'
 )
 
@@ -222,11 +219,14 @@ def load_guides():
 
 
 def page_shell(title, desc, url, body_html, extra_nav=""):
+    is_list = url.endswith("/guides.html")
+    cur_attr = ' aria-current="page"' if is_list else ""
     return f"""<!DOCTYPE html>
+<!-- AI 가이드 {'목록' if is_list else '상세'} 페이지 (build_guides.py 자동 생성) -->
 <html lang="ko" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>{hl.escape(title)} | 최승환</title>
 <meta name="description" content="{hl.escape(desc)}">
 <meta property="og:title" content="{hl.escape(title)}">
@@ -238,13 +238,15 @@ def page_shell(title, desc, url, body_html, extra_nav=""):
 </head>
 <body>
 <header class="site-header">
-  <div class="logo">최승환 · 가이드</div>
-  <nav class="nav-links">
+  <a href="/" class="logo">최승환 · 가이드</a>
+  <nav class="nav-links" aria-label="주요 메뉴">
     <a href="/">← 홈</a>
     <a href="/about.html">소개</a>
     <a href="/research.html">연구</a>
     <a href="/column.html">칼럼</a>
-    <a href="/guides.html">가이드</a>
+    <a href="/council.html">시의회</a>
+    <a href="/jisikinside.html">지식</a>
+    <a href="/guides.html"{cur_attr}>가이드</a>
     <a href="/memo.html">정리노트</a>
   </nav>
   <button id="theme-toggle" onclick="toggleTheme()">&#9728; 라이트</button>
@@ -252,13 +254,13 @@ def page_shell(title, desc, url, body_html, extra_nav=""):
 {body_html}
 {extra_nav}
 <footer>&copy; 2026 최승환 · choijc79.github.io</footer>
-<div id="mqb">
-  <a href="/">🏠<br>홈</a>
-  <a href="/about.html">👤<br>소개</a>
-  <a href="/column.html">💬<br>칼럼</a>
-  <a href="/guides.html" aria-current="page">⚙️<br>가이드</a>
-  <a href="/memo.html">📋<br>노트</a>
-</div>
+<nav id="mqb" aria-label="모바일 하단 메뉴">
+  <a href="/">홈</a>
+  <a href="/about.html">소개</a>
+  <a href="/research.html">연구</a>
+  <a href="/column.html">칼럼</a>
+  <a href="/guides.html" aria-current="page">가이드</a>
+</nav>
 <script>{THEME_JS}</script>
 <script src="https://cdn.jsdelivr.net/npm/motion@13.4.6/dist/motion.js" defer></script>
 <script src="/js/motion.js" defer></script>
@@ -296,10 +298,9 @@ def make_list_page(guides):
     last = items[0]["date"] if items else ""
     body = f"""
 <section class="hero">
-  <div class="hero-label">AI Guides</div>
-  <h1>이번 주 GitHub 트렌드,<br>클로드로 직접 써 보기</h1>
-  <p>매주 트렌드에서 도구 하나를 골라, 복사해서 따라 할 수 있는 단계로 정리합니다.</p>
-  <div class="hero-meta">마지막 업데이트 · {hl.escape(last)}</div>
+  <h1>직접 써 보고 정리한 AI 도구와 실무 가이드</h1>
+  <p>매주 오픈소스 트렌드에서 실무에 쓸 만한 도구를 골라 설치부터 한계까지 직접 검증해 기록합니다.</p>
+  <div class="hero-meta">최근 업데이트 · {hl.escape(last)} · 전체 {len(items)}편</div>
 </section>
 <section class="col-list">
 {''.join(cards)}

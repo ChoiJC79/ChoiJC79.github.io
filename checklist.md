@@ -1,3 +1,13 @@
+# 안티-AI 편집형 홈페이지(`index.html`) 및 핵심 목록 탭(`about` · `research` · `column` · `guides`) 정리 (2026-12-14)
+
+범위: `index.html`, `css/home.css`(신규), `publish.py`, `about.html`, `research.html`, `column.html`, `css/theme.css`, `css/guides.css`, `build_guides.py` (`guides.html`·`guides/*.html` 재생성).
+
+- [x] 안티-AI 웹 디자인 추천 스킬(`anthropics/skills@frontend-design`, `vercel-labs/agent-skills@web-design-guidelines`) 전역 설치 및 설계 기준 반영
+- [x] `index.html`의 11겹 중복 CSS(`synthwave`~`jcard`~`bento`)와 5중 폰트 요청을 걷어내고 단일 `css/home.css` + `css/theme.css`(밤의 방 `#231c17` · 낮의 방 `#f4ecd8`) 체계로 통합
+- [x] 홈 구성 개편 — ① 상단 고정 편집형 헤더(핵심 탭 + 전체 목차 서랍 + 라이트/다크 토글 복원) ② 1979 라운지 조감도 프레임 및 터치 빠른 이동 링크 ③ 소개 문구·최신 글 티커·1979 재즈 턴테이블 BGM 바 복원 ④ 최근 글(`#recent`) 매거진 리스트 ⑤ A면(행정·연구)·B면(삶·도구)·연원우 편집형 2단 목차 ⑥ 외부 즐겨찾기 접이식 푸터 정리
+- [x] 핵심 4개 탭(`about.html`, `research.html`, `column.html`, `guides.html`/`build_guides.py`)에서 AI 클리셰(불필요한 영문 대문자 라벨, 무지개 그라데이션 띠, 라이트 모드 흰 글씨 하드코딩, 중복 수치 카드, 사진 위 거대 워터마크 숫자, 모바일 탭바 이모지, 미사용 SF 폰트 및 `transition: all`) 제거 및 상단·하단 내비 통일
+- [x] `build_guides.py` 실행, `publish.py`에 `css/home.css` 등록, 데스크톱·모바일 및 다크·라이트 렌더링 검증 후 커밋·푸시
+
 # 지식 탭 전체(`jisikinside` · `badq` · `ted` · `bigthink` · `knowledge-map` · `uk_korea`) 카드 격자·요약 창 통일 개편 (2026-12-04)
 
 범위: `jisikinside.html`, `badq.html`, `ted.html`, `bigthink.html`, `knowledge-map.html`, `uk_korea.html`, `js/knowledge-graph.js`, `js/read-progress.js`.

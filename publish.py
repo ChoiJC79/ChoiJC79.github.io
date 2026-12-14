@@ -924,6 +924,7 @@ def main():
     push_local("index.html",                         "update index")
 
     print("[css/js] index 페이지 스타일·스크립트 ...")
+    push_local("css/home.css",                       "update home editorial css")
     push_local("css/index.css",                      "update index css")
     push_local("css/jc-picker.css",                   "update jc-picker css")
     push_local("css/dusk.css",                        "update dusk css")

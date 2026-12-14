@@ -1,3 +1,11 @@
+# 2026-12-14 안티-AI 웹 디자인 스킬 도입 및 홈·핵심 4개 탭 편집형 정리
+
+`skills.sh` 설치 수 최상위 공식 스킬인 `anthropics/skills@frontend-design`(120만 설치)과 `vercel-labs/agent-skills@web-design-guidelines`(98만 설치)을 전역 설치하고, 기존 `impeccable`의 `craft-floor` 기준을 결합해 홈(`index.html`)과 핵심 목록 탭(`about.html`, `research.html`, `column.html`, `guides.html`)의 AI 생성 템플릿 흔적과 누적된 스타일 충돌을 정리한다.
+
+- **홈(`index.html`) 진단과 해결**: 기존 `index.html`은 신스웨이브 시절부터 덧댄 CSS 11개와 구글 폰트 요청 5개가 겹쳐 있었고, 마지막에 로드되던 `css/bento.css`가 사이트 고유 톤(`#231c17` 밤의 방 / `#f4ecd8` 낮의 방)과 동떨어진 차가운 남색 다크(`#0d0e11` + `#8ab4ff`, `border-radius: 20px`)로 화면을 덮으면서 테마 토글·턴테이블 BGM 데크·최신 칼럼 알림까지 모두 `display: none`으로 숨기고 있었다. 또한 `js/site.js`가 지원하는 `#recent`(최근 칼럼 3편 + 가이드 1편 자동 노출) 마크업이 빠져 있었고, 30여 개 내부 페이지가 상단 끝 숨김 메뉴에만 들어가 있어 처음 온 방문자가 사이트 전체 구성을 파악하기 어려웠다.
+- **설계 원칙 (`frontend-design` — 대담함은 한 곳에 쓰고 나머지는 단정하게)**: 사이트만의 고유한 상징인 **1979 라운지 조감도**를 첫 화면의 주인공으로 단정하게 액자화하고, 그 아래는 서재·문집 목차처럼 절제된 타이포그래피(`Noto Serif KR` + `Pretendard Variable` + `IBM Plex Mono` 3종만 로드)와 1px 헤어라인 구분선으로 ① 저자 한 줄 소개 + 컴팩트 1979 재즈 BGM·최신 글 바(`js/tape.js` 완벽 호환) ② 최근 올린 글(`#recent`) 매거진 행 ③ A면(일과 연구) · B면(삶과 도구) 2단 편집형 목차 ④ 접이식 외부 즐겨찾기와 제천 날씨·노을·맛집 모달 버튼을 둔 차분한 푸터로 구성한다. 기존 `css/jcard.css`·`css/bento.css`·`css/tape.css` 파일은 다른 페이지 참조 가능성을 고려해 삭제하지 않고 `index.html`에서만 단일 `css/home.css`로 대체한다.
+- **핵심 4개 탭(`about` · `research` · `column` · `guides`) AI 티 걷어내기**: ① 쓰이지 않는 `Orbitron`·`Rajdhani`·`Share Tech Mono` 폰트 요청과 `transition: all` 제거 ② 한글 제목 위의 관성적 영문 라벨(`Profile · About`, `SITE MAP`, `Research`, `Academic Research`, `AI Guides` 등) 정리 ③ `research.html`의 보라~청록 그라데이션 상단 띠, 라이트 모드에서 안 보이던 흰색 하드코딩 제목(`rgba(255,255,255,0.95)`), 한 화면에 두 번 반복되던 `33% / 140만` 중복 수치 박스 제거 ④ `column.html` 사진 위의 거대 반투명 숫자 워터마크 제거 및 과도한 `20px` 둥근 모서리를 `10px` 편집형 카드로 정돈 ⑤ `column.html`·`build_guides.py` 모바일 하단 탭바(`#mqb`)의 이모지(`🏠 👤 💬 ⚙️ 📋`)를 텍스트 탭으로 통일하고 상단 헤더 내비게이션 구성을 맞춘다.
+
 # 2026-12-04 지식 탭 전체를 머니인사이드식 카드 격자 + 요약 모달 창으로 통일
 
 `moneyinside.html`(`a168b39`)에 먼저 적용된 반응형 카드 격자(`repeat(auto-fill, minmax(min(100%, 300px), 1fr))`, 모바일 1열·넓은 화면 최대 3열)와 클릭 시 열리는 `<dialog id="vd">` 요약 창 구조를 나머지 6개 지식 탭 전체(`jisikinside.html`, `badq.html`, `ted.html`, `bigthink.html`, `knowledge-map.html`, `uk_korea.html`)에 일관되게 적용했다.
