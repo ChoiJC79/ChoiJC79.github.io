@@ -1,10 +1,10 @@
 // 제10대 제천시의회(2026년 7월 이후) 의정활동 심층 분석 및 유기적 도식화 데이터베이스
 window.COUNCIL_DATA = {
   "meta": {
-    "updatedAt": "2026-12-13 19:30 KST",
-    "period": "2026. 07. 07. ~ 2026. 12. 13. (제10대 제천시의회 전반기 전 기간)",
-    "totalVideos": 111,
-    "totalStreams": 59,
+    "updatedAt": "2026-12-14 19:30 KST",
+    "period": "2026. 07. 07. ~ 2026. 12. 14. (제10대 제천시의회 전반기 전 기간)",
+    "totalVideos": 113,
+    "totalStreams": 61,
     "totalClips": 52,
     "totalMembers": 14,
     "upcomingSession": {
@@ -3009,6 +3009,24 @@ window.COUNCIL_DATA = {
     }
   ],
   "videos": [
+    {
+      "id": "7bUMGXV_EN4",
+      "title": "제364회 제천시의회 제2차 정례회 자치행정위원회 제6차 회의 (2026. 12.  15.)",
+      "session": "제364회 제2차 정례회 (2026. 11. 23. ~ 12. 18.)",
+      "type": "자치행정위",
+      "date": "2026-12-15",
+      "transcriptLines": 0,
+      "excerpt": "생중계 진행 중이거나 자동자막 생성 대기 중입니다."
+    },
+    {
+      "id": "tcHQ21NDajg",
+      "title": "제364회 제천시의회 제2차 정례회 산업건설위원회 제6차 회의 (2026. 12.  15.)",
+      "session": "제364회 제2차 정례회 (2026. 11. 23. ~ 12. 18.)",
+      "type": "산업건설위",
+      "date": "2026-12-15",
+      "transcriptLines": 0,
+      "excerpt": "생중계 진행 중이거나 자동자막 생성 대기 중입니다."
+    },
     {
       "id": "3SNwcSlhbDY",
       "title": "제364회 제천시의회 제2차 정례회 자치행정위원회 제5차 회의 (2026. 12.  11.)",
