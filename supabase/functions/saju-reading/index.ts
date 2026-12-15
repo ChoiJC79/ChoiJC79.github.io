@@ -1,5 +1,5 @@
 // 사주풀이 페이지가 보낸 명식 데이터로 Claude가 풀이를 써서 글자 단위로 흘려 보내는 Edge Function
-import Anthropic from "npm:@anthropic-ai/sdk@1.21.0";
+import Anthropic from "npm:@anthropic-ai/sdk";
 
 const ALLOWED = ["https://choijc79.github.io", "http://localhost:8000"];
 const PER_IP_PER_DAY = 5;   // ponytail: IP 기준 하루 5회. 남용이 보이면 로그인 연동으로 바꾼다
