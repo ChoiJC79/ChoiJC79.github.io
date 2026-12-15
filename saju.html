@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>사주풀이 | 최승환</title>
+<meta name="description" content="생년월일시를 넣으면 만세력으로 명식을 계산하고 AI가 평생사주와 궁합을 풀어 주는 코너.">
+<meta property="og:title" content="사주풀이 | 최승환">
+<meta property="og:description" content="생년월일시를 넣으면 만세력으로 명식을 계산하고 AI가 평생사주와 궁합을 풀어 주는 코너.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://choijc79.github.io/saju.html">
+<meta property="og:site_name" content="최승환 · Jecheon">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="사주풀이 | 최승환">
+<meta name="twitter:description" content="생년월일시를 넣으면 만세력으로 명식을 계산하고 AI가 평생사주와 궁합을 풀어 주는 코너.">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/synthwave.css">
+<link rel="stylesheet" href="/css/pages.css">
+<link rel="stylesheet" href="/css/theme.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--font-body);font-weight:400;}
+a{color:var(--accent);text-decoration:none;}
+.site-header{position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--border);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:52px;transition:background 0.3s,border-color 0.3s;}
+.logo{font-family:var(--font-display);font-size:15px;color:var(--accent);letter-spacing:0.04em;}
+.nav-links{display:flex;gap:1.5rem;font-size:12px;}
+.nav-links a{color:var(--muted);text-decoration:none;transition:color 0.15s;}
+.nav-links a:hover{color:var(--accent);}
+#theme-toggle{background:none;border:1px solid var(--border);color:var(--muted);font-size:11px;padding:3px 11px;border-radius:20px;cursor:pointer;font-family:var(--font-body);letter-spacing:0.05em;transition:all 0.2s;margin-left:1rem;}
+#theme-toggle:hover{border-color:var(--accent);color:var(--accent);}
+.hero{max-width:760px;margin:0 auto;padding:4rem 2rem 1.5rem;border-bottom:1px solid var(--border);}
+.hero-label{font-size:11px;letter-spacing:0.12em;color:var(--green);text-transform:uppercase;margin-bottom:0.8rem;}
+.hero h1{font-family:var(--font-display);font-size:clamp(24px,4vw,36px);font-weight:700;line-height:1.3;margin-bottom:0.8rem;}
+.hero p{color:var(--muted);font-size:13px;line-height:1.6;}
+.wrap{max-width:760px;margin:0 auto;padding:2rem;}
+.sj-form{background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:1.6rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.sj-form fieldset{grid-column:1/-1;border:none;display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.sj-form legend{font-size:12px;color:var(--accent);margin-bottom:0.6rem;font-weight:700;}
+.sj-field{display:flex;flex-direction:column;gap:0.4rem;font-size:11px;color:var(--muted);}
+.sj-field input,.sj-field select{font-size:14px;padding:0.6rem 0.7rem;border:1px solid var(--border);border-radius:4px;background:var(--bg);color:var(--text);font-family:var(--font-body);}
+.sj-check{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:0.4rem;}
+.sj-full{grid-column:1/-1;}
+#sj-submit{grid-column:1/-1;background:var(--accent);color:var(--bg);border:none;border-radius:4px;padding:0.75rem;font-size:14px;font-weight:700;cursor:pointer;}
+#sj-submit:disabled{opacity:0.5;cursor:default;}
+.sj-note{font-size:11px;color:var(--muted);margin-top:1rem;line-height:1.6;}
+#sj-status{margin:1.5rem 0;font-size:13px;color:var(--accent);}
+.sj-h2{font-family:var(--font-display);font-size:18px;margin:2rem 0 0.4rem;}
+.sj-meta{font-size:12px;color:var(--muted);line-height:1.6;margin:0.4rem 0;}
+.sj-table-wrap{overflow-x:auto;}
+.sj-table{width:100%;border-collapse:collapse;text-align:center;font-size:12px;margin:0.6rem 0;}
+.sj-table th,.sj-table td{border:1px solid var(--border);padding:0.5rem 0.3rem;}
+.sj-table th{color:var(--muted);font-weight:500;background:var(--surface);}
+.sj-big{font-size:22px;font-family:var(--font-display);}
+.sj-big small{font-size:11px;margin-left:2px;color:var(--muted);}
+.sj-sub{font-size:11px;color:var(--muted);}
+#sj-ai{line-height:1.85;font-size:15px;margin-top:1rem;}
+#sj-ai h3{font-family:var(--font-display);font-size:17px;color:var(--accent);margin:2rem 0 0.6rem;}
+#sj-ai h4{font-size:15px;margin:1.2rem 0 0.4rem;}
+#sj-ai p{margin:0.6rem 0;}
+#sj-ai ul{margin:0.6rem 0 0.6rem 1.2rem;}
+footer{border-top:1px solid var(--border);padding:2rem;text-align:center;font-size:11px;color:var(--muted);letter-spacing:0.04em;margin-top:2rem;}
+@media(max-width:600px){.sj-form,.sj-form fieldset{grid-template-columns:1fr;}.wrap{padding:1rem;}}
+</style>
+<link rel="stylesheet" href="/css/motion.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="logo">최승환 · 사주풀이</div>
+  <nav class="nav-links">
+    <a href="/">← 홈</a>
+  </nav>
+  <button id="theme-toggle" onclick="toggleTheme()">&#9790; 다크</button>
+</header>
+
+<section class="hero">
+  <div class="hero-label">Saju Reading</div>
+  <h1>생년월일시로 보는<br>AI 사주풀이</h1>
+  <p>만세력으로 절기와 출생지 경도까지 맞춰 명식을 계산하고, 그 데이터만 근거로 AI가 풀이를 씁니다. 궁합도 볼 수 있습니다.</p>
+</section>
+
+<section class="wrap">
+<form id="sj-form" class="sj-form">
+  <label class="sj-field sj-full">무엇을 볼까요<select id="sj-mode"><option value="single">평생사주</option><option value="compat">두 사람 궁합</option></select></label>
+  <fieldset id="sj-p1">
+    <legend>본인</legend>
+    <label class="sj-field">생년월일<input type="date" id="p1-date" min="1900-01-01" max="2100-12-31"></label>
+    <label class="sj-field">양력 / 음력<select id="p1-cal"><option value="solar">양력</option><option value="lunar">음력</option></select></label>
+    <label class="sj-check" id="p1-leap-wrap"><input type="checkbox" id="p1-leap"> 윤달</label>
+    <label class="sj-field">태어난 시각<input type="time" id="p1-time"></label>
+    <label class="sj-check"><input type="checkbox" id="p1-tunk"> 시각을 몰라요</label>
+    <label class="sj-field">성별<select id="p1-gender"><option value="여">여성</option><option value="남">남성</option></select></label>
+    <label class="sj-field">태어난 곳<select id="p1-city" class="sj-city"></select></label>
+  </fieldset>
+  <fieldset id="sj-p2">
+    <legend>상대방</legend>
+    <label class="sj-field">생년월일<input type="date" id="p2-date" min="1900-01-01" max="2100-12-31"></label>
+    <label class="sj-field">양력 / 음력<select id="p2-cal"><option value="solar">양력</option><option value="lunar">음력</option></select></label>
+    <label class="sj-check" id="p2-leap-wrap"><input type="checkbox" id="p2-leap"> 윤달</label>
+    <label class="sj-field">태어난 시각<input type="time" id="p2-time"></label>
+    <label class="sj-check"><input type="checkbox" id="p2-tunk"> 시각을 몰라요</label>
+    <label class="sj-field">성별<select id="p2-gender"><option value="여">여성</option><option value="남">남성</option></select></label>
+    <label class="sj-field">태어난 곳<select id="p2-city" class="sj-city"></select></label>
+  </fieldset>
+  <button type="submit" id="sj-submit">풀이 보기</button>
+</form>
+<p class="sj-note">명식 계산은 이 브라우저 안에서 합니다. AI 풀이를 위해 계산된 명식(간지·오행 개수 등)만 서버로 보내고, 생년월일과 결과는 저장하지 않습니다. AI 풀이는 한 사람당 하루 5번까지입니다. 사주는 통계적 경향을 보여 주는 참고 자료입니다.</p>
+<div id="sj-status" role="status" aria-live="polite"></div>
+<div id="sj-chart"></div>
+<div id="sj-ai"></div>
+</section>
+
+<footer>
+  © 2026 최승환 · choijc79.github.io · 만세력 lunar-javascript(MIT) · 일부 계산은 Dr.Saju(MIT) 참고
+</footer>
+<script>
+(function(){
+  var t=localStorage.getItem('choijc-theme')||'dark';
+  document.documentElement.setAttribute('data-theme',t);
+  var btn=document.getElementById('theme-toggle');
+  if(btn) btn.textContent=t==='dark'?'☀ 라이트':'☾ 다크';
+})();
+function toggleTheme(){
+  var html=document.documentElement;
+  var next=html.getAttribute('data-theme')==='dark'?'light':'dark';
+  html.setAttribute('data-theme',next);
+  localStorage.setItem('choijc-theme',next);
+  var btn=document.getElementById('theme-toggle');
+  if(btn) btn.textContent=next==='dark'?'☀ 라이트':'☾ 다크';
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/lunar-javascript@1.7.6/lunar.min.js"></script>
+<script src="/js/saju/saju.js"></script>
+<script src="/js/saju/ziwei.js"></script>
+<script src="/js/saju/core.js"></script>
+<script src="/js/saju-page.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/motion@13.4.6/dist/motion.js" defer></script>
+<script src="/js/motion.js" defer></script>
+</body>
+</html>
