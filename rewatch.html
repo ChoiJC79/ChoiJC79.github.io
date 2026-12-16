@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<!-- 지식 탭 「다시보기」: 운영자가 좋았던 영상·글을 data/rewatch.json에 모아 두고 나중에 다시 보는 목록 -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>다시보기 | 좋았던 콘텐츠 모음</title>
+<meta name="description" content="지식 탭에서 본 영상 가운데 다시 볼 만했던 것을 모아 둔 목록. 특집 분석이 있는 영상은 분석 페이지로 바로 간다.">
+<meta property="og:title" content="다시보기 | 좋았던 콘텐츠 모음">
+<meta property="og:description" content="지식 탭에서 본 영상 가운데 다시 볼 만했던 것을 모아 둔 목록.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://choijc79.github.io/rewatch.html">
+<meta property="og:site_name" content="최승환 · Jecheon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&family=Noto+Sans+KR:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/css/motion.css">
+<link rel="stylesheet" href="/css/knowledge-page.css">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('choijc-theme')||'dark')}catch(e){}</script>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kn-topbar"><nav class="kn-tabs" aria-label="지식 탭"><a class="kn-home" href="/">← 홈</a><a href="/jisikinside.html" style="padding:4px 0;border-bottom:2px solid transparent;color:inherit;text-decoration:none;opacity:.6">지식인사이드</a><a href="/badq.html" style="padding:4px 0;border-bottom:2px solid transparent;color:inherit;text-decoration:none;opacity:.6">나쁜질문</a><a href="/moneyinside.html" style="padding:4px 0;border-bottom:2px solid transparent;color:inherit;text-decoration:none;opacity:.6">머니인사이드</a><a href="/ted.html" style="padding:4px 12px;border:1px solid currentColor;border-radius:999px;color:inherit;text-decoration:none;opacity:.6">TED</a><a href="/bigthink.html" style="padding:4px 12px;border:1px solid currentColor;border-radius:999px;color:inherit;text-decoration:none;opacity:.6">Big Think</a><a href="/knowledge-map.html" style="padding:4px 12px;border:1px solid currentColor;border-radius:999px;color:inherit;text-decoration:none;opacity:.6">연결 지도</a><a href="/uk_korea.html" style="padding:4px 12px;border:1px solid currentColor;border-radius:999px;color:inherit;text-decoration:none;opacity:.6">영국 최초 × 한국사</a><a href="/rewatch.html" style="padding:4px 12px;border:1px solid currentColor;border-radius:999px;color:inherit;text-decoration:none;font-weight:700" aria-current="page">★ 다시보기</a></nav><button type="button" class="kn-theme-btn" id="kn-theme-btn">&#9728; 라이트</button></div>
+  <div class="eyebrow">지식 · 다시보기</div>
+  <h1>다시 볼 만한 것들</h1>
+  <p class="lede">지식 탭에서 본 영상 가운데 한 번 더 볼 가치가 있었던 것을 모아 둔다. 특집 분석이 있는 영상은 「특집 분석」으로, 원본은 「영상 보기」로 간다. 최근에 담은 것이 위에 온다.</p>
+</header>
+
+<section>
+  <div class="chips" id="chips" role="group" aria-label="출처로 거르기"></div>
+  <ul class="rw" id="rw"><li>목록을 불러오는 중.</li></ul>
+  <p class="note">목록은 저장소의 data/rewatch.json에 있다. 영상을 보다가 「다시보기에 넣어줘」라고 말하면 여기에 추가한다.</p>
+</section>
+</div>
+
+<script>
+// 테마 전환과 다시보기 목록 그리기(출처별 거르기)
+(function () {
+  var btn = document.getElementById('kn-theme-btn');
+  function label() { btn.textContent = document.documentElement.getAttribute('data-theme') === 'light' ? '☾ 다크' : '☀ 라이트'; }
+  if (btn) {
+    label();
+    btn.addEventListener('click', function () {
+      var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('choijc-theme', next); } catch (e) {}
+      label();
+    });
+  }
+
+  var list = document.getElementById('rw'), chips = document.getElementById('chips');
+  var items = [], pick = '전체';
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function safeUrl(u) { return /^(https:\/\/|\/)/.test(String(u || '')) ? u : '#'; }
+
+  function render() {
+    var shown = items.filter(function (it) { return pick === '전체' || it.source === pick; });
+    list.innerHTML = shown.length ? shown.map(function (it) {
+      var main = it.special || it.url;
+      return '<li><div class="meta"><span>' + esc(it.source) + '</span><span>' + esc(it.added) + ' 담음</span>' +
+        (it.minutes ? '<span>' + esc(it.minutes) + '분</span>' : '') + '</div>' +
+        '<h3><a href="' + esc(safeUrl(main)) + '"' + (it.special ? '' : ' target="_blank" rel="noopener"') + '>' + esc(it.title) + '</a></h3>' +
+        (it.note ? '<p>' + esc(it.note) + '</p>' : '') +
+        '<div class="links">' +
+        (it.special ? '<a class="btn" href="' + esc(safeUrl(it.special)) + '">특집 분석</a>' : '') +
+        (it.url ? '<a class="btn" href="' + esc(safeUrl(it.url)) + '" target="_blank" rel="noopener">영상 보기</a>' : '') +
+        '</div></li>';
+    }).join('') : '<li>아직 담은 것이 없다.</li>';
+  }
+
+  function drawChips() {
+    var sources = ['전체'];
+    items.forEach(function (it) { if (sources.indexOf(it.source) < 0) sources.push(it.source); });
+    chips.hidden = sources.length < 3;
+    chips.innerHTML = sources.map(function (s) {
+      return '<button type="button" class="chip" aria-pressed="' + (s === pick) + '" data-s="' + esc(s) + '">' + esc(s) + '</button>';
+    }).join('');
+  }
+  chips.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    pick = b.dataset.s; drawChips(); render();
+  });
+
+  fetch('/data/rewatch.json', { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (data) {
+      items = (Array.isArray(data) ? data : []).slice().sort(function (a, b) { return String(b.added).localeCompare(String(a.added)); });
+      drawChips(); render();
+    })
+    .catch(function () { list.innerHTML = '<li>목록을 불러오지 못했다. 잠시 뒤 새로고침해 주세요.</li>'; });
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/motion@13.4.6/dist/motion.js" defer></script>
+<script src="/js/motion.js" defer></script>
+</body>
+</html>
