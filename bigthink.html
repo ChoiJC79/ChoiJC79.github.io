@@ -164,7 +164,7 @@ blockquote{border-left-width:1px;border-left-color:var(--text);font-size:16px}
   <div class="kn-topbar"><nav class="kn-tabs" aria-label="지식 탭"><a class="kn-home" href="/">← 홈</a><a class="kn-t" href="/jisikinside.html">지식인사이드</a><a class="kn-t" href="/badq.html">나쁜질문</a><a class="kn-t" href="/moneyinside.html">머니인사이드</a><a class="kn-t" href="/ted.html">TED</a><a class="kn-t" href="/bigthink.html" aria-current="page">Big Think</a><span class="kn-sep" aria-hidden="true"></span><a class="kn-t" href="/knowledge-map.html">통합분석</a><a class="kn-t" href="/rewatch.html">★ 다시보기</a></nav><script>(function(n){function c(){var a=n&&n.querySelector("[aria-current]");if(a&&n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2}c();addEventListener("load",c)})(document.currentScript.previousElementSibling)</script><button type="button" class="kn-theme-btn" id="kn-theme-btn">&#9728; 라이트</button></div>
     <div class="eyebrow">YOUTUBE · Big Think</div>
     <h1>Big Think 최근 1년 조회수 상위 50편, 무엇을 말했나</h1>
-    <ul class="facts" id="facts"></ul>
+    <div class="tools js-only" style="margin-top:28px"><input id="q" type="search" placeholder="제목·출연자·키워드 검색" aria-label="검색"></div>
   </header>
 
   <section class="kg-sec" id="kg-sec" aria-label="옵시디언 지식 맥락 3D 그래프">
@@ -205,7 +205,6 @@ blockquote{border-left-width:1px;border-left-color:var(--text);font-size:16px}
   <section>
     <h2>영상별 요약</h2>
     <div class="tools js-only">
-      <input id="q" type="search" placeholder="제목·출연자·키워드 검색" aria-label="검색">
       <select id="sort" aria-label="정렬"><option value="date">최신순</option><option value="views">조회수순</option></select>
       <button id="toggleAll" type="button" class="btn-toggle">핵심 내용 모두 접기</button>
     </div>
@@ -315,11 +314,7 @@ document.getElementById("list").onclick = e => {
 
 function stats() {
   const n = V.length, deepN = V.filter(v => v.sections && v.sections.length).length;
-  const views = V.reduce((a, v) => a + (v.views || 0), 0);
   const dates = V.map(v => v.date).filter(Boolean).sort();
-  document.getElementById("facts").innerHTML = [[`${n}편`, "분석한 영상"],
-    [`${Math.round(views / 1e4)}만회`, "조회수 합계"], [`${Math.round(views / n / 1e4)}만회`, "편당 평균 조회수"], [ymd(dates[dates.length - 1]), "최근 업데이트"]]
-    .map(([b, t]) => `<li><b>${b}</b>${t}</li>`).join("");
   const by = {};
   V.forEach(v => { by[v.category] = (by[v.category] || 0) + 1; });
   const cats = Object.entries(by).sort((a, b) => b[1] - a[1]);
