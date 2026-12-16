@@ -504,15 +504,6 @@ footer { border-top: 1px solid var(--border); padding: 2.5rem 1.5rem; text-align
       <div>
         <div class="hero-eyebrow">제10대 제천시의회 · 2026.07 – 현재 · 문맥 기반 의정 데이터베이스</div>
         <h1 class="hero-title">문맥 교정 회의록 · 심층 요약 · 3D 의정 관계망</h1>
-        <p class="hero-desc">
-          제천시의회 본회의·상임위·행정사무감사·조례 인터뷰 자막의 음성인식 오탈자를 <strong>대화 문맥과 시정 고유명사 기준으로 정밀 교정</strong>하고, 최근 회의부터 상단에 배치해 <strong>부서별 핵심 쟁점 요약</strong>, <strong>의원 질의 ↔ 집행부 답변 워딩 대화록</strong>, <strong>요구자료 및 후속 예상 논리</strong>를 입체적으로 연결합니다.
-        </p>
-      </div>
-      <div class="sync-badge">
-        <span>문맥 분석 &amp; 자동 동기화 파이프라인</span>
-        <strong id="meta-sync-time">2026-12-02 KST</strong>
-        <span id="meta-summary-stat">심층 회의록 · 질의응답 · 요구자료 연동</span>
-        <span>매일 19:30 신규 회의 자막 교정·요약 배포</span>
       </div>
     </div>
 
@@ -594,7 +585,6 @@ footer { border-top: 1px solid var(--border); padding: 2.5rem 1.5rem; text-align
     <div class="sec-head">
       <div>
         <h2 class="sec-title">최근 회의 심층 분석 · 부서별 쟁점 요약 · 문맥 교정 대화록</h2>
-        <p class="sec-sub">가장 최근 열린 회의자료부터 상단에 배치됩니다. 자동자막의 오탈자를 문맥으로 바로잡아 의원 질의 워딩과 집행부 답변, 데이터 시사점을 정리했습니다.</p>
       </div>
       <button type="button" class="yt-btn" id="mn-toggle-all" onclick="toggleAllMeetingAgendas()">부서별 상세 모두 펼치기</button>
     </div>
@@ -1652,11 +1642,8 @@ function globalSearch() {
 // 초기화 실행
 document.addEventListener('DOMContentLoaded', () => {
   if (DATA.meta) {
-    document.getElementById('meta-sync-time').textContent = DATA.meta.generatedAt + ' KST';
     document.getElementById('tab-count-videos').textContent = DATA.videos.length;
     document.getElementById('tab-count-speeches').textContent = DATA.speeches.length;
-    document.getElementById('meta-summary-stat').textContent =
-      `심층 회의록 ${NOTES.length}편 · 질의응답 ${QA.length}건 · 요구자료 ${REQ.length}건`;
   }
 
   if (window.CouncilObsidian) {

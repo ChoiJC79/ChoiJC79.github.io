@@ -980,19 +980,12 @@
       }).join("") + '</div>';
     }
 
-    var corrList = (mn.corrections || []).filter(function (c) { return c.wrong && c.right && c.wrong !== c.right; }).slice(0, 5);
-    var corrBadge = corrList.length
-      ? ('<div class="mn-corr-bar"><span>문맥 오탈자 교정</span>' + corrList.map(function (c) {
-          return '<i>' + esc(c.wrong) + ' → <b>' + esc(c.right) + '</b></i>';
-        }).join("") + '</div>')
-      : '';
 
     var dlgList = mn.dialogues || [];
     var dlgHtml = "";
     if (dlgList.length) {
       dlgHtml = '<div class="mn-dlg-box">' +
         '<div class="mn-dlg-head"><span>문맥 교정 핵심 워딩 &amp; 질의↔답변 대화록 (' + dlgList.length + '건)</span><small>타임스탬프 클릭 시 해당 발언 지점부터 영상이 재생됩니다</small></div>' +
-        corrBadge +
         '<div class="mn-dlg-list">' +
           dlgList.map(function (d) {
             return '<div class="mn-dlg-item">' +
