@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<!-- 지식 탭 네 채널(지식인사이드·나쁜질문·TED·Big Think)을 주제별로 잇는 고정 연결 지도 (2026.12.01 작성) -->
+<!-- 지식 탭 통합분석: 다섯 채널 통합 검색·채널 현황(자동 최신) + 주제 8개 비교 노트(2026.12.01 고정) -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>지식 연결 지도</title>
-<meta name="description" content="지식인사이드·나쁜질문·TED·Big Think 요약 노트 215편을 가로지르는 주제 8개. 주제마다 채널별 근거 영상, 같은 점과 엇갈리는 점, 이어 읽는 순서, 지방행정 시사점을 정리했다.">
-<meta property="og:title" content="지식 연결 지도 | 최승환">
-<meta property="og:description" content="네 채널 215편의 요약 노트를 주제 8개로 이어 읽는 지도. 2026년 12월 1일 기준 고정 자료.">
+<title>지식 통합분석</title>
+<meta name="description" content="지식인사이드·나쁜질문·머니인사이드·TED·Big Think 요약 노트를 한 번에 검색하고, 채널별 현황과 주제별 비교 노트를 함께 본다.">
+<meta property="og:title" content="지식 통합분석 | 최승환">
+<meta property="og:description" content="다섯 채널 요약 노트 통합 검색과 주제별 비교 노트.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://choijc79.github.io/knowledge-map.html">
 <meta property="og:site_name" content="최승환 · Jecheon">
@@ -122,23 +122,69 @@ a.m-row:hover{text-decoration:none;background:color-mix(in srgb,var(--accent) 6%
 #vd .vd-theme{padding:14px 22px 28px}
 #vd .vd-theme>h2{border-top:0;padding-top:0;margin-bottom:12px;font-size:clamp(20px,2.6vw,24px)}
 @media (max-width:560px){#vd{width:100%;max-height:100dvh;height:100dvh;border-radius:0;margin:0}}
+/* 통합 검색·채널 현황 */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sq{display:flex;align-items:center;gap:12px;margin:26px 0 0;border:1px solid var(--hair2);background:var(--surface);padding:4px 14px}
+.sq:focus-within{border-color:var(--accent)}
+.sq input{flex:1;min-width:0;border:0;background:transparent;color:var(--text);font:inherit;font-size:17px;padding:10px 0;outline:none}
+.sq-n{font-family:var(--mono);font-size:11.5px;color:var(--muted);white-space:nowrap}
+#sq-out{margin-top:6px}
+.sg{margin-top:22px}
+.sg h3{font-size:15px;display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--text);padding-bottom:6px}
+.sg h3 small{font-family:var(--mono);font-size:11px;color:var(--muted);font-weight:400}
+.sg ol{list-style:none;margin:0;padding:0}
+.sg li{border-bottom:1px solid var(--hair)}
+.sg li a{display:block;padding:11px 0;color:var(--text)}
+.sg li a:hover{text-decoration:none;background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.sg .t{font-family:var(--serif);font-size:15px;font-weight:600;line-height:1.5}
+.sg .m{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:2px}
+.sg .x{font-size:13.5px;color:var(--muted);margin-top:4px;line-height:1.65}
+.sg mark{background:color-mix(in srgb,var(--accent) 30%,transparent);color:inherit;padding:0 1px}
+.sg-more{margin-top:8px;border:1px solid var(--hair2);background:transparent;color:var(--text);font:inherit;font-size:12.5px;padding:5px 12px;cursor:pointer}
+.sg-more:hover{border-color:var(--accent);color:var(--accent)}
+.st{border-top:1px solid var(--text)}
+.st-r{display:grid;grid-template-columns:9em 5em 9em minmax(0,1fr);gap:0 12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--hair);font-size:13.5px}
+.st-r.h{font-family:var(--mono);font-size:11px;color:var(--muted);padding:8px 0}
+.st-r b{font-family:var(--serif);font-size:15px}
+.st-r .c{color:var(--muted)}
+.st-r .n,.st-r .d{white-space:nowrap;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.km-old .fixed{margin-top:0}
+.km-h{font-size:22px;letter-spacing:-.02em;margin:16px 0 0}
+.km-old>.lede{margin-top:10px}
+@media (max-width:640px){.st-r{grid-template-columns:1fr auto;row-gap:2px}.st-r.h{display:none}.st-r .c{grid-column:1/-1}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div class="kn-topbar"><nav class="kn-tabs" aria-label="지식 탭"><a class="kn-home" href="/">← 홈</a><a href="/jisikinside.html" style="padding:4px 0;border-bottom:2px solid transparent;color:inherit;text-decoration:none;opacity:.6">지식인사이드</a><a href="/badq.html" style="padding:4px 12px;border:1px solid currentColor;border-radius:999px;color:inherit;text-decoration:none;opacity:.6">나쁜질문</a><a href="/moneyinside.html" style="padding:4px 0;border-bottom:2px solid transparent;color:inherit;text-decoration:none;opacity:.6">머니인사이드</a><a href="/ted.html" style="padding:4px 12px;border:1px solid currentColor;border-radius:999px;color:inherit;text-decoration:none;opacity:.6">TED</a><a href="/bigthink.html" style="padding:4px 12px;border:1px solid currentColor;border-radius:999px;color:inherit;text-decoration:none;opacity:.6">Big Think</a><a href="/knowledge-map.html" style="padding:4px 0;border-bottom:2px solid currentColor;color:inherit;text-decoration:none;font-weight:700" aria-current="page">연결 지도</a><a href="/uk_korea.html" style="padding:4px 12px;border:1px solid currentColor;border-radius:999px;color:inherit;text-decoration:none;opacity:.6">영국 최초 × 한국사</a><a href="/rewatch.html" style="padding:4px 12px;border:1px solid currentColor;border-radius:999px;color:inherit;text-decoration:none;opacity:.6">★ 다시보기</a></nav><button type="button" class="kn-theme-btn" id="kn-theme-btn">&#9728; 라이트</button></div>
-    <div class="eyebrow">KNOWLEDGE MAP · 4 CHANNELS</div>
-    <h1>네 채널을 가로지르는 8가지 질문</h1>
+    <div class="kn-topbar"><nav class="kn-tabs" aria-label="지식 탭"><a class="kn-home" href="/">← 홈</a><a class="kn-t" href="/jisikinside.html">지식인사이드</a><a class="kn-t" href="/badq.html">나쁜질문</a><a class="kn-t" href="/moneyinside.html">머니인사이드</a><a class="kn-t" href="/ted.html">TED</a><a class="kn-t" href="/bigthink.html">Big Think</a><span class="kn-sep" aria-hidden="true"></span><a class="kn-t" href="/knowledge-map.html" aria-current="page">통합분석</a><a class="kn-t" href="/rewatch.html">★ 다시보기</a></nav><script>(function(n){function c(){var a=n&&n.querySelector("[aria-current]");if(a&&n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2}c();addEventListener("load",c)})(document.currentScript.previousElementSibling)</script><button type="button" class="kn-theme-btn" id="kn-theme-btn">&#9728; 라이트</button></div>
+    <div class="eyebrow">INTEGRATED · 5 CHANNELS</div>
+    <h1>통합분석</h1>
+    <p class="lede">자동으로 갱신되는 다섯 채널의 요약 노트를 한 번에 검색한다. 제목, 출연자, 키워드, 요약 본문까지 찾고, 결과를 누르면 그 채널 페이지에서 해당 영상 요약이 바로 열린다. 검색 대상은 페이지를 열 때마다 각 채널의 최신 목록에서 다시 읽는다.</p>
+    <form class="sq" role="search" onsubmit="return false">
+      <label for="sq-in" class="sr">요약 노트 검색</label>
+      <input id="sq-in" type="search" placeholder="예: 금리, 노후, 도시, 인공지능, 이호선" autocomplete="off">
+      <span id="sq-n" class="sq-n" aria-live="polite">불러오는 중</span>
+    </form>
+    <div id="sq-out"></div>
+  </header>
+
+  <section>
+    <h2>채널별 현황</h2>
+    <div id="st" class="st"><p class="legend">불러오는 중</p></div>
+  </section>
+
+  <section class="km-old">
+        <h2 class="km-h">네 채널을 가로지르는 8가지 질문</h2>
     <p class="lede">지식인사이드, 나쁜질문, TED, Big Think 요약 노트를 나란히 놓고 같은 질문을 다룬 영상끼리 묶었다. 주제마다 채널별 근거 영상, 같은 점과 엇갈리는 점, 이어 읽는 순서를 적고, 근거가 있는 경우에만 지방행정·도시경영에 옮겨 볼 시사점을 붙였다.</p>
-    <span class="fixed">2026.12.01 기준 고정 자료 · 자동 갱신 안 됨</span>
+    <span class="fixed">2026. 12. 1. 기준 고정 자료 · 머니인사이드와 이후 영상은 빠져 있음</span>
     <ul class="facts">
       <li><b>215편</b>작성 시점 네 페이지의 노트</li>
       <li><b>8개</b>채널을 가로지르는 주제</li>
       <li><b>58편</b>근거로 연결한 영상</li>
       <li><b>4채널</b>모든 주제에 네 채널 포함</li>
     </ul>
-  </header>
+  </section>
 
   <section>
     <h2>주제별 채널 근거 영상 수</h2>
@@ -304,6 +350,66 @@ b.addEventListener("click",function(){var n=(r.getAttribute("data-theme")||"dark
   if (location.hash && location.hash.length > 1) {
     window.addEventListener("load", function () { setTimeout(function () { openTheme(location.hash.slice(1)); }, 60); });
   }
+})();
+</script>
+<script>
+// 통합 검색: 다섯 채널 페이지의 const V 목록을 읽어 한 번에 찾는다
+(function(){
+  var CH=[{k:"jisikinside",n:"지식인사이드"},{k:"badq",n:"나쁜질문"},{k:"moneyinside",n:"머니인사이드"},{k:"ted",n:"TED"},{k:"bigthink",n:"Big Think"}];
+  var inp=document.getElementById("sq-in"),out=document.getElementById("sq-out"),cnt=document.getElementById("sq-n"),st=document.getElementById("st");
+  function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function day(d){d=String(d||"");return d.length===8?d.slice(0,4)+". "+(+d.slice(4,6))+". "+(+d.slice(6))+".":""}
+  function flat(x){if(x==null)return"";if(typeof x!=="object")return String(x);if(Array.isArray(x))return x.map(flat).join("\n");return Object.keys(x).map(function(k){return flat(x[k])}).join("\n")}
+  function load(c){return fetch("/"+c.k+".html",{cache:"no-cache"}).then(function(r){return r.text()}).then(function(t){
+    var m=t.match(/^const V = (.*);$/m);c.V=m?JSON.parse(m[1]):[];c.ok=!!m;
+    c.V.forEach(function(v){v._s=[v.title,v.guest,(v.keywords||[]).join(" ")].join("\n").toLowerCase();v._b=[v.one_line,v.quote,flat(v.brief),flat(v.sections),flat(v.metrics)].join("\n");v._l=v._b.toLowerCase()});
+  }).catch(function(){c.V=[];c.ok=false})}
+  function status(){
+    var rows=CH.map(function(c){
+      if(!c.ok)return'<div class="st-r"><b>'+c.n+'</b><span class="n">-</span><span class="d">-</span><span class="c">불러오지 못함</span></div>';
+      var last=c.V.reduce(function(a,v){return String(v.added_on||"")>a?String(v.added_on):a},""),cat={};
+      c.V.forEach(function(v){if(v.category)cat[v.category]=(cat[v.category]||0)+1});
+      var top=Object.keys(cat).sort(function(a,b){return cat[b]-cat[a]}).slice(0,4).map(function(k){return esc(k)+" "+cat[k]}).join(" · ");
+      return'<div class="st-r"><a href="/'+c.k+'.html"><b>'+c.n+'</b></a><span class="n">'+c.V.length+'편</span><span class="d">'+day(last)+'</span><span class="c">'+top+'</span></div>';
+    });
+    st.innerHTML='<div class="st-r h"><span>채널</span><span>편수</span><span>최근 추가</span><span>많이 다룬 분야</span></div>'+rows.join("");
+  }
+  function terms(q){return q.toLowerCase().split(/\s+/).filter(Boolean)}
+  function re(ts){return new RegExp("("+ts.map(function(t){return t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}).join("|")+")","gi")}
+  function hi(t,r){return esc(t).replace(r,"<mark>$1</mark>")}
+  function snip(v,ts,r){
+    var i=-1;ts.some(function(t){i=v._l.indexOf(t);return i>=0});
+    var src=v._b;if(i<0)return hi(String(v.one_line||"").slice(0,110),r);
+    var a=Math.max(0,i-40),b=Math.min(src.length,i+80);
+    return(a?"…":"")+hi(src.slice(a,b).replace(/\s+/g," "),r)+(b<src.length?"…":"");
+  }
+  var SHOW=6,open={};
+  function run(){
+    var q=inp.value.trim(),ts=terms(q);
+    history.replaceState(null,"",q?"?q="+encodeURIComponent(q)+location.hash:location.pathname+location.hash);
+    if(q.replace(/\s/g,"").length<2){out.innerHTML="";cnt.textContent=total+"편에서 찾기";return}
+    var r=re(ts),all=0,html="";
+    CH.forEach(function(c){
+      var hits=c.V.map(function(v){
+        var sc=0;for(var j=0;j<ts.length;j++){var s1=v._s.indexOf(ts[j])>=0,s2=v._l.indexOf(ts[j])>=0;if(!s1&&!s2)return null;sc+=s1?3:1}
+        return{v:v,sc:sc};
+      }).filter(Boolean).sort(function(a,b){return b.sc-a.sc||String(b.v.date).localeCompare(String(a.v.date))});
+      if(!hits.length)return;all+=hits.length;
+      var lim=open[c.k]?hits.length:SHOW;
+      html+='<div class="sg"><h3>'+c.n+'<small>'+hits.length+'편</small></h3><ol>'+hits.slice(0,lim).map(function(h){var v=h.v;
+        return'<li><a href="/'+c.k+'.html#v-'+encodeURIComponent(v.id)+'"><div class="t">'+hi(v.title_ko||v.title,r)+'</div><div class="m">'+hi(v.guest||"",r)+(v.date?" · "+day(v.date):"")+'</div><div class="x">'+snip(v,ts,r)+'</div></a></li>'}).join("")+'</ol>'+
+        (hits.length>lim?'<button type="button" class="sg-more" data-k="'+c.k+'">'+(hits.length-lim)+'편 더 보기</button>':"")+'</div>';
+    });
+    cnt.textContent=all?"결과 "+all+"편":"결과 없음";
+    out.innerHTML=html||'<p class="legend">「'+esc(q)+'」가 들어간 노트가 없다. 띄어쓰기를 바꾸거나 더 짧은 말로 찾아 보세요.</p>';
+  }
+  var total=0,tm;
+  out.addEventListener("click",function(e){var b=e.target.closest(".sg-more");if(b){open[b.dataset.k]=1;run()}});
+  inp.addEventListener("input",function(){open={};clearTimeout(tm);tm=setTimeout(run,150)});
+  Promise.all(CH.map(load)).then(function(){
+    total=CH.reduce(function(a,c){return a+c.V.length},0);status();
+    var q=new URLSearchParams(location.search).get("q");if(q)inp.value=q;run();
+  });
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/motion@13.4.6/dist/motion.js" defer></script>

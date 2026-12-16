@@ -505,3 +505,16 @@
   white-space: nowrap;
   max-width: 240px;
 }
+
+/* 지식 탭 공통 메뉴: 자동 갱신 다섯 채널 │ 통합분석·다시보기 */
+.kn-t{padding:4px 0;border-bottom:2px solid transparent;color:inherit;text-decoration:none;opacity:.6;white-space:nowrap}
+.kn-t:hover{opacity:1;text-decoration:none}
+.kn-t[aria-current]{opacity:1;font-weight:700;border-bottom-color:currentColor}
+.kn-sep{width:1px;height:14px;background:currentColor;opacity:.25}
+@media (max-width:640px){
+  .kn-topbar{flex-wrap:nowrap}
+  .kn-tabs{flex:1;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .kn-tabs::-webkit-scrollbar{display:none}
+  .kn-home{flex-shrink:0;white-space:nowrap}
+  .kn-theme-btn,#kn-theme-btn{flex-shrink:0;white-space:nowrap}
+}
