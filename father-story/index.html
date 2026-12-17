@@ -52,6 +52,7 @@ body.recording .small{color:#fff}
 .item{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 20px;display:flex;flex-direction:column;gap:8px}
 .item .qq{font-weight:700}
 .item .ans{user-select:text;-webkit-user-select:text}
+.fixbox{border:2px dashed var(--main);border-radius:14px;padding:12px 16px;display:flex;flex-direction:column;gap:8px;user-select:text;-webkit-user-select:text}
 .item .meta{font-size:20px;color:var(--sub);display:flex;justify-content:space-between;align-items:center;gap:10px}
 .fam h2{font-size:28px;margin-top:10px}
 .fam table{border-collapse:collapse;font-size:20px;width:100%}
@@ -424,7 +425,7 @@ const chs=()=>S.extra.length?CH.concat([{id:'x',t:S.extraTitle,y:'',qs:S.extra}]
 const qid=(c,q)=>chs()[c].id+'-'+q;
 const has=id=>S.ans[id]&&S.ans[id].takes.length>0;
 const sumDur=a=>a?a.takes.reduce((s,t)=>s+(t.dur||0),0):0;
-const chLabel=c=>({x:'새 질문',free:'자유'})[chs()[c].id]||`${c}장`;
+const chLabel=c=>({x:'새 질문',free:''})[chs()[c].id]??`${c}장`;
 function parseQ(t){const k=t[0]==='♪'?'song':t[0]==='#'?'short':'story';return{k,text:k==='story'?t:t.slice(1)}}
 function allQs(){const r=[];chs().forEach((ch,c)=>ch.qs.forEach((_,q)=>r.push({c,q,id:qid(c,q)})));return r}
 function todayCount(){let n=0;for(const a of Object.values(S.ans))if(a.takes.some(t=>day(new Date(t.at))===day()))n++;return n}
@@ -465,9 +466,22 @@ function toc(){
 function story(){
   const parts=[];
   chs().forEach((ch,c)=>{const items=ch.qs.map((qq,q)=>({q,qq,a:S.ans[qid(c,q)]})).filter(x=>x.a&&x.a.takes.length);if(!items.length)return;
-    parts.push(`<h2>${chLabel(c)} ${esc(ch.t)}</h2>`+items.map(({q,qq,a})=>`<div class=item><div class=qq>${q+1}. ${esc(parseQ(qq[0]).text)}</div>${a.takes.map(t=>`<div class=ans>${t.text?esc(t.text):'<span class=small>(글자 없이 목소리만 저장됨)</span>'}</div><div class=meta><span>${fmtAt(t.at)} · ${fmtDur(t.dur||0)}${S.sendUrl&&t.sent?' · 보냄 ✔':''}</span>${t.audio?`<button class=sm data-a=play data-v="${t.id}">▶ 듣기</button>`:''}</div>`).join('')}<button class=sm data-a=goq data-v="${c},${q}" style="align-self:flex-start">이 질문에 더 말하기</button></div>`).join(''))});
+    parts.push(`<h2>${chLabel(c)} ${esc(ch.t)}</h2>`+items.map(({q,qq,a})=>`<div class=item><div class=qq>${q+1}. ${esc(parseQ(qq[0]).text)}</div>${a.takes.map(t=>`<div class=ans>${t.text?esc(t.text):'<span class=small>(글자 없이 목소리만 저장됨)</span>'}</div><div class=meta><span>${fmtAt(t.at)} · ${fmtDur(t.dur||0)}${t.orig?' · 다듬음':''}${S.sendUrl&&t.sent?' · 보냄 ✔':''}</span><span>${S.sendUrl&&t.text?`<button class=sm data-a=fix data-v="${t.id}">✏ 다듬기</button> `:''}${t.audio?`<button class=sm data-a=play data-v="${t.id}">▶ 듣기</button>`:''}</span></div>`).join('')}<button class=sm data-a=goq data-v="${c},${q}" style="align-self:flex-start">이 질문에 더 말하기</button></div>`).join(''))});
   const n=allQs().filter(x=>has(x.id)).length;
   html(`<div class=top><button class=sm data-a=home>⌂ 처음</button><span>내 이야기 보기 · ${n}개</span><span></span></div><div class=story>${parts.join('')||'<div class=q>아직 말씀하신 이야기가 없어요.</div>'}</div>`);
+}
+const FIX={};
+const findTake=v=>{for(const a of Object.values(S.ans))for(const t of a.takes)if(t.id===v)return t};
+async function fixTake(v){
+  const t=findTake(v),b=document.querySelector(`[data-a=fix][data-v="${v}"]`);if(!t||!b)return;
+  b.textContent='다듬는 중…';b.disabled=true;
+  try{
+    const j=await (await fetch(S.sendUrl,{method:'POST',body:JSON.stringify({action:'fix',id:t.id,text:t.text})})).json();
+    if(!j.ok)throw new Error(j.err);
+    FIX[v]=j.fixed;
+    b.closest('.meta').insertAdjacentHTML('afterend',`<div class=fixbox><div class=small>✏ 이렇게 고치면 어떨까요?</div><div class=ans>${esc(j.fixed)}</div>${(j.changes||[]).length?`<ul class=f style="font-size:20px">${j.changes.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`:''}<div class=row><button class=sm data-a=applyFix data-v="${v}">이대로 바꾸기</button><button class=sm data-a=story>그대로 두기</button></div></div>`);
+    b.remove();
+  }catch(e){b.textContent='다듬지 못했어요';b.disabled=false}
 }
 let player=null,playBtn=null;
 function stopPlay(){if(player){player.pause();if(playBtn)playBtn.textContent='▶ 듣기'}player=null;playBtn=null}
@@ -674,7 +688,7 @@ async function syncNow(){
       if(R)break;if(t.sent||t.open)continue;
       const i=id.lastIndexOf('-'),cid=id.slice(0,i),qi=+id.slice(i+1),c=chs().findIndex(x=>x.id===cid),ch=chs()[c],qq=ch&&ch.qs[qi];
       let audio='';if(t.audio){const bl=await getChunks(t.id);if(bl.length)audio=await toB64(new Blob(bl,{type:t.mime}))}
-      const res=await fetch(S.sendUrl,{method:'POST',body:JSON.stringify({id:t.id,at:t.at,chapter:ch?`${chLabel(c)} ${ch.t}`:cid,qno:qi+1,question:qq?parseQ(qq[0]).text:'',text:t.text||'',dur:t.dur||0,mime:t.mime||'',audio})});
+      const res=await fetch(S.sendUrl,{method:'POST',body:JSON.stringify({id:t.id,at:t.at,chapter:ch?`${chLabel(c)} ${ch.t}`.trim():cid,free:cid==='free',qno:qi+1,question:qq?parseQ(qq[0]).text:'',text:t.text||'',dur:t.dur||0,mime:t.mime||'',audio})});
       const j=await res.json();if(!j.ok)throw new Error(j.err==='key'?'비밀번호가 맞지 않아요':'받는 곳 오류');
       t.sent=1;S.sendErr='';save();
     }
@@ -733,6 +747,8 @@ async function micTest(){
 /* ---------- 버튼 ---------- */
 const A={
   home,toc,send,story,play,
+  fix:fixTake,
+  applyFix(v){const t=findTake(v);if(t&&FIX[v]){t.orig=t.orig||t.text;t.text=FIX[v];save()}story()},
   goq(v){const[c,q]=v.split(',').map(Number);showQ(c,q)},
   go(){const[c,q]=S.pos;showQ(c,q)},
   chap(v){const c=+v,ch=chs()[c];if(!ch)return home();const q=ch.qs.findIndex((_,i)=>!has(qid(c,i)));showQ(c,q<0?0:q)},
