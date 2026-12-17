@@ -52,6 +52,7 @@ body.recording .small{color:#fff}
 .item{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 20px;display:flex;flex-direction:column;gap:8px}
 .item .qq{font-weight:700}
 .item .ans{user-select:text;-webkit-user-select:text}
+.said{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 16px;display:flex;flex-direction:column;gap:8px;max-height:38vh;overflow:auto;font-size:22px;user-select:text;-webkit-user-select:text}
 .item .meta{font-size:20px;color:var(--sub);display:flex;justify-content:space-between;align-items:center;gap:10px}
 .fam h2{font-size:28px;margin-top:10px}
 .fam table{border-collapse:collapse;font-size:20px;width:100%}
@@ -498,7 +499,7 @@ function showQ(c,q){
   ${k==='song'?'<div class=tag>🎵 노래</div>':k==='short'?'<div class=tag>짧게 대답하셔도 돼요</div>':''}
   <div class=q>${esc(text)}</div>
   ${fs.length?`<ul class=f>${fs.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:''}
-  ${nt?`<div class=small>이 질문에 ${nt}번 말씀하셨어요 (${fmtDur(sumDur(a))})</div>`:''}
+  ${nt?`<div class=said><div class=small>이 질문에 ${nt}번 말씀하셨어요 (${fmtDur(sumDur(a))})</div>${a.takes.map(t=>`<div>${t.text?esc(t.text):'<span class=small>(글자 없이 목소리만 저장됨)</span>'}</div>`).join('')}</div>`:''}
   <div class=spacer></div>
   <button class=big data-a=rec>● ${nt&&ch.id!=='free'?'더 말하기':'말하기'}</button>
   <div class=row><button data-a=skip>${nt?'다음 질문 ▶':'넘길래요 ▶'}</button><button data-a=endDay>🌙 오늘은 여기까지</button></div>`);
@@ -695,13 +696,32 @@ async function syncNow(){
       if(R)break;if(t.sent||t.open)continue;
       const i=id.lastIndexOf('-'),cid=id.slice(0,i),qi=+id.slice(i+1),c=chs().findIndex(x=>x.id===cid),ch=chs()[c],qq=ch&&ch.qs[qi];
       let audio='';if(t.audio){const bl=await getChunks(t.id);if(bl.length)audio=await toB64(new Blob(bl,{type:t.mime}))}
-      const res=await fetch(S.sendUrl,{method:'POST',body:JSON.stringify({id:t.id,at:t.at,chapter:ch?`${chLabel(c)} ${ch.t}`.trim():cid,free:cid==='free',name:S.name||'',born:S.born||'',qno:qi+1,question:qq?parseQ(qq[0]).text:'',text:t.text||'',dur:t.dur||0,mime:t.mime||'',audio})});
+      const res=await fetch(S.sendUrl,{method:'POST',body:JSON.stringify({id:t.id,at:t.at,chapter:ch?`${chLabel(c)} ${ch.t}`.trim():cid,free:cid==='free',qid:id,name:S.name||'',born:S.born||'',qno:qi+1,question:qq?parseQ(qq[0]).text:'',text:t.text||'',dur:t.dur||0,mime:t.mime||'',audio})});
       const j=await res.json();if(!j.ok)throw new Error(j.err==='key'?'비밀번호가 맞지 않아요':'받는 곳 오류');
       t.sent=1;S.sendErr='';save();
     }
   }catch(e){S.sendErr=String(e.message||e).slice(0,80);save()}
   syncing=false;
 }
+// 다른 기기(폰·탭)에서 같은 이름·태어난 해로 남긴 대답을 받아 와서 이어서 함
+async function pullOther(){
+  if(!S.sendUrl||!S.name||R||!navigator.onLine)return;
+  try{
+    const j=await (await fetch(S.sendUrl,{method:'POST',body:JSON.stringify({action:'pull',name:S.name,born:S.born||''})})).json();
+    if(!j.ok||!j.rows)return;
+    const before=latestTake(),add={};
+    for(const r of j.rows){const cid=r.qid.slice(0,r.qid.lastIndexOf('-'));if(!chs().some(c=>c.id===cid))continue;
+      (add[r.qid]||(add[r.qid]={takes:[],st:'done'})).takes.push({id:r.id,at:new Date(parseInt(r.id,36)).toISOString(),text:r.text||'',dur:r.dur||0,sent:1,remote:1})}
+    mergeAns(S.ans,add);
+    const now=latestTake();
+    if(now&&now.t.remote&&(!before||now.t.at>before.t.at)){ // 다른 기기에서 더 나중에 대답했으면 그다음 질문부터
+      const cid=now.qid.slice(0,now.qid.lastIndexOf('-')),c=chs().findIndex(x=>x.id===cid),q=+now.qid.slice(cid.length+1);
+      if(cid!=='free')S.pos=q+1<chs()[c].qs.length?[c,q+1]:[Math.min(c+1,chs().length-1),0];
+    }
+    save();if(!R&&$('button.big[data-a=go]'))home();
+  }catch(e){}
+}
+function latestTake(){let b=null;for(const[qid,a]of Object.entries(S.ans))for(const t of a.takes)if(!b||t.at>b.t.at)b={qid,t};return b}
 async function testSend(){
   const el=$('#ss');el.textContent='확인하는 중…';
   try{const j=await (await fetch(S.sendUrl,{method:'POST',body:JSON.stringify({test:true})})).json();el.textContent=j.ok?'✔ 연결되었어요':'✖ '+(j.err==='key'?'비밀번호가 맞지 않아요':'받는 곳 오류')}
@@ -813,10 +833,11 @@ A.saveWho=()=>{
   const n=$('#nm').value.trim(),b=$('#by').value.trim();
   if(!n)return $('#wm').textContent='이름을 넣어 주세요.';
   if(b&&!(/^(19|20)\d\d$/.test(b)))return $('#wm').textContent='태어난 해는 1957처럼 네 자리 숫자로 넣어 주세요.';
-  S.name=n;S.born=b?+b:'';save();home();
+  S.name=n;S.born=b?+b:'';save();home();pullOther();
 };
 const start=()=>S.name?home():who();
-syncNow();
+syncNow().then(pullOther);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&localStorage.abj_ok===PWH)pullOther()});
 if(localStorage.abj_ok===PWH)start();else lockGate();
 </script>
 </body>
