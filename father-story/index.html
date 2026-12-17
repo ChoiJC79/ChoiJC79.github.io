@@ -818,7 +818,7 @@ if(location.hash==='#test'){
 if(location.hash.startsWith('#setup=')){S.sendUrl=decodeURIComponent(location.hash.slice(7));save();history.replaceState(null,'',location.pathname);noteMsg='자동 전송이 설정되었어요.'}
 /* 비밀번호: 처음 한 번만 넣으면 이 탭에서는 다시 묻지 않음 (바꾸려면 'abj:새번호' 의 SHA-256 값으로 PWH 교체) */
 /* 보내는 곳 주소: 비밀번호로 잠가 넣어 둠. 비밀번호를 넣으면 이 기기에 자동 전송이 저절로 설정됨 */
-const SEND_ENC='';
+const SEND_ENC='FNF0o1DTk1/206EqmaKU7e4ce5Y/Crmln3nx++h+QGXkg+w2oAlXkOdHhiIjAbClXjmtleFcdoKkoeT8z+N47gVJ9fRAJEv4B7PbQhXcU0t/Dv5sagI3wAzXArCEUs3W6E33llhZsnPcY/cqFRWg5+jwsazpLT6r0/4hUx9uVS8MR+UM6JH9IRnRaSEw/sI5rifTOYzdgnTYhaJuPB8B2naXEJOBP0X4YrmcaFpGPwCn';
 async function openSendUrl(pw){
   const b=Uint8Array.from(atob(SEND_ENC),c=>c.charCodeAt(0)),salt=b.slice(0,16),iv=b.slice(16,28);
   const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
