@@ -70,14 +70,14 @@ body.recording .small{color:#fff}
 <input type="file" id="fRestore" accept=".json,.txt,application/json,text/plain" multiple hidden>
 <input type="file" id="fQs" accept=".json,.txt,application/json,text/plain" hidden>
 <script>
-const NAME='최상명',TITLE='나의 자서전을 써보자';
+const TITLE='나의 자서전을 써보자';
 /* 질문: [질문, 되묻는 말...]  질문 앞 '#' 짧은 대답, '♪' 노래 */
 const CH=[
 {id:'c0',t:'연습해 보기',y:'',part:'1부 · 어린 시절',qs:[
 ['오늘 아침에는 무엇을 드셨어요?','누가 차려 주셨어요?','맛은 어떠셨어요?','요즘 즐겨 드시는 반찬은 무엇이에요?'],
 ['요즘 하루는 어떻게 보내세요?','몇 시쯤 일어나세요?','낮에는 주로 어디에 계세요?','하루 중 제일 좋은 때는 언제예요?'],
 ['이 이야기를 남기기로 하셨을 때 어떤 마음이 드셨어요?','누구에게 들려주고 싶으세요?','꼭 남기고 싶은 이야기가 있으세요?','걱정되는 것이 있으세요?']]},
-{id:'c1',t:'내가 태어난 곳',y:'1957~1964',qs:[
+{id:'c1',t:'내가 태어난 곳',y:[0,7],qs:[
 ['태어나신 곳은 어디예요? 도, 군, 면, 마을 이름까지 말씀해 주세요.','마을 이름에는 무슨 뜻이 있었어요?','몇 집쯤 살던 마을이었어요?','지금 그 마을은 어떻게 변했어요?'],
 ['태어나던 날에 대해 들으신 이야기가 있어요?','12월 추운 날이었는데 집 안은 어땠대요?','누가 아기를 받았대요?','이름은 누가 지어 주셨어요?'],
 ['이름에 담긴 뜻을 아세요?','집안 항렬자가 들어 있어요?','어릴 때 집에서 부르던 이름이나 별명이 있었어요?','이름 때문에 생긴 일이 있어요?'],
@@ -138,7 +138,7 @@ const CH=[
 ['제사나 집안 행사는 어떻게 지냈어요?','제사 음식은 누가 장만했어요?','어른들이 모이면 무슨 이야기를 했어요?','어린 내가 맡은 일이 있었어요?'],
 ['먼저 떠난 형제나 식구가 있다면 이야기해 주시겠어요? 하기 어려우시면 넘기셔도 됩니다.','어떤 사람이었어요?','함께한 좋은 기억이 있어요?'],
 ['우리 집안 사람들은 어떤 점이 닮았어요?','성격이 닮았어요?','고집이나 솜씨가 닮았어요?','자식과 손주도 닮았으면 하는 점이 있어요?']]},
-{id:'c5',t:'국민학교',y:'1964~1970',qs:[
+{id:'c5',t:'국민학교',y:[7,13],qs:[
 ['#국민학교 이름을 말씀해 주세요. 입학하던 날이 기억나세요?','가슴에 손수건을 달고 갔어요?','누구 손을 잡고 갔어요?','첫 담임 선생님은 누구셨어요?'],
 ['학교 가는 길을 집 문 앞부터 걸어서 말씀해 주세요.','몇 분쯤 걸렸어요?','건너던 개울이나 넘던 고개가 있었어요?','누구와 같이 다녔어요?'],
 ['책보와 학용품은 어땠어요?','책은 무엇에 싸서 다녔어요?','연필과 공책은 어떻게 구했어요?','아끼던 학용품이 있었어요?'],
@@ -154,7 +154,7 @@ const CH=[
 ['운동회나 소풍 날 기억나는 일이 있어요?','달리기는 몇 등 했어요?','소풍 도시락에는 무엇을 싸 갔어요?','부모님이 운동회에 오셨어요?'],
 ['처음 해 본 일 가운데 기억나는 것이 있어요?','처음 본 영화는 무엇이었어요?','처음 탄 버스나 기차는요?','처음 맛본 과자나 음료는요?'],
 ['국민학교 졸업식 날은 어땠어요?','누가 와 주었어요?','상을 받았어요?','졸업식 날 먹은 것이 있어요?']]},
-{id:'c6',t:'중학교 무렵',y:'1970~1973',qs:[
+{id:'c6',t:'중학교 무렵',y:[13,16],qs:[
 ['중학교에 어떻게 가게 되었어요?','시험을 보고 갔어요?','학비는 어떻게 마련했어요?','중학교 진학은 누가 정했어요?'],
 ['#중학교 이름과 다니던 방법을 말씀해 주세요.','집에서 얼마나 멀었어요?','걸어서, 자전거로, 버스로 다녔어요?','하숙이나 자취를 했어요?'],
 ['교복과 모자를 처음 입던 날은 어땠어요?','교복은 누가 사 주셨어요?','처음 입고 거울을 봤을 때 기분은요?','부모님이 뭐라고 하셨어요?'],
@@ -191,7 +191,7 @@ const CH=[
 ['혼자 몰래 운 적이 있어요? 어디서 우셨어요?','무엇 때문이었어요?','누가 알았어요?'],
 ['주저앉고 싶을 때 무엇 때문에 버티셨어요?','나를 버티게 한 사람이 있었어요?','스스로에게 한 다짐이 있었어요?'],
 ['그때의 나를 생각하면 지금 어떤 마음이 드세요?','그 아이에게 해 주고 싶은 말이 있어요?','그때 일이 지금의 나에게 남긴 것은 무엇이에요?']]},
-{id:'c9',t:'스무 살까지',y:'1974~1977',qs:[
+{id:'c9',t:'스무 살까지',y:[17,20],qs:[
 ['중학교를 마친 뒤 고등학교에 갔어요, 일을 시작했어요?','그 길은 누가 정했어요?','그때 내 마음은 어땠어요?','다른 길을 생각한 적이 있어요?'],
 ['처음으로 맡은 일이나 처음 다닌 일터는 어디였어요?','무슨 일을 했어요?','처음 받은 돈은 얼마였어요?','함께 일한 사람 가운데 기억나는 사람은요?'],
 ['♪그때 즐겨 부르던 노래를 한 소절 불러 주세요.','누구 노래였어요?','언제 그 노래를 불렀어요?'],
@@ -203,7 +203,7 @@ const CH=[
 ['군대 영장을 받던 무렵은 어땠어요?','영장은 언제 나왔어요?','누가 배웅해 주었어요?','떠나기 전날 밤은 어땠어요?'],
 ['스무 살 때 가진 꿈은 무엇이었어요?','그 꿈은 이루었어요?','그 꿈이 바뀌었다면 언제 바뀌었어요?'],
 ['스무 살의 나에게 지금 한마디 해 주세요.','칭찬해 주고 싶은 점은요?','미리 알려 주고 싶은 것은요?']]},
-{id:'c10',t:'군대',y:'1977~1980',part:'2부 · 어른이 되어',qs:[
+{id:'c10',t:'군대',y:[20,23],part:'2부 · 어른이 되어',qs:[
 ['#언제, 어느 부대로 입대하셨어요?','훈련소는 어디였어요?','자대는 어디였어요?'],
 ['입대하던 날 아침은 어땠어요?','누가 배웅해 주었어요?','머리를 깎던 순간은 어땠어요?'],
 ['훈련소에서 제일 힘들었던 일은 무엇이었어요?','배고팠던 기억이 있어요?','울컥했던 순간이 있어요?'],
@@ -216,7 +216,7 @@ const CH=[
 ['군대에서 배운 것 가운데 평생 남은 것이 있어요?','버릇이나 솜씨가 생겼어요?','생각이 달라진 것이 있어요?'],
 ['제대하던 날은 어땠어요?','집에 돌아가 처음 한 일은요?','앞으로 무엇을 하려고 했어요?'],
 ['지금도 연락하는 전우가 있어요?','그 사람 이름을 불러 주세요.','만나면 무슨 이야기를 해요?']]},
-{id:'c11',t:'20대: 홀로서기',y:'1980~1986',qs:[
+{id:'c11',t:'20대: 홀로서기',y:[23,29],qs:[
 ['제대한 뒤 처음 시작한 일은 무엇이었어요?','그 일은 어떻게 구했어요?','어디에서 일했어요?'],
 ['첫 월급날을 말씀해 주세요.','얼마였어요?','그 돈으로 무엇을 했어요?'],
 ['처음 혼자 살던 방은 어땠어요?','방세는 얼마였어요?','밥은 무엇을 해 먹었어요?'],
@@ -245,7 +245,7 @@ const CH=[
 ['아내가 해 준 음식 가운데 제일 좋아하는 것은 무엇이에요?','처음 먹어 본 때는 언제였어요?','지금도 해 주세요?'],
 ['아내에게 고마웠던 순간을 하나 말씀해 주세요.','그때 고맙다고 말했어요?','지금 말한다면요?'],
 ['아내는 어떤 사람이에요? 한마디로 말한다면요?','나와 다른 점은요?','나와 닮은 점은요?']]},
-{id:'c13',t:'30대',y:'1987~1996',qs:[
+{id:'c13',t:'30대',y:[30,39],qs:[
 ['처음 아버지가 된 날을 말씀해 주세요.','어디서 소식을 들었어요?','아기를 처음 안았을 때 기분은 어땠어요?'],
 ['#자녀들은 언제 태어났어요? 차례대로 말씀해 주세요.','이름은 누가 지었어요?','이름에는 무슨 뜻이 있어요?'],
 ['아기를 키우던 때 기억나는 일이 있어요?','밤에 우는 아기는 누가 달랬어요?','기저귀도 갈아 보셨어요?'],
@@ -261,7 +261,7 @@ const CH=[
 ['아이가 처음 학교에 들어가던 날은 어땠어요?','입학식에 갔어요?','아이에게 무슨 말을 해 주었어요?'],
 ['30대에 몸이 아프거나 사고로 놀란 일이 있었어요?','무슨 일이었어요?','누가 곁에 있었어요?'],
 ['30대의 나에게 점수를 준다면 몇 점이에요?','왜 그 점수예요?','아쉬운 점은요?']]},
-{id:'c14',t:'40대',y:'1997~2006',qs:[
+{id:'c14',t:'40대',y:[40,49],qs:[
 ['1997년 외환위기(IMF) 때 우리 집은 어땠어요?','일터는 어떻게 되었어요?','가족에게 말했어요?'],
 ['가족에게 말하지 못하고 혼자 견딘 일이 있었어요?','무엇이었어요?','어디에서 마음을 달랬어요?'],
 ['40대에 하던 일은 무엇이었어요?','맡은 자리는 무엇이었어요?','제일 바빴던 때는 언제였어요?'],
@@ -277,7 +277,7 @@ const CH=[
 ['40대에 내린 가장 큰 결정은 무엇이었어요?','누구와 의논했어요?','지금 보면 어떠세요?'],
 ['그때 즐겨 보던 텔레비전이나 즐기던 취미가 있어요?','누구와 함께했어요?','지금도 하세요?'],
 ['40대의 나에게 해 주고 싶은 말이 있어요?','칭찬해 주고 싶은 점은요?','말리고 싶은 일은요?']]},
-{id:'c15',t:'50대',y:'2007~2016',qs:[
+{id:'c15',t:'50대',y:[50,59],qs:[
 ['50대에 하던 일은 무엇이었어요?','일터에서 나는 어떤 자리였어요?','후배들은 나를 어떻게 봤어요?'],
 ['아이들이 대학에 가거나 일을 시작하던 때는 어땠어요?','기뻤던 순간은요?','걱정했던 것은요?'],
 ['아이가 처음 집을 떠나던 날은 어땠어요?','무엇을 챙겨 주었어요?','그날 밤 집은 어땠어요?'],
@@ -293,7 +293,7 @@ const CH=[
 ['50대에 제일 자랑스러웠던 일은 무엇이에요?','누구에게 자랑했어요?','그때 기분은요?'],
 ['아내와 둘이서 자주 하던 일이 있어요?','산책이나 여행을 다녔어요?','둘이 자주 가던 곳은요?'],
 ['50대의 나를 한마디로 말한다면요?','왜 그렇게 생각하세요?']]},
-{id:'c16',t:'60대: 지금',y:'2017~지금',qs:[
+{id:'c16',t:'60대: 지금',y:[60],qs:[
 ['일에서 물러난 뒤 하루가 어떻게 바뀌었어요?','처음에는 어땠어요?','지금은 어떠세요?'],
 ['첫 손주가 태어난 날을 말씀해 주세요.','처음 안았을 때 기분은요?','내 자식 때와 다른 점은요?'],
 ['#손주는 몇 명이에요? 이름을 불러 주세요.','손주들 나이는요?'],
@@ -446,7 +446,7 @@ function home(){
   const[c,q]=S.pos,ch=chs()[c],qq=ch&&ch.qs[q],a=qq&&S.ans[qid(c,q)];
   const qt=qq?parseQ(qq[0]).text:'';
   const resume=n&&qq?`<div class=card><div class=small>지난번에 여기까지 하셨어요</div><div class=mid>${chLabel(c)} ${esc(ch.t)} · ${q+1}번 질문</div><div class=quote>「${esc(qt.slice(0,40))}${qt.length>40?'…':''}」</div>${a&&a.st==='part'?`<div class=small>말씀하시던 중 멈춤 · ${fmtDur(sumDur(a))} 저장됨</div>`:''}</div>`:'';
-  html(`<h1>${TITLE}</h1><div class=small>${NAME}</div>
+  html(`<h1>${TITLE}</h1><div class=small>${esc(S.name||'')}</div>
   <div><div class=lbl><b>전체</b><span>${n} / ${tot} (${pct}%)</span></div><div class=bar><i style="width:${pct}%"></i></div>
   <div class=lbl><b>오늘</b><span>${'●'.repeat(Math.min(td,3))}${'○'.repeat(Math.max(0,3-td))} ${td}개 했어요</span></div></div>
   ${resume}<div class=spacer></div>
@@ -530,6 +530,8 @@ function doneScr(t){
 /* ---------- 녹음 ---------- */
 // 안드로이드 크롬은 앞 문장을 다시 포함한 결과를 주기도 해서, 겹치면 긴 쪽으로 바꿔 씀
 function joinFinals(list){const out=[];for(const t of list){if(!t)continue;if(out.length&&t.startsWith(out[out.length-1]))out[out.length-1]=t;else out.push(t)}return out.join(' ')}
+// 앞 질문의 받아쓰기가 마이크를 완전히 놓을 때까지 기다린 뒤 새로 엶 (안 그러면 다음 질문부터 마이크가 안 열림)
+let srEnded=Promise.resolve();
 async function startRec(){
   if(R)return;
   navigator.storage&&navigator.storage.persist&&navigator.storage.persist();
@@ -545,6 +547,7 @@ async function startRec(){
   <div class=small>천천히 생각하며 말씀하셔도 끊기지 않아요</div><div class=spacer></div>
   <button class=big data-a=stop>■ 다 했어요</button>`);
   if(!SR&&S.mode!=='voice')recNote('이 기기는 글자 받아쓰기를 지원하지 않아요. 목소리만 저장합니다.');
+  await srEnded;
   if(voiceOn){
     try{
       const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});
@@ -556,7 +559,7 @@ async function startRec(){
       mr.ondataavailable=e=>{if(e.data&&e.data.size){take.audio=true;idb('readwrite',s=>s.put(e.data,[take.id,seq++]))}};
       mr.start(5000);R.mr=mr;
       const ctx=new (window.AudioContext||window.webkitAudioContext)(),an=ctx.createAnalyser();an.fftSize=512;ctx.createMediaStreamSource(stream).connect(an);R.ctx=ctx;R.an=an;R.buf=new Uint8Array(an.fftSize);
-    }catch(e){recNote('마이크를 열 수 없어요. 마이크 사용을 허용해 주세요.')}
+    }catch(e){recNote('마이크를 열 수 없어요. 마이크 사용을 허용해 주세요. ('+(e.name||e)+')')}
   }
   if(textOn&&R&&R.take===take)startSR();
   try{R.wl=await navigator.wakeLock.request('screen')}catch(e){}
@@ -572,7 +575,7 @@ function startSR(){
     if(e.error==='network'&&!R.netNoted){R.netNoted=1;recNote('인터넷이 끊겨 글자는 받아쓰지 못하고 있어요. 목소리는 저장 중이에요.')}
     if(['not-allowed','service-not-allowed','audio-capture','language-not-supported'].includes(e.error)){R.srDead=1;recNote('글자 받아쓰기가 되지 않아요. 가족에게 알려 주세요. ('+e.error+')')}};
   sr.onend=()=>{if(!R||R.sr!==sr||R.stopping||R.srDead)return;R.committed=R.take.text;if(R.inter){R.committed=(R.committed+' '+R.inter).trim();R.take.text=R.committed;R.inter=''}setTimeout(()=>{if(R&&R.sr===sr&&!R.stopping)try{sr.start()}catch(e){}},300)};
-  try{sr.start()}catch(e){}
+  try{sr.start()}catch(e){setTimeout(()=>{if(R&&R.sr===sr)try{sr.start()}catch(e2){recNote('글자 받아쓰기를 시작하지 못했어요. ('+e2.name+')')}},800)}
 }
 function tick(){
   if(!R)return;const now=Date.now(),s=Math.floor((now-R.t0)/1000);R.take.dur=s;
@@ -590,7 +593,7 @@ async function stopRec(reason){
   if(accidental){a.takes.pop();a.st=r.prevSt;if(!a.takes.length&&!a.st)delete S.ans[r.id]}
   else a.st=reason==='hidden'?'part':'done';
   save();
-  try{r.sr&&r.sr.stop()}catch(e){}
+  if(r.sr){const sr=r.sr;srEnded=new Promise(ok=>{sr.addEventListener('end',ok);setTimeout(ok,2000)});try{sr.abort()}catch(e){}}
   if(r.mr&&r.mr.state!=='inactive')await Promise.race([new Promise(ok=>{r.mr.onstop=ok;r.mr.stop()}),sleep(3000)]);
   r.stream&&r.stream.getTracks().forEach(t=>t.stop());
   try{r.ctx&&r.ctx.close()}catch(e){}
@@ -619,10 +622,10 @@ async function buildBackup(onlyNew){
   parts.push('}}');return new Blob(parts,{type:'application/json'});
 }
 function manuscript(){
-  const L=[`${TITLE} · ${NAME} · 원고용 글`,`내보낸 날: ${fmtAt(new Date().toISOString())}`,''];
+  const L=[`${TITLE} · ${S.name||''} · 원고용 글`,`내보낸 날: ${fmtAt(new Date().toISOString())}`,''];
   chs().forEach((ch,c)=>{
     const rows=ch.qs.map((qq,q)=>({qq,q,a:S.ans[qid(c,q)]})).filter(x=>x.a&&x.a.takes.length);if(!rows.length)return;
-    L.push(`==== ${chLabel(c)} ${ch.t}${ch.y?' ('+ch.y+')':''} ====`,'');
+    L.push(`==== ${chLabel(c)} ${ch.t}${yr(ch)?' ('+yr(ch)+')':''} ====`,'');
     for(const{qq,q,a}of rows){L.push(`[${chLabel(c)} ${q+1}번] ${parseQ(qq[0]).text}`);for(const t of a.takes)L.push(`(${fmtAt(t.at)} · ${fmtDur(t.dur||0)}${t.audio?' · 목소리 있음':''})`,t.text||'(글자 없음: 목소리를 받아써야 함)','');}
   });
   return L.join('\n');
@@ -681,7 +684,7 @@ async function syncNow(){
       if(R)break;if(t.sent||t.open)continue;
       const i=id.lastIndexOf('-'),cid=id.slice(0,i),qi=+id.slice(i+1),c=chs().findIndex(x=>x.id===cid),ch=chs()[c],qq=ch&&ch.qs[qi];
       let audio='';if(t.audio){const bl=await getChunks(t.id);if(bl.length)audio=await toB64(new Blob(bl,{type:t.mime}))}
-      const res=await fetch(S.sendUrl,{method:'POST',body:JSON.stringify({id:t.id,at:t.at,chapter:ch?`${chLabel(c)} ${ch.t}`.trim():cid,free:cid==='free',qno:qi+1,question:qq?parseQ(qq[0]).text:'',text:t.text||'',dur:t.dur||0,mime:t.mime||'',audio})});
+      const res=await fetch(S.sendUrl,{method:'POST',body:JSON.stringify({id:t.id,at:t.at,chapter:ch?`${chLabel(c)} ${ch.t}`.trim():cid,free:cid==='free',name:S.name||'',born:S.born||'',qno:qi+1,question:qq?parseQ(qq[0]).text:'',text:t.text||'',dur:t.dur||0,mime:t.mime||'',audio})});
       const j=await res.json();if(!j.ok)throw new Error(j.err==='key'?'비밀번호가 맞지 않아요':'받는 곳 오류');
       t.sent=1;S.sendErr='';save();
     }
@@ -705,6 +708,7 @@ async function family(){
   const M=[['both','글자+목소리'],['text','글자만'],['voice','목소리만']];
   html(`<div class=fam style="display:flex;flex-direction:column;gap:14px">
   <div class=top><span>가족용 메뉴</span><button class=sm data-a=home>닫기</button></div>
+  <button data-a=who>👤 이름 · 태어난 해 바꾸기 (지금: ${esc(S.name||'')}${S.born?' · '+S.born+'년생':''})</button>
   <h2>진행 현황</h2><table>${rows}</table>
   <div class=small>마지막 보내기: ${S.lastBk?fmtAt(new Date(S.lastBk).toISOString()):'없음'} · 보내지 않은 녹음 ${unbk}개 · <span id=est></span></div>
   <h2>저장 방식</h2><div class=row>${M.map(([v,l])=>`<button data-a=mode data-v=${v} aria-pressed=${S.mode===v}>${l}</button>`).join('')}</div>
@@ -781,11 +785,28 @@ function lockGate(){
   $('#pw').addEventListener('keydown',e=>{if(e.key==='Enter')A.unlock()});$('#pw').focus();
 }
 A.unlock=async()=>{
-  if(await pwHash($('#pw').value)===PWH){localStorage.abj_ok=PWH;$('#gear').style.display='';home()}
+  if(await pwHash($('#pw').value)===PWH){localStorage.abj_ok=PWH;$('#gear').style.display='';start()}
   else{$('#pwm').textContent='비밀번호가 달라요. 다시 넣어 주세요.';$('#pw').value=''}
 };
+/* 처음 쓰는 사람: 이름과 태어난 해를 넣음 (전송·원고에 이 이름이 들어감) */
+const yr=ch=>Array.isArray(ch.y)?(S.born?`${S.born+ch.y[0]}~${ch.y[1]!=null?S.born+ch.y[1]:'지금'}`:`${ch.y[0]}~${ch.y[1]!=null?ch.y[1]+'살':''}`):'';
+function who(){
+  html(`<h1>${TITLE}</h1><div>이야기를 남기실 분의 이름을 넣어 주세요.</div>
+  <input id=nm value="${esc(S.name||'')}" placeholder="이름" style="font-size:34px;padding:14px;border:2px solid var(--line);border-radius:14px">
+  <div>태어난 해 (예: 1957)</div>
+  <input id=by value="${S.born||''}" inputmode=numeric maxlength=4 placeholder="모르면 비워 두세요" style="font-size:34px;padding:14px;border:2px solid var(--line);border-radius:14px">
+  <button class=big data-a=saveWho>시작하기</button><div id=wm class=small></div>`);
+}
+A.who=who;
+A.saveWho=()=>{
+  const n=$('#nm').value.trim(),b=$('#by').value.trim();
+  if(!n)return $('#wm').textContent='이름을 넣어 주세요.';
+  if(b&&!(/^(19|20)\d\d$/.test(b)))return $('#wm').textContent='태어난 해는 1957처럼 네 자리 숫자로 넣어 주세요.';
+  S.name=n;S.born=b?+b:'';save();home();
+};
+const start=()=>S.name?home():who();
 syncNow();
-if(localStorage.abj_ok===PWH)home();else lockGate();
+if(localStorage.abj_ok===PWH)start();else lockGate();
 </script>
 </body>
 </html>
