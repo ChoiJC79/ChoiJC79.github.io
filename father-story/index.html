@@ -503,6 +503,7 @@ function showQ(c,q){
   ${nt?`<div class=said><div class=small>이 질문에 ${nt}번 말씀하셨어요 (${fmtDur(sumDur(a))})</div>${a.takes.map(t=>`<div class=tk><div>${t.text?esc(t.text):'<span class=small>(글자 없이 목소리만 저장됨)</span>'}</div>${tkBtns(qid(c,q),t,'q')}</div>`).join('')}</div>`:''}
   <div class=spacer></div>
   <button class=big data-a=rec>● ${nt&&ch.id!=='free'?'더 말하기':'말하기'}</button>
+  <button data-a=write>✍ 글로 쓰기</button>
   <div class=row><button data-a=skip>${nt?'다음 질문 ▶':'넘길래요 ▶'}</button><button data-a=endDay>🌙 오늘은 여기까지</button></div>`);
 }
 function lockScr(c,q){
@@ -524,7 +525,7 @@ function todayEnd(){
   <button class=big data-a=endDay>🌙 오늘은 여기까지</button><button data-a=go>더 할래요 ▶</button>`);
 }
 function doneScr(t){
-  html(`<h1>✔ 잘 저장했습니다</h1><div class=small>${fmtDur(t.dur)} 동안 말씀하셨어요</div>
+  html(`<h1>✔ 잘 저장했습니다</h1><div class=small>${t.typed?'글로 쓰셨어요':fmtDur(t.dur)+' 동안 말씀하셨어요'}</div>
   <div class=text>${t.text?esc(t.text):'(글자는 나중에 정리해 드릴게요)'}</div>${tkBtns(qid(...S.pos),t,'done')}<div class=spacer></div>
   <button class=big data-a=next>${chs()[S.pos[0]].id==='free'?'처음 화면으로':'다음 질문 ▶'}</button><div class=row><button data-a=rec>더 말하기</button><button data-a=endDay>🌙 오늘은 여기까지</button></div>`);
 }
@@ -542,6 +543,14 @@ function editScr(v){
   html(`<h1>✏ 글 고치기</h1><div class=small>틀린 글자를 고치거나 더 쓰셔도 돼요.</div>
   <textarea class=ed id=edt>${esc(t.text||'')}</textarea><div class=spacer></div>
   <button class=big data-a=edSave data-v="${v}">💾 고친 글 저장</button><button data-a=edBack data-v="${v}">고치지 않고 돌아가기</button>`);
+}
+// 말 대신 글로 대답하기 (목소리 없이 글만 저장)
+function writeScr(){
+  const[c,q]=S.pos;
+  html(`<h1>✍ 글로 쓰기</h1><div class=small>${esc(parseQ(chs()[c].qs[q][0]).text)}</div>
+  <textarea class=ed id=edt placeholder="여기에 쓰세요"></textarea><div class=spacer></div>
+  <button class=big data-a=wrSave>💾 저장하기</button><button data-a=go>쓰지 않고 돌아가기</button>`);
+  $('#edt').focus();
 }
 // 오늘은 여기까지: 저장을 확인하고 남은 대답을 바로 보냄
 async function endDay(){
@@ -815,7 +824,10 @@ const A={
   chap(v){const c=+v,ch=chs()[c];if(!ch)return home();const q=ch.qs.findIndex((_,i)=>!has(qid(c,i)));showQ(c,q<0?0:q)},
   unlock(v){unlocked=true;const[c,q]=v.split(',').map(Number);showQ(c,q)},
   rec:startRec,stop(){stopRec('user')},
-  edit:editScr,
+  edit:editScr,write:writeScr,
+  wrSave(){const text=$('#edt').value.trim();if(!text)return A.go();
+    const id=qid(...S.pos),a=S.ans[id]||(S.ans[id]={takes:[]}),t={id:Date.now().toString(36),at:new Date().toISOString(),text,dur:0,typed:1};
+    a.takes.push(t);a.st='done';save();syncNow();doneScr(t)},
   edBack(v){backTo(...v.split('|'))},
   edSave(v){const[id,tid,from]=v.split('|'),t=findTake(id,tid);if(t){const nv=$('#edt').value.trim();if(nv!==(t.text||'')){t.text=nv;t.ed=1;save();syncNow()}}backTo(id,tid,from)},
   del(v){const[id,tid,from]=v.split('|');if(!confirm('이 대답을 지울까요?\n목소리도 함께 지워져요.'))return;
