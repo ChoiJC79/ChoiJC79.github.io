@@ -786,8 +786,22 @@ if(location.hash==='#test'){
   document.title=ok?'TEST OK':'TEST FAIL';
 }
 if(location.hash.startsWith('#setup=')){S.sendUrl=decodeURIComponent(location.hash.slice(7));save();history.replaceState(null,'',location.pathname);noteMsg='자동 전송이 설정되었어요.'}
+/* 비밀번호: 처음 한 번만 넣으면 이 탭에서는 다시 묻지 않음 (바꾸려면 'abj:새번호' 의 SHA-256 값으로 PWH 교체) */
+const PWH='ad7ab4e778bcd94d94331911c3594406b10b7aec757b082968af626661464cb5';
+async function pwHash(v){return [...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('abj:'+v)))].map(b=>b.toString(16).padStart(2,'0')).join('')}
+function lockGate(){
+  $('#gear').style.display='none';
+  html(`<h1>${TITLE}</h1><div>비밀번호를 넣어 주세요.</div>
+  <input id=pw type=password inputmode=numeric autocomplete=off style="font-size:40px;padding:14px;border:2px solid var(--line);border-radius:14px;text-align:center;letter-spacing:12px">
+  <button class=big data-a=unlock>열기</button><div id=pwm class=small></div>`);
+  $('#pw').addEventListener('keydown',e=>{if(e.key==='Enter')A.unlock()});$('#pw').focus();
+}
+A.unlock=async()=>{
+  if(await pwHash($('#pw').value)===PWH){localStorage.abj_ok=PWH;$('#gear').style.display='';home()}
+  else{$('#pwm').textContent='비밀번호가 달라요. 다시 넣어 주세요.';$('#pw').value=''}
+};
 syncNow();
-home();
+if(localStorage.abj_ok===PWH)home();else lockGate();
 </script>
 </body>
 </html>
