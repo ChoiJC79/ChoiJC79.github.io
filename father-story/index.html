@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<title>최상명의 이야기</title>
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{font-family:system-ui,"Noto Sans KR","Apple SD Gothic Neo",sans-serif;background:#fff;color:#111;font-size:28px;line-height:1.5;word-break:keep-all;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#app{max-width:1000px;min-height:100vh;margin:0 auto;padding:24px 32px 32px;display:flex;flex-direction:column;gap:22px}
+h1{font-size:44px;line-height:1.35}
+button{font:inherit;font-weight:700;border:3px solid #111;border-radius:20px;background:#fff;color:#111;padding:16px 24px;min-height:88px;cursor:pointer;touch-action:manipulation}
+button:active{transform:scale(.98)}
+.big{font-size:40px;min-height:160px;width:100%;background:#111;color:#fff}
+.sm{min-height:64px;padding:8px 18px;font-size:26px}
+.row{display:flex;gap:16px}.row>button{flex:1}
+.spacer{flex:1}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:28px;font-weight:700;padding-right:64px}
+.q{font-size:44px;font-weight:800;line-height:1.4}
+.f{list-style:none;padding:0;font-size:32px;line-height:1.55}
+.f li::before{content:"· "}
+.tag{font-size:26px;font-weight:700;border:2px solid #111;border-radius:12px;padding:2px 14px;align-self:flex-start}
+.small{font-size:26px;color:#222}
+.dots{font-size:30px;letter-spacing:4px}.dots .now{border-bottom:5px solid #111}
+.bar{height:32px;border:3px solid #111;border-radius:16px;overflow:hidden}.bar>i{display:block;height:100%;background:#111}
+.lbl{display:flex;justify-content:space-between;font-size:30px;margin-top:10px}
+.card{border:3px solid #111;border-radius:20px;padding:20px 24px}
+.mid{font-size:34px;font-weight:800}
+.quote{font-size:32px}
+.text{font-size:30px;border:2px solid #111;border-radius:14px;padding:16px 20px;max-height:42vh;overflow:auto;user-select:text;-webkit-user-select:text}
+.toc{display:flex;flex-direction:column;gap:12px}
+.toc button{display:flex;justify-content:space-between;text-align:left;font-size:30px;min-height:80px}
+#gear{position:fixed;top:10px;right:10px;width:60px;height:60px;min-height:0;padding:0;border:none;background:none;font-size:34px;opacity:.45}
+body.recording{background:#b00000;color:#fff}
+body.recording #gear{display:none}
+body.recording .big{background:#fff;color:#b00000;border-color:#fff}
+body.recording .text{border-color:#fff}
+.timer{font-size:96px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;line-height:1.1}
+.meter{height:22px;border:3px solid #fff;border-radius:11px;overflow:hidden}.meter>i{display:block;height:100%;width:0;background:#fff;transition:width .15s}
+.inter{opacity:.75}
+.note{font-size:26px;font-weight:700;border:3px dashed currentColor;border-radius:14px;padding:10px 16px}
+.fam h2{font-size:32px;margin-top:12px}
+.fam table{border-collapse:collapse;font-size:24px;width:100%}
+.fam td{border-bottom:1px solid #999;padding:6px 4px}
+.fam button{font-size:26px;min-height:72px}
+.fam button[aria-pressed=true]{background:#111;color:#fff}
+.fam .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#mt audio{display:block;width:100%;margin-top:8px}
+@media (orientation:landscape) and (max-height:700px){#app{gap:14px;padding-top:14px}.big{min-height:120px}.q{font-size:40px}.f{font-size:29px}}
+</style>
+</head>
+<body>
+<button id="gear" aria-label="가족용 메뉴 (3초 동안 누르기)">⚙</button>
+<main id="app"></main>
+<input type="file" id="fRestore" accept=".json,.txt,application/json,text/plain" multiple hidden>
+<input type="file" id="fQs" accept=".json,.txt,application/json,text/plain" hidden>
+<script>
+const NAME='최상명';
+/* 질문: [질문, 되묻는 말...]  질문 앞 '#' 짧은 대답, '♪' 노래 */
+const CH=[
+{id:'c0',t:'연습해 보기',y:'',qs:[
+['오늘 아침에는 무엇을 드셨어요?','누가 차려 주셨어요?','맛은 어떠셨어요?','요즘 즐겨 드시는 반찬은 무엇이에요?'],
+['요즘 하루는 어떻게 보내세요?','몇 시쯤 일어나세요?','낮에는 주로 어디에 계세요?','하루 중 제일 좋은 때는 언제예요?'],
+['이 이야기를 남기기로 하셨을 때 어떤 마음이 드셨어요?','누구에게 들려주고 싶으세요?','꼭 남기고 싶은 이야기가 있으세요?','걱정되는 것이 있으세요?']]},
+{id:'c1',t:'내가 태어난 곳',y:'1957~1964',qs:[
+['태어나신 곳은 어디예요? 도, 군, 면, 마을 이름까지 말씀해 주세요.','마을 이름에는 무슨 뜻이 있었어요?','몇 집쯤 살던 마을이었어요?','지금 그 마을은 어떻게 변했어요?'],
+['태어나던 날에 대해 들으신 이야기가 있어요?','12월 추운 날이었는데 집 안은 어땠대요?','누가 아기를 받았대요?','이름은 누가 지어 주셨어요?'],
+['이름에 담긴 뜻을 아세요?','집안 항렬자가 들어 있어요?','어릴 때 집에서 부르던 이름이나 별명이 있었어요?','이름 때문에 생긴 일이 있어요?'],
+['세상에서 제일 오래된 기억은 무엇이에요?','그때 몇 살쯤이었을까요?','어디였어요?','누가 곁에 있었어요?'],
+['눈을 감고 어릴 적 살던 집 대문 앞에 서 보세요. 문을 열면 무엇이 보여요?','마당에는 무엇이 있었어요?','지붕은 초가였어요, 기와였어요?','부엌은 어떻게 생겼어요?'],
+['방은 몇 칸이었고, 누구와 같은 방에서 주무셨어요?','이불은 어떤 것을 덮었어요?','겨울에 아랫목은 누구 자리였어요?','밤에는 어떤 소리가 들렸어요?'],
+['밥상에는 누가 어디에 앉았어요?','자주 먹던 반찬은 무엇이었어요?','누가 먼저 수저를 들었어요?','밥이 모자란 날은 어떻게 했어요?'],
+['배가 고팠던 기억이 있어요?','보릿고개 때는 무엇을 먹었어요?','그때 어머님은 어떻게 하셨어요?','지금도 그 음식이 생각나세요?'],
+['집에서 기르던 짐승이 있었어요?','소, 돼지, 닭, 개 가운데 무엇이 있었어요?','이름을 지어 부른 짐승이 있었어요?','정이 들었던 짐승과 헤어진 일이 있어요?'],
+['전기는 언제 들어왔어요?','그 전에는 무엇으로 불을 밝혔어요?','전깃불을 처음 켜던 밤은 어땠어요?','라디오는 언제 처음 보셨어요?'],
+['물은 어디서 길어 오고, 빨래는 어디서 했어요?','우물이나 샘은 어디에 있었어요?','물 긷는 일은 누가 했어요?','겨울에는 어떻게 했어요?'],
+['설날 하루를 아침부터 밤까지 말씀해 주세요.','설빔을 얻어 입은 적이 있어요?','세배는 어디어디 다녔어요?','설에는 무슨 놀이를 했어요?'],
+['추석이나 대보름, 단오에 기억나는 일이 있어요?','송편은 누구와 빚었어요?','쥐불놀이나 달집태우기를 했어요?','그날 먹던 음식은 무엇이었어요?'],
+['동네에서 무서웠던 곳이나 무서웠던 사람이 있었어요?','도깨비나 귀신 이야기를 들은 적 있어요?','밤길을 혼자 걸어 본 적 있어요?','그때 누가 지켜 주었어요?'],
+['장날 풍경을 말씀해 주세요.','장터는 어디였고 며칠마다 섰어요?','누구를 따라갔어요?','사 달라고 조르던 것이 있었어요?']]},
+{id:'c2',t:'나의 아버님',y:'',qs:[
+['#아버님 성함을 말씀해 주세요. 동네 사람들은 아버님을 뭐라고 불렀어요?','아버님은 어떻게 생기셨어요?','키와 목소리는 어떠셨어요?'],
+['아버님은 무슨 일을 하셨어요?','농사를 지으셨다면 무엇을 지으셨어요?','아버님의 하루는 어땠어요?','아버님 일을 따라가 본 적 있어요?'],
+['아버님 손은 어떤 손이었어요?','손에 굳은살이 있었어요?','그 손으로 만들어 주신 것이 있어요?','아버님 손을 잡아 본 기억이 있어요?'],
+['일하고 돌아오시던 저녁 모습을 그려 주세요.','손에 무엇을 들고 오셨어요?','집에 들어오시며 처음 하시던 말은요?','늘 앉으시던 자리가 어디였어요?'],
+['아버님께 칭찬받은 일이 있어요?','무슨 일로 칭찬받았어요?','뭐라고 하셨어요?','그때 기분이 어땠어요?'],
+['아버님께 크게 혼난 일이 있어요?','무슨 잘못을 했어요?','어떻게 혼내셨어요?','그 뒤에 아버님은 어떻게 하셨어요?'],
+['아버님과 단둘이 어디에 가 본 적 있어요?','장이나 산, 논밭 가운데 어디였어요?','오가며 무슨 이야기를 나누었어요?','그날 기억나는 것은요?'],
+['아버님이 즐기시던 것은 무엇이었어요?','약주를 하셨어요?','부르시던 노래가 있었어요?','장기나 화투를 즐기셨어요?'],
+['아버님이 자주 하시던 말씀이 있어요?','그 말씀을 그대로 흉내 내 보시겠어요?','언제 그 말씀을 하셨어요?','지금도 그 말씀이 생각나세요?'],
+['아버님이 크게 웃으시던 모습을 말씀해 주세요.','언제 웃으셨어요?','무엇 때문에 웃으셨어요?','잘 웃는 분이셨어요, 무뚝뚝한 분이셨어요?'],
+['아버님께 배운 일 가운데 지금도 하시는 것이 있어요?','낫질이나 새끼 꼬기 같은 일을 배웠어요?','셈이나 글을 가르쳐 주셨어요?','사람 대하는 법을 가르쳐 주신 것이 있어요?'],
+['동네에서 아버님은 어떤 분으로 통했어요?','남들이 아버님 이야기를 할 때 뭐라고 했어요?','아버님께 부탁하러 오는 사람이 있었어요?','가깝게 지내신 친구분은 누구였어요?'],
+['아버님이 젊으셨을 때 이야기를 들은 적 있어요?','아버님 고향과 형제는 어땠어요?','일제 때나 전쟁 때 이야기를 하신 적 있어요?','어머님과는 어떻게 만나셨대요?'],
+['아버님께 받은 물건 가운데 남아 있는 것이 있어요?','무엇이에요?','지금 어디에 있어요?','아버님 사진이 남아 있어요?'],
+['아버님을 닮은 점이 있다면 무엇이에요?','얼굴이 닮았어요?','성격이나 고집이 닮았어요?','나도 모르게 아버님처럼 하는 버릇이 있어요?']]},
+{id:'c3',t:'나의 어머님',y:'',qs:[
+['#어머님 성함과 친정(외가)은 어디였어요?','어머님은 몇 살에 시집오셨어요?','외가에 가 본 기억이 있어요?','외할머니, 외할아버지는 어떤 분이셨어요?'],
+['어머님 하면 제일 먼저 생각나는 모습은 무엇이에요?','어디에 계신 모습이에요?','무엇을 하고 계셨어요?','어떤 옷을 입고 계셨어요?'],
+['어머님이 해 주신 음식 가운데 다시 먹고 싶은 것은 무엇이에요?','맛이 어땠어요?','언제 해 주셨어요?','그 뒤로 그 맛을 다시 본 적 있어요?'],
+['어머님의 하루는 어땠어요?','새벽에 제일 먼저 하시던 일은요?','낮에는 무슨 일을 하셨어요?','밤에는 무엇을 하셨어요?'],
+['어머님이 자주 하시던 말씀이 있어요?','그 말씀을 그대로 흉내 내 보시겠어요?','언제 그 말씀을 하셨어요?','그 말씀이 지금 생각나는 때가 있어요?'],
+['내가 아팠을 때 어머님은 어떻게 하셨어요?','어떤 약을 해 주셨어요?','업고 어디까지 가신 적 있어요?','밤새 머리맡에 계셨어요?'],
+['♪어머님이 불러 주신 노래나 들려주신 옛날이야기가 있어요? 기억나는 대로 불러 주시거나 말씀해 주세요.','자장가를 불러 주셨어요?','일하시며 흥얼거리던 노래가 있었어요?'],
+['어머님이 본인 것을 참고 나에게 주신 일이 있어요?','무엇을 주셨어요?','그때 그걸 알았어요?','나중에 언제 알게 되었어요?'],
+['어머님께 혼난 일과, 어머님이 감싸 주신 일을 말씀해 주세요.','무엇 때문에 혼났어요?','아버님께 혼날 때 어머님이 막아 주신 적 있어요?','그때 어머님이 하신 말은요?'],
+['어머님 손이나 어머님 냄새를 기억하세요?','어머님 손은 어땠어요?','어머님 곁에서 나던 냄새는요?','어머님 품에 안겼던 기억이 있어요?'],
+['어머님과 함께 간 곳이 있어요?','외가에 가던 길은 어땠어요?','장에 따라간 적 있어요?','절이나 교회, 굿하는 곳에 따라간 적 있어요?'],
+['두 분 사이는 어떠셨어요?','다정하게 지내시던 모습이 있어요?','두 분이 다투신 일이 있어요?','어떻게 화해하셨어요?'],
+['어머님이 웃으시던 모습을 말씀해 주세요.','언제 웃으셨어요?','무엇 때문에 웃으셨어요?','어머님 웃음소리가 기억나세요?'],
+['어머님께 자랑하고 싶은 것이 있다면 무엇이에요?','지금의 나를 보시면 뭐라고 하실까요?','자식들 자랑을 하신다면요?','손주들 자랑을 하신다면요?'],
+['어머님을 닮은 점이 있다면 무엇이에요?','얼굴이 닮았어요?','성격이나 솜씨가 닮았어요?','어머님처럼 하는 버릇이 있어요?']]},
+{id:'c4',t:'집안 어른과 형제',y:'',qs:[
+['#형제자매는 몇이었고, 나는 몇째였어요? 이름을 차례대로 불러 주세요.','나이는 몇 살씩 차이가 났어요?','형제들 별명이 있었어요?','지금은 다들 어디에 계세요?'],
+['할아버지, 할머니를 기억하세요?','어떻게 생기셨어요?','같이 사셨어요?','무릎에 앉아 들은 이야기가 있어요?'],
+['우리 집안 내력에 대해 들은 이야기가 있어요?','본관은 어디예요?','이 마을에 언제, 어떻게 들어와 살게 되었대요?','자랑으로 내려오는 조상 이야기가 있어요?'],
+['6·25 때 집안 어른들이 겪은 일을 들은 적 있어요?','피난을 가셨대요?','그때 잃은 식구가 있었어요?','누가 그 이야기를 들려주었어요?'],
+['형제 가운데 제일 많이 싸운 사람과, 제일 내 편이던 사람은 누구예요?','무엇 때문에 싸웠어요?','내 편을 들어준 일을 말씀해 주세요.','지금은 사이가 어때요?'],
+['동생을 업어 키우거나, 형이나 누나가 나를 돌봐 준 일이 있어요?','누가 누구를 돌봤어요?','어디를 데리고 다녔어요?','그때 고생한 일이 있어요?'],
+['형제끼리 몰래 한 장난이나 비밀이 있었어요?','부모님께 들킨 적 있어요?','지금 생각하면 웃긴 일이 있어요?'],
+['형제끼리 서로 차지하려고 다투던 것이 있었어요?','먹을 것이었어요, 물건이었어요?','어떻게 나눴어요?','양보해 준 형제가 있었어요?'],
+['가깝게 지낸 친척이 있었어요?','큰집이나 작은집과는 어떻게 지냈어요?','삼촌, 고모, 이모 가운데 기억나는 분은요?','잘해 주신 친척이 있어요?'],
+['제사나 집안 행사는 어떻게 지냈어요?','제사 음식은 누가 장만했어요?','어른들이 모이면 무슨 이야기를 했어요?','어린 내가 맡은 일이 있었어요?'],
+['먼저 떠난 형제나 식구가 있다면 이야기해 주시겠어요? 하기 어려우시면 넘기셔도 됩니다.','어떤 사람이었어요?','함께한 좋은 기억이 있어요?'],
+['우리 집안 사람들은 어떤 점이 닮았어요?','성격이 닮았어요?','고집이나 솜씨가 닮았어요?','자식과 손주도 닮았으면 하는 점이 있어요?']]},
+{id:'c5',t:'국민학교',y:'1964~1970',qs:[
+['#국민학교 이름을 말씀해 주세요. 입학하던 날이 기억나세요?','가슴에 손수건을 달고 갔어요?','누구 손을 잡고 갔어요?','첫 담임 선생님은 누구셨어요?'],
+['학교 가는 길을 집 문 앞부터 걸어서 말씀해 주세요.','몇 분쯤 걸렸어요?','건너던 개울이나 넘던 고개가 있었어요?','누구와 같이 다녔어요?'],
+['책보와 학용품은 어땠어요?','책은 무엇에 싸서 다녔어요?','연필과 공책은 어떻게 구했어요?','아끼던 학용품이 있었어요?'],
+['도시락에는 무엇이 들어 있었어요?','자주 싸 가던 반찬은요?','도시락을 못 싸 간 날은 어떻게 했어요?','학교에서 주던 옥수수빵이나 우유를 드셨어요?'],
+['교실 모습을 말씀해 주세요.','한 반에 몇 명쯤 있었어요?','겨울에 난로는 어떻게 땠어요?','마룻바닥 청소는 어떻게 했어요?'],
+['이름이 기억나는 선생님이 있어요?','어떤 분이셨어요?','그 선생님께 칭찬받거나 벌 받은 일이 있어요?','지금 그 선생님을 만나면 무슨 말씀을 드리고 싶어요?'],
+['공부는 어떠셨어요? 잘하던 과목과 싫던 과목은 무엇이었어요?','받아쓰기나 산수는 어땠어요?','성적표를 받으면 집에서 뭐라고 했어요?','숙제는 어디서 했어요?'],
+['제일 친한 친구는 누구였고, 같이 무엇을 했어요?','친구 이름을 불러 주세요.','그 친구 집은 어땠어요?','지금도 연락하세요?'],
+['친구들과 저지른 사고나 장난이 있어요?','서리를 해 본 적 있어요?','싸움을 한 적 있어요?','들켜서 혼난 일은요?'],
+['무슨 놀이를 하며 놀았어요?','자치기, 구슬치기, 딱지치기를 했어요?','겨울에는 썰매나 팽이를 만들었어요?','제일 잘하던 놀이는 무엇이었어요?'],
+['방학에는 하루 종일 무엇을 했어요?','여름에는 냇가에서 무엇을 했어요?','겨울방학에는 무엇을 했어요?','방학 숙제는 다 했어요?'],
+['집안일은 무엇을 맡았어요?','소 먹이러 다녔어요?','나무를 하러 산에 갔어요?','동생을 돌보는 일도 했어요?'],
+['운동회나 소풍 날 기억나는 일이 있어요?','달리기는 몇 등 했어요?','소풍 도시락에는 무엇을 싸 갔어요?','부모님이 운동회에 오셨어요?'],
+['처음 해 본 일 가운데 기억나는 것이 있어요?','처음 본 영화는 무엇이었어요?','처음 탄 버스나 기차는요?','처음 맛본 과자나 음료는요?'],
+['국민학교 졸업식 날은 어땠어요?','누가 와 주었어요?','상을 받았어요?','졸업식 날 먹은 것이 있어요?']]},
+{id:'c6',t:'중학교 무렵',y:'1970~1973',qs:[
+['중학교에 어떻게 가게 되었어요?','시험을 보고 갔어요?','학비는 어떻게 마련했어요?','중학교 진학은 누가 정했어요?'],
+['#중학교 이름과 다니던 방법을 말씀해 주세요.','집에서 얼마나 멀었어요?','걸어서, 자전거로, 버스로 다녔어요?','하숙이나 자취를 했어요?'],
+['교복과 모자를 처음 입던 날은 어땠어요?','교복은 누가 사 주셨어요?','처음 입고 거울을 봤을 때 기분은요?','부모님이 뭐라고 하셨어요?'],
+['중학교 때 친구와 선생님 가운데 기억나는 사람은 누구예요?','어떤 친구였어요?','어떤 선생님이셨어요?','그분들께 들은 말 가운데 기억나는 것은요?'],
+['새마을운동 때 우리 동네는 무엇이 바뀌었어요?','지붕을 바꾸었어요?','길을 넓혔어요?','아버님은 그 일을 어떻게 보셨어요?'],
+['그 무렵 부모님과 보낸 평범한 하루 가운데 기억나는 날이 있어요?','저녁상에서 무슨 이야기를 했어요?','부모님 일을 도와드린 날이 있어요?','그날 부모님 표정은 어땠어요?'],
+['부모님이 나에게 기대하시던 것이 있었어요?','공부를 잘하길 바라셨어요?','무엇이 되길 바라셨어요?','그 이야기를 어떻게 하셨어요?'],
+['처음으로 내 손으로 번 돈은 무엇이었어요?','무슨 일을 해서 벌었어요?','얼마였어요?','그 돈으로 무엇을 했어요?'],
+['처음으로 큰 도시에 가 본 날은 어땠어요?','어디에 갔어요?','무엇을 타고 갔어요?','제일 놀란 것은 무엇이었어요?'],
+['그때 되고 싶던 사람이 있었어요?','무엇이 되고 싶었어요?','왜 그게 되고 싶었어요?','그 꿈을 누구에게 말했어요?'],
+['우리 집 형편을 처음 알게 된 순간이 있어요?','무엇을 보고 알았어요?','그때 어떤 마음이 들었어요?','그 뒤로 달라진 것이 있어요?'],
+['♪그때 즐겨 듣던 노래나 라디오 프로그램이 있어요? 기억나는 노래를 한 소절 불러 주세요.','라디오는 어디서 들었어요?','좋아하던 가수가 있었어요?']]},
+{id:'c7',t:'부모님을 보내 드리던 때',y:'',lock:1,qs:[
+['#부모님이 돌아가신 그해, 몇 학년이었고 몇 살이었어요?','두 분 가운데 어느 분이 먼저 떠나셨어요?'],
+['부모님과 평범하게 지낸 날 가운데, 기억나는 마지막 날이 있어요?','그날 무엇을 하셨어요?','부모님과 나눈 말이 기억나세요?'],
+['편찮으셨거나 무슨 일이 있다는 것을 언제 처음 알았어요? 말씀하고 싶은 데까지만 하셔도 됩니다.','그때 어디에 있었어요?','누가 알려 주었어요?'],
+['그때 곁에 누가 있었어요?','형제들은 어디에 있었어요?','누가 나를 챙겨 주었어요?'],
+['장례를 치르는 동안 기억나는 작은 일이 있어요?','장례는 어디서 치렀어요?','누가 와 주었어요?'],
+['다들 돌아가고 난 첫날 밤은 어땠어요?','어디서 주무셨어요?','누구와 함께 있었어요?'],
+['울 수 있었어요?','언제 처음 우셨어요?','울지 못했다면, 왜 그랬을까요?'],
+['두 분이 떠나신 때가 달랐다면, 남은 한 분과 지낸 날들은 어땠어요? 하기 어려우시면 넘기셔도 됩니다.','남은 분은 어떻게 지내셨어요?','그분과 나눈 이야기가 있어요?'],
+['부모님이 계셨다면 달라졌을 것 같은 일이 있어요?','공부나 일이 달라졌을까요?','결혼할 때나 자식을 낳았을 때 생각나셨어요?'],
+['못 한 말이 있다면, 지금 여기서 부모님께 해 보시겠어요?','고맙다는 말이 있으세요?','보여 드리고 싶은 것이 있으세요?']]},
+{id:'c8',t:'그 뒤의 날들',y:'',qs:[
+['부모님이 떠나신 다음 날부터 밥은 누가 해 주었어요?','처음 차려 먹은 밥은 어땠어요?','도와준 이웃이 있었어요?'],
+['어디서 누구와 살게 되었어요?','살던 집에 그대로 있었어요?','친척 집으로 갔어요?','형제들과 함께 살았어요?'],
+['학교는 계속 다닐 수 있었어요?','학비는 어떻게 마련했어요?','그만둘 뻔한 일이 있었어요?','도와준 사람이 있었어요?'],
+['형제들은 어떻게 되었어요? 서로 어떻게 지냈어요?','누가 집안의 기둥 노릇을 했어요?','형제끼리 의지한 일이 있어요?','형제와 떨어져 지낸 적이 있어요?'],
+['그때 손을 내밀어 준 어른이 있어요? 그분 이름을 불러 주세요.','그분은 무엇을 도와주셨어요?','그분께 들은 말 가운데 기억나는 것은요?','나중에 그분께 고마움을 전했어요?'],
+['집안의 큰일은 누가 맡았어요?','농사는 누가 지었어요?','땅이나 집은 어떻게 되었어요?','빚이 있었어요?'],
+['부모님 계신 친구가 부러웠던 순간이 있어요?','언제 그런 마음이 들었어요?','그럴 때 어떻게 했어요?'],
+['졸업식이나 생일에는 누가 챙겨 주었어요?','졸업식에 누가 왔어요?','생일은 어떻게 보냈어요?'],
+['명절과 제사는 어떻게 지냈어요?','명절에 어디로 갔어요?','부모님 제사는 누가 모셨어요?'],
+['혼자 몰래 운 적이 있어요? 어디서 우셨어요?','무엇 때문이었어요?','누가 알았어요?'],
+['주저앉고 싶을 때 무엇 때문에 버티셨어요?','나를 버티게 한 사람이 있었어요?','스스로에게 한 다짐이 있었어요?'],
+['그때의 나를 생각하면 지금 어떤 마음이 드세요?','그 아이에게 해 주고 싶은 말이 있어요?','그때 일이 지금의 나에게 남긴 것은 무엇이에요?']]},
+{id:'c9',t:'스무 살까지',y:'1974~1977',qs:[
+['중학교를 마친 뒤 고등학교에 갔어요, 일을 시작했어요?','그 길은 누가 정했어요?','그때 내 마음은 어땠어요?','다른 길을 생각한 적이 있어요?'],
+['처음으로 맡은 일이나 처음 다닌 일터는 어디였어요?','무슨 일을 했어요?','처음 받은 돈은 얼마였어요?','함께 일한 사람 가운데 기억나는 사람은요?'],
+['♪그때 즐겨 부르던 노래를 한 소절 불러 주세요.','누구 노래였어요?','언제 그 노래를 불렀어요?'],
+['친구들과 어울리던 곳은 어디였어요?','극장이나 다방에 다녔어요?','냇가나 뒷산에 모였어요?','그때 친구들 이름을 불러 주세요.'],
+['첫사랑이 있었어요? 하기 싫으시면 넘기셔도 됩니다.','어떻게 만났어요?','어떻게 헤어졌어요?'],
+['처음 술을 마신 날이나 처음 담배를 피운 날을 기억하세요?','누구와 함께였어요?','그날 어땠어요?'],
+['집을 처음 떠나던 날은 어땠어요?','짐은 무엇을 챙겼어요?','누가 배웅해 주었어요?','무엇을 타고 떠났어요?'],
+['인생이 달라질 뻔한 갈림길이 있었어요?','어떤 선택이었어요?','왜 그쪽을 골랐어요?','다른 쪽을 골랐다면 어땠을까요?'],
+['군대 영장을 받던 무렵은 어땠어요?','영장은 언제 나왔어요?','누가 배웅해 주었어요?','떠나기 전날 밤은 어땠어요?'],
+['스무 살 때 가진 꿈은 무엇이었어요?','그 꿈은 이루었어요?','그 꿈이 바뀌었다면 언제 바뀌었어요?'],
+['스무 살의 나에게 지금 한마디 해 주세요.','칭찬해 주고 싶은 점은요?','미리 알려 주고 싶은 것은요?'],
+['지금 부모님을 한 시간만 뵐 수 있다면, 어디서 무슨 이야기를 하시겠어요?','어디서 만나고 싶으세요?','무엇을 보여 드리고 싶으세요?','제일 먼저 하고 싶은 말은요?']]}
+];//END
+const FREE=['이 장에서 더 생각나는 이야기가 있으면 마음껏 말씀해 주세요.','질문에 없던 사람이나 장소가 생각나세요?','그때 마음은 어땠어요?'];
+CH.forEach(c=>{if(c.id!=='c0')c.qs.push(FREE)});
+
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const KEY='abj1';
+let S=Object.assign({ans:{},pos:[0,0],mode:'both',read:true,lastBk:0,extra:[],extraTitle:'새로 온 질문',extraFrom:0,newExtra:0,endDay:''},JSON.parse(localStorage.getItem(KEY)||'{}'));
+// 지난번에 녹음 도중 꺼졌다면: 말하다 멈춘 질문으로 표시
+for(const a of Object.values(S.ans))for(const t of a.takes)if(t.open){delete t.open;a.st='part'}
+let R=null,unlocked=false,noteMsg='';
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){noteMsg='저장 공간이 부족해요. 가족에게 알려 주세요.'}}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const day=(d=new Date())=>d.toLocaleDateString('sv');
+const two=n=>String(n).padStart(2,'0');
+const fmtDur=s=>s<60?`${s}초`:`${Math.floor(s/60)}분${s%60?' '+s%60+'초':''}`;
+const fmtAt=iso=>{const d=new Date(iso);return `${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()}. ${two(d.getHours())}:${two(d.getMinutes())}`};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const chs=()=>S.extra.length?CH.concat([{id:'x',t:S.extraTitle,y:'',qs:S.extra}]):CH;
+const qid=(c,q)=>chs()[c].id+'-'+q;
+const has=id=>S.ans[id]&&S.ans[id].takes.length>0;
+const sumDur=a=>a?a.takes.reduce((s,t)=>s+(t.dur||0),0):0;
+const chLabel=c=>chs()[c].id==='x'?'새 질문':`${c}장`;
+function parseQ(t){const k=t[0]==='♪'?'song':t[0]==='#'?'short':'story';return{k,text:k==='story'?t:t.slice(1)}}
+function allQs(){const r=[];chs().forEach((ch,c)=>ch.qs.forEach((_,q)=>r.push({c,q,id:qid(c,q)})));return r}
+function todayCount(){let n=0;for(const a of Object.values(S.ans))if(a.takes.some(t=>day(new Date(t.at))===day()))n++;return n}
+function bkDue(){const wk=7*864e5;return Object.values(S.ans).some(a=>a.takes.some(t=>!t.bk&&Date.now()-Date.parse(t.at)>wk))}
+function html(h){app.innerHTML=(noteMsg?`<div class=note>${esc(noteMsg)}</div>`:'')+h;noteMsg='';window.scrollTo(0,0)}
+
+/* ---------- 목소리 조각 저장 (IndexedDB) ---------- */
+const dbp=new Promise((ok,no)=>{const r=indexedDB.open('abj',1);r.onupgradeneeded=()=>r.result.createObjectStore('chunks');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+async function idb(mode,fn){const db=await dbp;return new Promise((ok,no)=>{const tx=db.transaction('chunks',mode);const req=fn(tx.objectStore('chunks'));let res;if(req)req.onsuccess=()=>res=req.result;tx.oncomplete=()=>ok(res);tx.onerror=()=>no(tx.error)})}
+const range=id=>IDBKeyRange.bound([id,0],[id,Infinity]);
+const getChunks=id=>idb('readonly',s=>s.getAll(range(id)));
+
+/* ---------- 질문 읽어 주기 ---------- */
+function say(text){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ko-KR';u.rate=.85;const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('ko'));if(v)u.voice=v;speechSynthesis.speak(u)}
+
+/* ---------- 화면 ---------- */
+function home(){
+  document.body.classList.remove('recording');
+  const all=allQs(),n=all.filter(x=>has(x.id)).length,tot=all.length,pct=Math.round(n*100/tot),td=todayCount();
+  const[c,q]=S.pos,ch=chs()[c],qq=ch&&ch.qs[q],a=qq&&S.ans[qid(c,q)];
+  const qt=qq?parseQ(qq[0]).text:'';
+  const resume=n&&qq?`<div class=card><div class=small>지난번에 여기까지 하셨어요</div><div class=mid>${chLabel(c)} ${esc(ch.t)} · ${q+1}번 질문</div><div class=quote>「${esc(qt.slice(0,40))}${qt.length>40?'…':''}」</div>${a&&a.st==='part'?`<div class=small>말씀하시던 중 멈춤 · ${fmtDur(sumDur(a))} 저장됨</div>`:''}</div>`:'';
+  html(`<h1>${NAME}의 이야기</h1>
+  <div><div class=lbl><b>전체</b><span>${n} / ${tot} (${pct}%)</span></div><div class=bar><i style="width:${pct}%"></i></div>
+  <div class=lbl><b>오늘</b><span>${'●'.repeat(Math.min(td,3))}${'○'.repeat(Math.max(0,3-td))} ${td}개 했어요</span></div></div>
+  ${resume}<div class=spacer></div>
+  ${S.newExtra?`<button data-a=goExtra>📮 새 질문이 왔어요 (${S.newExtra}개)</button>`:''}
+  ${bkDue()?`<button data-a=send>📤 가족에게 보내기</button>`:''}
+  <button class=big data-a=go>${n?'▶ 계속하기':'▶ 이야기 시작'}</button>
+  <button data-a=toc>목차 보기</button>`);
+}
+function toc(){
+  html(`<div class=top><button class=sm data-a=home>⌂ 처음</button><span>목차</span><span></span></div><div class=toc>${chs().map((ch,c)=>{
+    const tot=ch.qs.length,n=ch.qs.filter((_,q)=>has(qid(c,q))).length;
+    const icon=ch.lock&&!n?'🔒':n===tot?'✔':n?'◐':'○';
+    return `<button data-a=chap data-v=${c}><span>${icon} ${chLabel(c)} ${esc(ch.t)}</span><span>${n} / ${tot}</span></button>`}).join('')}</div>`);
+}
+function dots(c,cur){return chs()[c].qs.map((_,i)=>{const a=S.ans[qid(c,i)];const s=a&&a.takes.length?(a.st==='part'?'◐':'●'):'○';return `<span${i===cur?' class=now':''}>${s}</span>`}).join('')}
+function showQ(c,q){
+  document.body.classList.remove('recording');
+  const ch=chs()[c];if(!ch)return home();
+  if(q>=ch.qs.length)return chEnd(c);
+  if(ch.lock&&!unlocked)return lockScr(c,q);
+  S.pos=[c,q];save();
+  const[t,...fs]=ch.qs[q],{k,text}=parseQ(t),a=S.ans[qid(c,q)],nt=a?a.takes.length:0;
+  html(`<div class=top><button class=sm data-a=home>⌂ 처음</button><span>${chLabel(c)} ${esc(ch.t)}</span><span>${q+1} / ${ch.qs.length}</span></div>
+  <div class=dots>${dots(c,q)}</div>
+  ${k==='song'?'<div class=tag>🎵 노래</div>':k==='short'?'<div class=tag>짧게 대답하셔도 돼요</div>':''}
+  <div class=q>${esc(text)}</div>
+  ${fs.length?`<ul class=f>${fs.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:''}
+  ${nt?`<div class=small>이 질문에 ${nt}번 말씀하셨어요 (${fmtDur(sumDur(a))})</div>`:''}
+  <div class=spacer></div>
+  <button class=big data-a=rec>● ${nt?'더 말하기':'말하기'}</button>
+  <div class=row><button data-a=read>🔊 질문 듣기</button><button data-a=skip>${nt?'다음 질문 ▶':'넘길래요 ▶'}</button></div>`);
+  if(S.read)say(text+' '+fs.join(' '));
+}
+function lockScr(c,q){
+  html(`<h1>이번에는 부모님과 헤어지던 때의 이야기입니다.</h1>
+  <div class=q style="font-weight:600">말씀하고 싶은 만큼만 하시면 됩니다.<br>한마디도 좋고, 다음에 하셔도 좋습니다.</div>
+  <div class=small>가족이 곁에 있을 때 하시기를 권해 드려요.</div><div class=spacer></div>
+  <button class=big data-a=unlock data-v="${c},${q}">오늘 해 볼게요</button>
+  <button data-a=chap data-v=${c+1}>다음에 할게요</button>`);
+}
+function chEnd(c){
+  const L=chs(),ch=L[c],last=c+1>=L.length;
+  S.pos=last?[c,ch.qs.length-1]:[c+1,0];save();
+  if(ch.lock)return html(`<h1>어려운 이야기 해 주셔서 고맙습니다.</h1><div class=q style="font-weight:600">오늘은 여기까지 하겠습니다.<br>따뜻한 것 한 잔 드세요.</div><div class=spacer></div><button class=big data-a=home>처음 화면으로</button>`);
+  html(`<h1>✔ ${chLabel(c)} 「${esc(ch.t)}」을 마쳤어요.</h1><div class=q style="font-weight:600">${last?'준비한 질문을 모두 마치셨어요. 정말 고맙습니다.':'수고 많으셨어요.'}</div><div class=spacer></div>
+  ${last?'':`<button class=big data-a=chap data-v=${c+1}>다음 장으로 ▶</button>`}<button ${last?'class=big ':''}data-a=home>처음 화면으로</button>`);
+}
+function todayEnd(){
+  html(`<h1>오늘은 여기까지 하셔도 좋아요.</h1><div class=q style="font-weight:600">오늘 ${todayCount()}개 말씀해 주셨어요.<br>고맙습니다.</div><div class=spacer></div>
+  <button class=big data-a=home>오늘은 그만할래요</button><button data-a=go>더 할래요 ▶</button>`);
+}
+function doneScr(t){
+  html(`<h1>✔ 잘 저장했습니다</h1><div class=small>${fmtDur(t.dur)} 동안 말씀하셨어요</div>
+  <div class=text>${t.text?esc(t.text):'(글자는 나중에 정리해 드릴게요)'}</div><div class=spacer></div>
+  <button class=big data-a=next>다음 질문 ▶</button><button data-a=rec>더 말하기</button>`);
+}
+
+/* ---------- 녹음 ---------- */
+// 안드로이드 크롬은 앞 문장을 다시 포함한 결과를 주기도 해서, 겹치면 긴 쪽으로 바꿔 씀
+function joinFinals(list){const out=[];for(const t of list){if(!t)continue;if(out.length&&t.startsWith(out[out.length-1]))out[out.length-1]=t;else out.push(t)}return out.join(' ')}
+async function startRec(){
+  if(R)return;
+  if(window.speechSynthesis)speechSynthesis.cancel();
+  navigator.storage&&navigator.storage.persist&&navigator.storage.persist();
+  const[c,q]=S.pos,id=qid(c,q),a=S.ans[id]||(S.ans[id]={takes:[]});
+  const take={id:Date.now().toString(36),at:new Date().toISOString(),text:'',dur:0,open:true};
+  R={take,id,prevSt:a.st,t0:Date.now(),lastAct:Date.now(),saved:Date.now(),committed:'',inter:''};
+  a.takes.push(take);a.st='part';save();
+  document.body.classList.add('recording');
+  const textOn=S.mode!=='voice'&&SR,voiceOn=S.mode!=='text';
+  html(`<div class=small style="color:#fff">${esc(parseQ(chs()[c].qs[q][0]).text)}</div><div class=timer id=tm>00:00</div>
+  ${voiceOn?'<div class=meter><i id=lv></i></div>':''}
+  <div class=text id=lt>${textOn?'말씀하시면 여기에 글자가 나와요':'목소리를 저장하고 있어요'}</div>
+  <div class=small style="color:#fff">천천히 생각하며 말씀하셔도 끊기지 않아요</div><div class=spacer></div>
+  <button class=big data-a=stop>■ 다 했어요</button>`);
+  if(!SR&&S.mode!=='voice')recNote('이 기기는 글자 받아쓰기를 지원하지 않아요. 목소리만 저장합니다.');
+  if(voiceOn){
+    try{
+      const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});
+      if(!R||R.take!==take){stream.getTracks().forEach(t=>t.stop());return}
+      R.stream=stream;
+      const mime=['audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m))||'';
+      const mr=new MediaRecorder(stream,mime?{mimeType:mime,audioBitsPerSecond:32000}:{});
+      let seq=0;take.mime=mr.mimeType||mime||'audio/webm';
+      mr.ondataavailable=e=>{if(e.data&&e.data.size){take.audio=true;idb('readwrite',s=>s.put(e.data,[take.id,seq++]))}};
+      mr.start(5000);R.mr=mr;
+      const ctx=new (window.AudioContext||window.webkitAudioContext)(),an=ctx.createAnalyser();an.fftSize=512;ctx.createMediaStreamSource(stream).connect(an);R.ctx=ctx;R.an=an;R.buf=new Uint8Array(an.fftSize);
+    }catch(e){recNote('마이크를 열 수 없어요. 마이크 사용을 허용해 주세요.')}
+  }
+  if(textOn&&R&&R.take===take)startSR();
+  try{R.wl=await navigator.wakeLock.request('screen')}catch(e){}
+  if(R&&R.take===take)R.timer=setInterval(tick,250);
+}
+function recNote(m){const el=$('#lt');if(el)el.insertAdjacentHTML('beforebegin',`<div class=note>${esc(m)}</div>`)}
+function startSR(){
+  const sr=new SR();sr.lang='ko-KR';sr.continuous=true;sr.interimResults=true;R.sr=sr;R.committed=R.take.text;
+  sr.onresult=e=>{if(!R||R.sr!==sr)return;const fin=[];let inter='';for(const r of e.results){const t=r[0].transcript.trim();if(r.isFinal)fin.push(t);else inter+=t+' '}
+    R.take.text=(R.committed+' '+joinFinals(fin)).trim();R.inter=inter.trim();R.lastAct=Date.now();
+    const el=$('#lt');if(el){el.innerHTML=esc(R.take.text.slice(-400))+(R.inter?` <span class=inter>${esc(R.inter)}</span>`:'');el.scrollTop=el.scrollHeight}};
+  sr.onerror=e=>{if(!R||R.sr!==sr)return;
+    if(e.error==='network'&&!R.netNoted){R.netNoted=1;recNote('인터넷이 끊겨 글자는 받아쓰지 못하고 있어요. 목소리는 저장 중이에요.')}
+    if(['not-allowed','service-not-allowed','audio-capture','language-not-supported'].includes(e.error)){R.srDead=1;recNote('글자 받아쓰기가 되지 않아요. 가족에게 알려 주세요. ('+e.error+')')}};
+  sr.onend=()=>{if(!R||R.sr!==sr||R.stopping||R.srDead)return;R.committed=R.take.text;if(R.inter){R.committed=(R.committed+' '+R.inter).trim();R.take.text=R.committed;R.inter=''}setTimeout(()=>{if(R&&R.sr===sr&&!R.stopping)try{sr.start()}catch(e){}},300)};
+  try{sr.start()}catch(e){}
+}
+function tick(){
+  if(!R)return;const now=Date.now(),s=Math.floor((now-R.t0)/1000);R.take.dur=s;
+  const tm=$('#tm');if(tm)tm.textContent=`${two(Math.floor(s/60))}:${two(s%60)}`;
+  if(R.an){R.an.getByteTimeDomainData(R.buf);let m=0;for(const v of R.buf)m=Math.max(m,Math.abs(v-128));const lv=$('#lv');if(lv)lv.style.width=Math.min(100,m*1.6)+'%';if(m>12)R.lastAct=now}
+  if(now-R.saved>=5000){R.saved=now;save()}
+  if(now-R.lastAct>600000)stopRec('silence'); // 10분 동안 소리가 없으면 끝내고 저장
+}
+async function stopRec(reason){
+  if(!R||R.stopping)return;R.stopping=true;clearInterval(R.timer);
+  const r=R,take=r.take,a=S.ans[r.id];
+  if(r.inter)take.text=(take.text+' '+r.inter).trim();
+  take.dur=Math.floor((Date.now()-r.t0)/1000);delete take.open;
+  const accidental=take.dur<2&&!take.text;
+  if(accidental){a.takes.pop();a.st=r.prevSt;if(!a.takes.length&&!a.st)delete S.ans[r.id]}
+  else a.st=reason==='hidden'?'part':'done';
+  save();
+  try{r.sr&&r.sr.stop()}catch(e){}
+  if(r.mr&&r.mr.state!=='inactive')await Promise.race([new Promise(ok=>{r.mr.onstop=ok;r.mr.stop()}),sleep(3000)]);
+  r.stream&&r.stream.getTracks().forEach(t=>t.stop());
+  try{r.ctx&&r.ctx.close()}catch(e){}
+  try{r.wl&&r.wl.release()}catch(e){}
+  if(accidental)idb('readwrite',s=>s.delete(range(take.id)));
+  save();R=null;document.body.classList.remove('recording');
+  if(reason==='hidden')return home();
+  if(accidental)return showQ(...S.pos);
+  if(reason==='silence')noteMsg='한동안 말씀이 없으셔서 저장하고 멈췄어요.';
+  doneScr(take);
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(window.speechSynthesis)speechSynthesis.cancel();if(R)stopRec('hidden')}});
+window.addEventListener('pagehide',()=>{if(R)stopRec('hidden')});
+
+/* ---------- 백업 · 복원 · 원고 ---------- */
+const stamp=()=>{const d=new Date();return `${d.getFullYear()}${two(d.getMonth()+1)}${two(d.getDate())}_${two(d.getHours())}${two(d.getMinutes())}`};
+const toB64=b=>new Promise(ok=>{const f=new FileReader();f.onload=()=>ok(String(f.result).split(',')[1]||'');f.readAsDataURL(b)});
+async function buildBackup(onlyNew){
+  const parts=[`{"app":"abj","v":1,"at":${JSON.stringify(new Date().toISOString())},"S":`,JSON.stringify(S),',"audio":{'];let first=true;
+  for(const a of Object.values(S.ans))for(const t of a.takes){
+    if(!t.audio||(onlyNew&&t.bk))continue;
+    const bl=await getChunks(t.id);if(!bl.length)continue;
+    parts.push((first?'':',')+JSON.stringify(t.id)+':'+JSON.stringify(await toB64(new Blob(bl,{type:t.mime}))));first=false;
+  }
+  parts.push('}}');return new Blob(parts,{type:'application/json'});
+}
+function manuscript(){
+  const L=[`${NAME}의 이야기 · 원고용 글`,`내보낸 날: ${fmtAt(new Date().toISOString())}`,''];
+  chs().forEach((ch,c)=>{
+    const rows=ch.qs.map((qq,q)=>({qq,q,a:S.ans[qid(c,q)]})).filter(x=>x.a&&x.a.takes.length);if(!rows.length)return;
+    L.push(`==== ${chLabel(c)} ${ch.t}${ch.y?' ('+ch.y+')':''} ====`,'');
+    for(const{qq,q,a}of rows){L.push(`[${chLabel(c)} ${q+1}번] ${parseQ(qq[0]).text}`);for(const t of a.takes)L.push(`(${fmtAt(t.at)} · ${fmtDur(t.dur||0)}${t.audio?' · 목소리 있음':''})`,t.text||'(글자 없음: 목소리를 받아써야 함)','');}
+  });
+  return L.join('\n');
+}
+function download(blob,name){const u=URL.createObjectURL(blob),el=document.createElement('a');el.href=u;el.download=name;document.body.appendChild(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+function markBacked(){for(const a of Object.values(S.ans))for(const t of a.takes)t.bk=1;S.lastBk=Date.now();save()}
+async function send(){
+  html('<h1>보낼 파일을 만들고 있어요…</h1>');
+  const bk=await buildBackup(true),txt=new Blob([manuscript()],{type:'text/plain'}),st=stamp();
+  const files=[new File([bk],`아버지이야기_백업_${st}.json`,{type:'application/json'}),new File([txt],`아버지이야기_글_${st}.txt`,{type:'text/plain'})];
+  if(navigator.canShare&&!navigator.canShare({files}))files[0]=new File([bk],`아버지이야기_백업_${st}.txt`,{type:'text/plain'});
+  if(navigator.canShare&&navigator.canShare({files})){
+    try{await navigator.share({files,title:`${NAME}의 이야기`});markBacked();noteMsg='보냈어요. 고맙습니다.'}
+    catch(e){noteMsg=e.name==='AbortError'?'보내기를 취소했어요.':'보내지 못했어요. 가족에게 알려 주세요.'}
+  }else{files.forEach(f=>download(f,f.name));markBacked();noteMsg='파일을 내려받았어요.'}
+  home();
+}
+const rank={done:3,part:2,skip:1};
+function mergeAns(L,Rm){for(const[id,b]of Object.entries(Rm||{})){const a=L[id];if(!a){L[id]=b;continue}
+  const ids=new Set(a.takes.map(t=>t.id));for(const t of b.takes)if(!ids.has(t.id))a.takes.push(t);
+  a.takes.sort((x,y)=>x.at<y.at?-1:1);if((rank[b.st]||0)>(rank[a.st]||0))a.st=b.st}return L}
+async function restore(files){
+  let n=0;
+  for(const f of files){
+    let d;try{d=JSON.parse(await f.text())}catch(e){noteMsg=`「${f.name}」은 백업 파일이 아니에요.`;continue}
+    if(d.app!=='abj'||!d.S){noteMsg=`「${f.name}」은 백업 파일이 아니에요.`;continue}
+    const empty=!Object.keys(S.ans).length;
+    mergeAns(S.ans,d.S.ans);
+    if((d.S.extra||[]).length>S.extra.length){S.extra=d.S.extra;S.extraTitle=d.S.extraTitle||S.extraTitle}
+    if(empty&&d.S.pos)S.pos=d.S.pos;
+    const mimeOf={};for(const a of Object.values(S.ans))for(const t of a.takes)mimeOf[t.id]=t.mime;
+    for(const[id,b64]of Object.entries(d.audio||{})){
+      if(await idb('readonly',s=>s.count(range(id))))continue;
+      const blob=await (await fetch(`data:${mimeOf[id]||'audio/webm'};base64,${b64}`)).blob();
+      await idb('readwrite',s=>s.put(blob,[id,0]));
+    }
+    n++;
+  }
+  save();if(n)noteMsg=`백업 파일 ${n}개를 되살렸어요.`;
+}
+async function importQs(f){
+  try{const d=JSON.parse(await f.text()),qs=Array.isArray(d)?d:d.qs;
+    if(!Array.isArray(qs)||!qs.length||!qs.every(x=>Array.isArray(x)&&x.length&&typeof x[0]==='string'))throw 0;
+    S.extraFrom=S.extra.length;S.extra=S.extra.concat(qs.map(x=>x.map(String)));if(d.title)S.extraTitle=String(d.title);S.newExtra=qs.length;save();
+    noteMsg=`새 질문 ${qs.length}개를 넣었어요.`;
+  }catch(e){noteMsg='질문 파일 형식이 맞지 않아요.'}
+}
+
+/* ---------- 가족용 화면 ---------- */
+async function family(){
+  if(R)return;document.body.classList.remove('recording');if(window.speechSynthesis)speechSynthesis.cancel();
+  const rows=chs().map((ch,c)=>{let d=0,last='';ch.qs.forEach((_,q)=>{const a=S.ans[qid(c,q)];if(a){d+=sumDur(a);for(const t of a.takes)if(t.at>last)last=t.at}});
+    return `<tr><td>${chLabel(c)} ${esc(ch.t)}</td><td>${ch.qs.filter((_,q)=>has(qid(c,q))).length}/${ch.qs.length}</td><td>${fmtDur(d)}</td><td>${last?fmtAt(last):''}</td></tr>`}).join('');
+  const unbk=Object.values(S.ans).reduce((n,a)=>n+a.takes.filter(t=>!t.bk).length,0);
+  const M=[['both','글자+목소리'],['text','글자만'],['voice','목소리만']];
+  html(`<div class=fam style="display:flex;flex-direction:column;gap:14px">
+  <div class=top><span>가족용 메뉴</span><button class=sm data-a=home>닫기</button></div>
+  <h2>진행 현황</h2><table>${rows}</table>
+  <div class=small>마지막 보내기: ${S.lastBk?fmtAt(new Date(S.lastBk).toISOString()):'없음'} · 보내지 않은 녹음 ${unbk}개 · <span id=est></span></div>
+  <h2>저장 방식</h2><div class=row>${M.map(([v,l])=>`<button data-a=mode data-v=${v} aria-pressed=${S.mode===v}>${l}</button>`).join('')}</div>
+  <div class=small>글자 받아쓰기는 인터넷이 필요해요. 「글자+목소리」에서 글자나 소리가 비면 다른 방식을 고르세요.${SR?'':' 이 브라우저는 글자 받아쓰기를 지원하지 않아요.'}</div>
+  <button data-a=mictest>🎤 마이크 점검 (5초)</button><div id=mt class=small></div>
+  <button data-a=readToggle aria-pressed=${S.read}>질문 자동으로 읽어 주기: ${S.read?'켬':'끔'}</button>
+  <h2>백업</h2><div class=grid>
+  <button data-a=send>📤 새 녹음 보내기</button>
+  <button data-a=fullBk>💾 전체 백업 받기</button>
+  <button data-a=txt>📄 원고용 글 받기</button>
+  <button data-a=pick data-v=fRestore>♻ 백업으로 되살리기</button>
+  <button data-a=pick data-v=fQs>📮 새 질문 넣기</button></div>
+  <div class=small>되살리기는 여러 파일을 한꺼번에 고를 수 있어요. 이미 있는 녹음은 겹치지 않아요.</div></div>`);
+  if(navigator.storage&&navigator.storage.estimate){const e=await navigator.storage.estimate(),p=navigator.storage.persisted?await navigator.storage.persisted():false,el=$('#est');if(el)el.textContent=`사용 ${Math.round(e.usage/1048576)}MB · 영구 저장 ${p?'켜짐':'꺼짐'}`}
+}
+async function micTest(){
+  const out=$('#mt');out.textContent='5초 동안 아무 말이나 해 보세요…';
+  let text='',err='',stream,mr,sr;const chunks=[];
+  try{
+    if(S.mode!=='text'){stream=await navigator.mediaDevices.getUserMedia({audio:true});mr=new MediaRecorder(stream);mr.ondataavailable=e=>chunks.push(e.data);mr.start()}
+    if(S.mode!=='voice'&&SR){sr=new SR();sr.lang='ko-KR';sr.continuous=true;sr.interimResults=true;sr.onresult=e=>{text=[...e.results].map(r=>r[0].transcript).join(' ')};sr.onerror=e=>{err=e.error};sr.start()}
+  }catch(e){out.textContent='마이크를 열 수 없어요: '+e.message;return}
+  await sleep(5000);try{sr&&sr.stop()}catch(e){}
+  if(mr)await new Promise(ok=>{mr.onstop=ok;mr.stop()});stream&&stream.getTracks().forEach(t=>t.stop());await sleep(800);
+  const b=new Blob(chunks,{type:mr&&mr.mimeType||'audio/webm'});
+  out.innerHTML=`글자: ${text?esc(text):'(없음)'}${err?' · 오류: '+esc(err):''}<br>소리: ${b.size?Math.round(b.size/1024)+'KB (아래에서 들어 보세요)':'(없음)'}`;
+  if(b.size){const au=new Audio(URL.createObjectURL(b));au.controls=true;out.append(au)}
+}
+
+/* ---------- 버튼 ---------- */
+const A={
+  home,toc,send,
+  go(){const[c,q]=S.pos;showQ(c,q)},
+  chap(v){const c=+v,ch=chs()[c];if(!ch)return home();const q=ch.qs.findIndex((_,i)=>!has(qid(c,i)));showQ(c,q<0?0:q)},
+  unlock(v){unlocked=true;const[c,q]=v.split(',').map(Number);showQ(c,q)},
+  rec:startRec,stop(){stopRec('user')},
+  read(){const[c,q]=S.pos,[t,...fs]=chs()[c].qs[q];say(parseQ(t).text+' '+fs.join(' '))},
+  next(){const[c,q]=S.pos;S.pos=[c,q+1];save();if(todayCount()>=3&&S.endDay!==day()){S.endDay=day();save();return todayEnd()}showQ(c,q+1)},
+  skip(){const[c,q]=S.pos,id=qid(c,q);if(!has(id))S.ans[id]={takes:[],st:'skip'};S.pos=[c,q+1];save();showQ(c,q+1)},
+  goExtra(){const c=chs().length-1,q=S.extraFrom;S.newExtra=0;save();showQ(c,q)},
+  mode(v){S.mode=v;save();family()},readToggle(){S.read=!S.read;save();family()},
+  mictest:micTest,
+  async fullBk(){html('<h1>백업 파일을 만들고 있어요…</h1>');download(await buildBackup(false),`아버지이야기_전체백업_${stamp()}.json`);markBacked();noteMsg='전체 백업 파일을 내려받았어요.';family()},
+  txt(){download(new Blob([manuscript()],{type:'text/plain'}),`아버지이야기_글_${stamp()}.txt`)},
+  pick(v){const el=$('#'+v);el.value='';el.click()}
+};
+app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&A[b.dataset.a])A[b.dataset.a](b.dataset.v)});
+$('#fRestore').onchange=async e=>{html('<h1>되살리는 중이에요…</h1>');await restore([...e.target.files]);family()};
+$('#fQs').onchange=async e=>{await importQs(e.target.files[0]);family()};
+// 가족용 메뉴: 톱니를 3초 동안 누르기
+{const g=$('#gear');let t;g.addEventListener('pointerdown',()=>{t=setTimeout(family,3000)});['pointerup','pointerleave','pointercancel'].forEach(ev=>g.addEventListener(ev,()=>clearTimeout(t)));g.addEventListener('contextmenu',e=>e.preventDefault())}
+if(window.speechSynthesis)speechSynthesis.getVoices();
+
+/* 점검: 주소 끝에 #test 를 넣으면 합치기·겹침 처리를 확인 */
+if(location.hash==='#test'){
+  const L={a:{takes:[{id:'1',at:'1'}],st:'part'}};mergeAns(L,{a:{takes:[{id:'2',at:'2'},{id:'1',at:'1'}],st:'done'},b:{takes:[],st:'skip'}});
+  const ok=L.a.takes.length===2&&L.a.st==='done'&&L.b.st==='skip'&&joinFinals(['안녕','안녕하세요','반가워요'])==='안녕하세요 반가워요'&&joinFinals(['가','나'])==='가 나';
+  document.title=ok?'TEST OK':'TEST FAIL';
+}
+home();
+</script>
+</body>
+</html>
