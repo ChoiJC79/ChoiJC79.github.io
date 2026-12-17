@@ -501,7 +501,7 @@ function showQ(c,q){
   ${nt?`<div class=small>이 질문에 ${nt}번 말씀하셨어요 (${fmtDur(sumDur(a))})</div>`:''}
   <div class=spacer></div>
   <button class=big data-a=rec>● ${nt&&ch.id!=='free'?'더 말하기':'말하기'}</button>
-  <button data-a=skip>${nt?'다음 질문 ▶':'넘길래요 ▶'}</button>`);
+  <div class=row><button data-a=skip>${nt?'다음 질문 ▶':'넘길래요 ▶'}</button><button data-a=endDay>🌙 오늘은 여기까지</button></div>`);
 }
 function lockScr(c,q){
   html(`<h1>이번에는 부모님과 헤어지던 때의 이야기입니다.</h1>
@@ -519,12 +519,23 @@ function chEnd(c){
 }
 function todayEnd(){
   html(`<h1>오늘은 여기까지 하셔도 좋아요.</h1><div class=q style="font-weight:600">오늘 ${todayCount()}개 말씀해 주셨어요.<br>고맙습니다.</div><div class=spacer></div>
-  <button class=big data-a=home>오늘은 그만할래요</button><button data-a=go>더 할래요 ▶</button>`);
+  <button class=big data-a=endDay>🌙 오늘은 여기까지</button><button data-a=go>더 할래요 ▶</button>`);
 }
 function doneScr(t){
   html(`<h1>✔ 잘 저장했습니다</h1><div class=small>${fmtDur(t.dur)} 동안 말씀하셨어요</div>
   <div class=text>${t.text?esc(t.text):'(글자는 나중에 정리해 드릴게요)'}</div><div class=spacer></div>
-  <button class=big data-a=next>${chs()[S.pos[0]].id==='free'?'처음 화면으로':'다음 질문 ▶'}</button><button data-a=rec>더 말하기</button>`);
+  <button class=big data-a=next>${chs()[S.pos[0]].id==='free'?'처음 화면으로':'다음 질문 ▶'}</button><div class=row><button data-a=rec>더 말하기</button><button data-a=endDay>🌙 오늘은 여기까지</button></div>`);
+}
+// 오늘은 여기까지: 저장을 확인하고 남은 대답을 바로 보냄
+async function endDay(){
+  save();html('<h1>저장하고 있어요…</h1>');
+  for(let i=0;syncing&&i<100;i++)await sleep(300);
+  await syncNow();
+  const{wait}=sendInfo();
+  html(`<h1>✔ 오늘 이야기를 모두 저장했어요</h1><div class=q style="font-weight:600">오늘 ${todayCount()}개 말씀해 주셨어요.<br>수고 많으셨어요.</div>
+  ${S.sendUrl?`<div class=small>${wait?`보내지 못한 이야기 ${wait}개는 인터넷이 연결되면 저절로 보내요.`:'가족에게 모두 보냈어요 ✔'}</div>`:''}
+  <div class=small>다음에 「▶ 대답하기」를 누르시면 오늘 멈춘 곳부터 이어서 해요.</div><div class=spacer></div>
+  <button class=big data-a=home>처음 화면으로</button>`);
 }
 
 /* ---------- 녹음 ---------- */
@@ -545,7 +556,7 @@ async function startRec(){
   ${voiceOn?'<div class=meter><i id=lv></i></div>':''}
   <div class=text id=lt>${textOn?'말씀하시면 여기에 글자가 나와요':'목소리를 저장하고 있어요'}</div>
   <div class=small>천천히 생각하며 말씀하셔도 끊기지 않아요</div><div class=spacer></div>
-  <button class=big data-a=stop>■ 다 했어요</button>`);
+  <button class=big data-a=stop>💾 저장하고 마치기</button>`);
   if(!SR&&S.mode!=='voice')recNote('이 기기는 글자 받아쓰기를 지원하지 않아요. 목소리만 저장합니다.');
   await srEnded;
   if(voiceOn){
@@ -743,7 +754,7 @@ async function micTest(){
 
 /* ---------- 버튼 ---------- */
 const A={
-  home,toc,send,story,play,qlist,
+  home,toc,send,story,play,qlist,endDay,
   goq(v){const[c,q]=v.split(',').map(Number);showQ(c,q)},
   go(){const[c,q]=S.pos;showQ(c,q)},
   chap(v){const c=+v,ch=chs()[c];if(!ch)return home();const q=ch.qs.findIndex((_,i)=>!has(qid(c,i)));showQ(c,q<0?0:q)},
