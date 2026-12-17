@@ -453,15 +453,15 @@ function home(){
   ${resume}<div class=spacer></div>
   ${S.newExtra?`<button data-a=goExtra>📮 새 질문이 왔어요 (${S.newExtra}개)</button>`:''}
   ${bkDue()?`<button data-a=send>📤 가족에게 보내기</button>`:''}
-  <button class=big data-a=go>${n?'▶ 계속하기':'▶ 이야기 시작'}</button>
-  <button data-a=freeTalk>🎙 자유롭게 이야기하기</button>
-  <div class=row><button data-a=story>📖 내 이야기 보기</button><button data-a=toc>목차 보기</button></div>`);
+  <button class=big data-a=go>▶ 대답하기</button>
+  <div class=row><button data-a=toc>☰ 질문 골라서 대답하기</button><button data-a=story>📖 내 이야기 보기</button></div>
+  <button class=sm data-a=freeTalk style="align-self:center">🎙 자유롭게 이야기하기</button>`);
 }
 function toc(){
-  html(`<div class=top><button class=sm data-a=home>⌂ 처음</button><span>목차</span><span></span></div><div class=toc>${chs().map((ch,c)=>{
+  html(`<div class=top><button class=sm data-a=home>⌂ 처음</button><span>질문 고르기</span><span></span></div><div class=small>장을 누르면 질문 목록이 나와요.</div><div class=toc>${chs().map((ch,c)=>{
     const tot=ch.qs.length,n=ch.qs.filter((_,q)=>has(qid(c,q))).length;
     const icon=ch.lock&&!n?'🔒':n===tot?'✔':n?'◐':'○';
-    return (ch.part?`<h2>${ch.part}</h2>`:'')+`<button data-a=chap data-v=${c}><span>${icon} ${chLabel(c)} ${esc(ch.t)}</span><span>${n} / ${tot}</span></button>`}).join('')}</div>`);
+    return (ch.part?`<h2>${ch.part}</h2>`:'')+`<button data-a=qlist data-v=${c}><span>${icon} ${chLabel(c)} ${esc(ch.t)}</span><span>${n} / ${tot}</span></button>`}).join('')}</div>`);
 }
 function story(){
   const parts=[];
@@ -492,6 +492,13 @@ async function play(v){
   player=new Audio(URL.createObjectURL(new Blob(bl,{type:mime})));playBtn=b;b.textContent='■ 멈춤';
   player.onended=stopPlay;player.play().catch(stopPlay);
 }
+function qlist(v){
+  const c=+v,ch=chs()[c];if(!ch)return toc();
+  html(`<div class=top><button class=sm data-a=toc>← 장 목록</button><span>${chLabel(c)} ${esc(ch.t)}</span><span></span></div>
+  <div class=small>대답할 질문을 누르세요. ● 대답함 · ◐ 말하다 멈춤 · ○ 아직</div><div class=toc>${ch.qs.map((qq,q)=>{
+    const a=S.ans[qid(c,q)],icon=a&&a.takes.length?(a.st==='part'?'◐':'●'):'○',t=parseQ(qq[0]).text;
+    return `<button data-a=goq data-v="${c},${q}" style="justify-content:flex-start;gap:14px"><span>${icon}</span><span>${q+1}. ${esc(t.length>60?t.slice(0,60)+'…':t)}</span></button>`}).join('')}</div>`);
+}
 function dots(c,cur){return chs()[c].qs.map((_,i)=>{const a=S.ans[qid(c,i)];const s=a&&a.takes.length?(a.st==='part'?'◐':'●'):'○';return `<span${i===cur?' class=now':''}>${s}</span>`}).join('')}
 function showQ(c,q){
   document.body.classList.remove('recording');
@@ -500,7 +507,7 @@ function showQ(c,q){
   if(ch.lock&&!unlocked)return lockScr(c,q);
   S.pos=[c,q];save();
   const[t,...fs]=ch.qs[q],{k,text}=parseQ(t),a=S.ans[qid(c,q)],nt=a?a.takes.length:0;
-  html(`<div class=top><button class=sm data-a=home>⌂ 처음</button><span>${chLabel(c)} ${esc(ch.t)}</span><span>${q+1} / ${ch.qs.length}</span></div>
+  html(`<div class=top><button class=sm data-a=home>⌂ 처음</button><button class=sm data-a=qlist data-v=${c}>☰ ${chLabel(c)} ${esc(ch.t)}</button><span>${q+1} / ${ch.qs.length}</span></div>
   <div class=dots>${dots(c,q)}</div>
   ${k==='song'?'<div class=tag>🎵 노래</div>':k==='short'?'<div class=tag>짧게 대답하셔도 돼요</div>':''}
   <div class=q>${esc(text)}</div>
@@ -746,7 +753,7 @@ async function micTest(){
 
 /* ---------- 버튼 ---------- */
 const A={
-  home,toc,send,story,play,
+  home,toc,send,story,play,qlist,
   fix:fixTake,
   applyFix(v){const t=findTake(v);if(t&&FIX[v]){t.orig=t.orig||t.text;t.text=FIX[v];save()}story()},
   goq(v){const[c,q]=v.split(',').map(Number);showQ(c,q)},
