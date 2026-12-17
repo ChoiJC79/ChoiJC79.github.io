@@ -452,7 +452,6 @@ function home(){
   <div class=lbl><b>오늘</b><span>${'●'.repeat(Math.min(td,3))}${'○'.repeat(Math.max(0,3-td))} ${td}개 했어요</span></div></div>
   ${resume}<div class=spacer></div>
   ${S.newExtra?`<button data-a=goExtra>📮 새 질문이 왔어요 (${S.newExtra}개)</button>`:''}
-  ${bkDue()?`<button data-a=send>📤 가족에게 보내기</button>`:''}
   <button class=big data-a=go>▶ 대답하기</button>
   <div class=row><button data-a=toc>☰ 질문 골라서 대답하기</button><button data-a=story>📖 내 이야기 보기</button></div>
   <button class=sm data-a=freeTalk style="align-self:center">🎙 자유롭게 이야기하기</button>`);
@@ -594,6 +593,7 @@ function tick(){
   const tm=$('#tm');if(tm)tm.textContent=`${two(Math.floor(s/60))}:${two(s%60)}`;
   if(R.an){R.an.getByteTimeDomainData(R.buf);let m=0;for(const v of R.buf)m=Math.max(m,Math.abs(v-128));const lv=$('#lv');if(lv)lv.style.width=Math.min(100,m*1.6)+'%';if(m>12)R.lastAct=now}
   if(now-R.saved>=5000){R.saved=now;save()}
+  if(now-(R.sentAt||R.t0)>=30000){R.sentAt=now;sendPartial()}
   if(now-R.lastAct>600000)stopRec('silence'); // 10분 동안 소리가 없으면 끝내고 저장
 }
 async function stopRec(reason){
@@ -689,14 +689,25 @@ async function importQs(f){
 /* ---------- 자동 전송 (사용자 구글 드라이브의 Apps Script) ---------- */
 let syncing=false;
 function sendInfo(){let sent=0,wait=0;for(const a of Object.values(S.ans))for(const t of a.takes)if(!t.open)t.sent?sent++:wait++;return{sent,wait}}
+function sendBody(id,t,extra){
+  const i=id.lastIndexOf('-'),cid=id.slice(0,i),qi=+id.slice(i+1),c=chs().findIndex(x=>x.id===cid),ch=chs()[c],qq=ch&&ch.qs[qi];
+  return Object.assign({id:t.id,at:t.at,chapter:ch?`${chLabel(c)} ${ch.t}`.trim():cid,free:cid==='free',qid:id,name:S.name||'',born:S.born||'',qno:qi+1,question:qq?parseQ(qq[0]).text:'',text:t.text||'',dur:t.dur||0,mime:t.mime||''},extra);
+}
+// 말씀하시는 중에도 30초마다 지금까지 받아쓴 글을 보냄 (목소리는 「저장하고 마치기」 때 한 번에)
+let partialBusy=false;
+async function sendPartial(){
+  if(!R||!S.sendUrl||partialBusy||!navigator.onLine)return;partialBusy=true;
+  const t=R.take,text=(t.text+' '+(R.inter||'')).trim();
+  try{await fetch(S.sendUrl,{method:'POST',body:JSON.stringify(sendBody(R.id,t,{text,partial:true}))})}catch(e){}
+  partialBusy=false;
+}
 async function syncNow(){
   if(!S.sendUrl||syncing||R||!navigator.onLine)return;syncing=true;
   try{
     for(const[id,a]of Object.entries(S.ans))for(const t of a.takes){
       if(R)break;if(t.sent||t.open)continue;
-      const i=id.lastIndexOf('-'),cid=id.slice(0,i),qi=+id.slice(i+1),c=chs().findIndex(x=>x.id===cid),ch=chs()[c],qq=ch&&ch.qs[qi];
       let audio='';if(t.audio){const bl=await getChunks(t.id);if(bl.length)audio=await toB64(new Blob(bl,{type:t.mime}))}
-      const res=await fetch(S.sendUrl,{method:'POST',body:JSON.stringify({id:t.id,at:t.at,chapter:ch?`${chLabel(c)} ${ch.t}`.trim():cid,free:cid==='free',qid:id,name:S.name||'',born:S.born||'',qno:qi+1,question:qq?parseQ(qq[0]).text:'',text:t.text||'',dur:t.dur||0,mime:t.mime||'',audio})});
+      const res=await fetch(S.sendUrl,{method:'POST',body:JSON.stringify(sendBody(id,t,{audio}))});
       const j=await res.json();if(!j.ok)throw new Error(j.err==='key'?'비밀번호가 맞지 않아요':'받는 곳 오류');
       t.sent=1;S.sendErr='';save();
     }
@@ -806,6 +817,14 @@ if(location.hash==='#test'){
 }
 if(location.hash.startsWith('#setup=')){S.sendUrl=decodeURIComponent(location.hash.slice(7));save();history.replaceState(null,'',location.pathname);noteMsg='자동 전송이 설정되었어요.'}
 /* 비밀번호: 처음 한 번만 넣으면 이 탭에서는 다시 묻지 않음 (바꾸려면 'abj:새번호' 의 SHA-256 값으로 PWH 교체) */
+/* 보내는 곳 주소: 비밀번호로 잠가 넣어 둠. 비밀번호를 넣으면 이 기기에 자동 전송이 저절로 설정됨 */
+const SEND_ENC='';
+async function openSendUrl(pw){
+  const b=Uint8Array.from(atob(SEND_ENC),c=>c.charCodeAt(0)),salt=b.slice(0,16),iv=b.slice(16,28);
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:300000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv},k,b.slice(28)));
+}
 const PWH='ad7ab4e778bcd94d94331911c3594406b10b7aec757b082968af626661464cb5';
 async function pwHash(v){return [...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('abj:'+v)))].map(b=>b.toString(16).padStart(2,'0')).join('')}
 function lockGate(){
@@ -816,7 +835,10 @@ function lockGate(){
   $('#pw').addEventListener('keydown',e=>{if(e.key==='Enter')A.unlock()});$('#pw').focus();
 }
 A.unlock=async()=>{
-  if(await pwHash($('#pw').value)===PWH){localStorage.abj_ok=PWH;$('#gear').style.display='';start()}
+  const pw=$('#pw').value;
+  if(await pwHash(pw)===PWH){localStorage.abj_ok=PWH;
+    if(SEND_ENC){try{S.sendUrl=await openSendUrl(pw);S.encV=SEND_ENC.slice(0,16);save()}catch(e){}}
+    $('#gear').style.display='';start()}
   else{$('#pwm').textContent='비밀번호가 달라요. 다시 넣어 주세요.';$('#pw').value=''}
 };
 /* 처음 쓰는 사람: 이름과 태어난 해를 넣음 (전송·원고에 이 이름이 들어감) */
@@ -838,7 +860,7 @@ A.saveWho=()=>{
 const start=()=>S.name?home():who();
 syncNow().then(pullOther);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&localStorage.abj_ok===PWH)pullOther()});
-if(localStorage.abj_ok===PWH)start();else lockGate();
+if(localStorage.abj_ok===PWH&&(!SEND_ENC||S.encV===SEND_ENC.slice(0,16)))start();else lockGate();
 </script>
 </body>
 </html>
