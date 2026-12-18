@@ -21,3 +21,15 @@ body { overflow-wrap: break-word; }
   /* 누름 반응: 버튼·카드·하단 탭을 누르는 순간 살짝 눌린다 (hover의 transform과 겹치지 않게 scale 속성 사용) */
   :is(button, .btn, .cat-card, .col-card, .recent-card, .lk-btn, .lk-a, #mqb a, .tab-nav a):active { scale: 0.97; }
 }
+
+/* 헤더 아래 선: 맨 위에서는 숨기고, 내용이 헤더 밑으로 지나가기 시작하면(스크롤 0~24px) 나타난다.
+   스크롤 연동 애니메이션을 지원하지 않는 브라우저에서는 지금처럼 선이 항상 보인다 */
+@supports (animation-timeline: scroll()) {
+  @keyframes hdr-edge { from { border-bottom-color: transparent; } }
+  .site-header, #navbar {
+    animation: hdr-edge linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 24px;
+  }
+}
+
