@@ -64,6 +64,8 @@ a{color:var(--accent);text-decoration:none;}
 .doc-list{display:flex;flex-direction:column;gap:0.85rem;margin-bottom:2.2rem;}
 .doc-card{display:grid;grid-template-columns:auto 1fr auto;gap:1.2rem;align-items:center;padding:1.2rem 1.4rem;background:var(--surface);border:1px solid var(--border);border-radius:8px;transition:border-color 0.18s,background-color 0.18s;text-decoration:none;}
 .doc-card:hover{border-color:var(--accent);background:var(--surface2);}
+.doc-card.idea:hover{border-color:var(--border);background:var(--surface);}
+.doc-card.idea .doc-num{font-size:.8rem;width:4.5em;text-align:center;}
 .doc-num{font-family:var(--font-mono);font-size:0.95rem;color:var(--accent);font-weight:600;min-width:2.2rem;text-align:center;}
 .doc-title{font-family:var(--font-display);font-size:1rem;font-weight:600;color:var(--ink);margin-bottom:0.35rem;line-height:1.45;}
 .doc-desc{font-size:13.5px;color:var(--muted);line-height:1.7;}
@@ -124,7 +126,6 @@ footer{border-top:1px solid var(--border);padding:2rem;text-align:center;font-si
     <a href="/council.html">시의회</a>
     <a href="/jisikinside.html">지식</a>
     <a href="/guides.html">AI 가이드</a>
-    <a href="/memo.html">정리노트</a>
   </nav>
   <button id="theme-toggle" onclick="toggleTheme()" aria-label="테마 전환">&#9728; 라이트</button>
 </header>
@@ -281,6 +282,78 @@ footer{border-top:1px solid var(--border);padding:2rem;text-align:center;font-si
         <div class="photo-doc-desc">민선9기 핵심공약 10선 및 56건 공약사항·29건 시책사업 분야별 추진계획, 인수위원회 종합 백서.</div>
       </div>
     </a>
+  </div>
+</div>
+
+<div class="cat-divider"><hr></div>
+
+<!-- 정책 아이디어 메모 (옛 정리노트에서 옮김) -->
+<div class="cat-wrap">
+  <div class="cat-head">
+    <h2 class="cat-label">정책 아이디어 메모</h2>
+    <div class="cat-head-line"></div>
+  </div>
+  <div class="doc-list">
+    <div class="doc-card idea">
+      <div class="doc-num">마을기업</div>
+      <div class="doc-body">
+        <div class="doc-title">입석마을 시멘트 업사이클링 마을기업</div>
+        <div class="doc-desc">아세아시멘트 인근 입석마을 주민들이 주체가 되는 마을기업 구상. 수십 년간 초대형 시멘트공장과 함께 살아온 주민들이 공장의 부산물인 시멘트로 화분·캔들홀더·인테리어 소품 같은 업사이클링 제품을 직접 만들고 판다. 「시멘트 화분 만들기」 체험 프로그램으로 외부 방문객도 부른다. 아세아시멘트와 협력해 기업과 마을의 갈등을 풀고 초고령 주민의 소득을 만드는 두 가지 효과를 노린다. 행안부 마을기업으로 지정되면 3년간 최대 1억 원 지원(예비마을기업 단계 1천만 원 선지원). 가장 큰 과제는 금형 제작비와 양산 체계 구축.</div>
+      </div>
+      <div class="doc-meta">
+        <span class="doc-count">2026. 6.</span>
+      </div>
+    </div>
+    <div class="doc-card idea">
+      <div class="doc-num">안전</div>
+      <div class="doc-body">
+        <div class="doc-title">제천시 통합 안전관리 검토</div>
+        <div class="doc-desc">재난·시설·교통·생활안전 업무가 부서별로 나뉘어 있어 위기 때 통합 대응이 느리고 사각지대가 생긴다는 문제의식에서 출발. 검토 방향은 ① 현행 분산 구조의 실태 진단, ② 다른 시·군의 통합 안전관리 사례 비교, ③ 관광지와 소규모 읍면이 많은 제천 특성을 반영한 통합 체계 설계안, ④ 조례·예산 연계 방안. 내부 검토 단계이며 정책 보고서나 논문 소재로 넓힐 수 있다.</div>
+      </div>
+      <div class="doc-meta">
+        <span class="doc-count">2026. 5.</span>
+      </div>
+    </div>
+    <div class="doc-card idea">
+      <div class="doc-num">재정</div>
+      <div class="doc-body">
+        <div class="doc-title">제천시 인구 감소와 지방재정 위기</div>
+        <div class="doc-desc">인구는 줄어도 행정서비스 수요는 줄지 않는다. 출생아 감소와 청년 유출로 세입 기반은 좁아지는데 노인 돌봄·의료·교통 같은 복지 수요는 늘어난다. 재정 확충 방안으로 자체 세수 확대, 이전재원 구조 개편, 조세 감면 축소 세 방향이 논의되지만 실질적인 자구책은 아직 부족하다. 중앙정부 의존도를 낮추는 재정분권 입법을 함께 검토해야 한다.</div>
+      </div>
+      <div class="doc-meta">
+        <span class="doc-count">2026. 5.</span>
+      </div>
+    </div>
+    <div class="doc-card idea">
+      <div class="doc-num">숙박</div>
+      <div class="doc-body">
+        <div class="doc-title">제천형 숙박 체인 사업</div>
+        <div class="doc-desc">도심 빈집·농어촌 유휴주택·별장을 고쳐 하나의 체인 브랜드로 묶는 숙박 프랜차이즈 모델. 가맹점 개소당 1천만 원(브랜딩·프로그램), 직영점 개소당 5천만 원(시설비 포함). 1~2년 차 가맹점 10곳, 2~3년 차 직영점 5곳이 목표. 수익은 보증금 300만 원, 월 가맹유지비 10만 원, 이용요금의 3%. 보조금·인증 방식이 아니라 전문가가 브랜딩·운영·사후관리를 직접 맡는 점이 다르다. 도시민박업이 외국인 전용이라 내국인 숙박 특례가 필요하다. 경주 황촌마을호텔, 정선 18번가 같은 선행 사례가 있다. 연간 체육대회 100여 개, 관광객 1천만 명 수요에 비해 제천 숙박시설이 크게 부족한 현실에서 나온 기획.</div>
+      </div>
+      <div class="doc-meta">
+        <span class="doc-count">2024. 7.</span>
+      </div>
+    </div>
+    <div class="doc-card idea">
+      <div class="doc-num">캠핑</div>
+      <div class="doc-body">
+        <div class="doc-title">감성제천 도심캠핑</div>
+        <div class="doc-desc">여름광장(옛 동명초 부지)의 빈 공간을 무료 도심 캠핑장으로 쓰는 구상. 2021년 5월 한 달간 매주 금·토·일 운영, 예산 5천만 원, 사회적기업 위탁. 캠핑 도시 이미지, 도심 유입, 로컬푸드 판매, 국제음악영화제 연계 상영을 함께 묶고 코로나 거리두기 방식과 맞췄다. 핵심은 「없는 것을 새로 짓지 말고, 이미 비어 있는 광장을 한 달만 다르게 쓰자」는 것.</div>
+      </div>
+      <div class="doc-meta">
+        <span class="doc-count">2021. 5.</span>
+      </div>
+    </div>
+    <div class="doc-card idea">
+      <div class="doc-num">공모전</div>
+      <div class="doc-body">
+        <div class="doc-title">초등학생 폰토그래퍼 사진 공모전</div>
+        <div class="doc-desc">코로나19 시기 초등학생들이 스마트폰으로 일상을 기록하는 공모전. 2021년 2~3월 구글폼 온라인 접수, 총예산 940만 원. 주제는 ① 코로나로 달라진 생활, ② 집에서 발견하는 것들, ③ 극복을 위한 희망. 1~2학년·3~4학년·5~6학년 세 그룹에서 45명 시상, 참가자 전원에게 기념품(마스크) 지급. 비대면 시기 아이들에게 기록하는 눈을 길러 주고 집 안에서 가족과 함께할 놀이를 찾게 한 저예산 문화사업.</div>
+      </div>
+      <div class="doc-meta">
+        <span class="doc-count">2021. 2.</span>
+      </div>
+    </div>
   </div>
 </div>
 

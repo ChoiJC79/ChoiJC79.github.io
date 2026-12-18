@@ -106,77 +106,6 @@ def read_md(filename):
     with open(filepath, encoding="utf-8") as f:
         return f.read()
 
-def md_to_html_items(md_text):
-    """마크다운에서 아코디언 카드 HTML 생성 (제목 클릭 시 내용 펼침)"""
-    marker = "<!-- 새 항목은 아래에 추가됩니다 -->"
-    if marker in md_text:
-        content = md_text.split(marker, 1)[1].strip()
-    else:
-        content = md_text.strip()
-
-    if not content:
-        return "<p class='empty'>아직 기록이 없습니다.</p>"
-
-    items = []
-    current_date = ""
-    current_text = []
-
-    for line in content.splitlines():
-        line = line.strip()
-        if not line:
-            if current_text:
-                items.append((current_date, " ".join(current_text)))
-                current_text = []
-            continue
-        date_match = re.match(r'^#{1,4}\s*(\d{4}[.\-/]\d{2}[.\-/]\d{2})', line)
-        if date_match:
-            if current_text:
-                items.append((current_date, " ".join(current_text)))
-                current_text = []
-            current_date = date_match.group(1)
-        elif line.startswith("- ") or line.startswith("* "):
-            if current_text:
-                items.append((current_date, " ".join(current_text)))
-                current_text = []
-            current_text = [line[2:]]
-        else:
-            current_text.append(line.lstrip("#").strip())
-
-    if current_text:
-        items.append((current_date, " ".join(current_text)))
-
-    if not items:
-        return "<p class='empty'>아직 기록이 없습니다.</p>"
-
-    # 선거·후보 관련 메모는 공무원 정치적 중립을 위해 공개 정리노트에서 제외한다 (원고는 그대로 둠)
-    items = [it for it in items if not re.match(r'\*\*\[선거', it[1])]
-    if not items:
-        return "<p class='empty'>아직 기록이 없습니다.</p>"
-    recent = sorted(items[-30:], key=lambda it: re.sub(r'[.\-/]', '-', it[0]), reverse=True)
-
-    html = ""
-    for i, (date, text) in enumerate(recent):
-        # **[태그]** 추출 → 제목으로 사용
-        tag_m = re.match(r'\*\*\[(.+?)\]\*\*\s*(.*)', text, re.DOTALL)
-        if tag_m:
-            tag   = tag_m.group(1)
-            body  = tag_m.group(2).strip()
-        else:
-            tag   = "메모"
-            body  = text
-        body = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', body)
-        date_html = f"<span class='date'>{date}</span>" if date else ""
-        html += f"""
-        <div class="memo-item accordion-item">
-          <div class="acc-header" onclick="toggleAcc(this)">
-            {date_html}
-            <span class="acc-tag">[{tag}]</span>
-            <span class="acc-arrow">▸</span>
-          </div>
-          <div class="acc-body">{body}</div>
-        </div>"""
-    return html
-
 
 def parse_columns(md_text):
     """## 제목 | 날짜 | 태그 형식으로 칼럼 파싱"""
@@ -575,7 +504,6 @@ window.addEventListener('popstate',()=>document.getElementById('overlay').classL
         '    <a href="/">← 홈</a>\n'
         '    <a href="/about.html">소개</a>\n'
         '    <a href="/research.html">연구</a>\n'
-        '    <a href="/memo.html">정리노트</a>\n'
         '  </nav>\n'
         '  <button id="theme-toggle" onclick="toggleTheme()">&#9790; 다크</button>\n'
         '</header>\n'
@@ -620,147 +548,6 @@ window.addEventListener('popstate',()=>document.getElementById('overlay').classL
     )
 
 
-def build_memo_html():
-    now = datetime.datetime.now().strftime("%Y년 %m월 %d일")
-
-    ideas   = md_to_html_items(read_md("💡 아이디어·기획.md"))
-    goals   = md_to_html_items(read_md("🎯 목표·계획·다짐.md"))
-    diary   = md_to_html_items(read_md("📖 일상·감정·회고.md"))
-    work    = md_to_html_items(read_md("📚 업무·논문·공부.md"))
-
-    return f"""<!DOCTYPE html>
-<html lang="ko" data-theme="dark">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>정리노트 | 최승환</title>
-<meta property="og:title" content="정리노트 | 최승환">
-<meta property="og:description" content="최승환의 아이디어·목표·일상·논문 정리노트.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://choijc79.github.io/memo.html">
-<meta property="og:site_name" content="최승환 · Jecheon">
-<meta name="description" content="최승환의 아이디어·목표·일상·논문 정리노트.">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-:root {{
-  --bg:#F4F0E8; --surface:#ECE8DE; --border:#D4CEBC;
-  --text:#1A1410; --muted:#7A6A56; --accent:#E07828;
-  --green:#5A7A3A; --purple:#7A4AB0; --amber:#E07828;
-}}
-[data-theme="dark"] {{
-  --bg:#231c17; --surface:#2f2620; --border:#4a3d32;
-  --text:#efe4cf; --muted:#b3a28a; --accent:#f2a33a;
-  --green:#3fb950; --purple:#bc8cff; --amber:#F08840;
-}}
-*{{box-sizing:border-box;margin:0;padding:0;}}
-body{{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-serif;font-weight:300;line-height:1.8;}}
-a{{color:var(--accent);text-decoration:none;}}
-.site-header{{position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--border);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:52px;transition:background 0.3s,border-color 0.3s;}}
-.logo{{font-family:'Noto Serif KR',serif;font-size:15px;color:var(--accent);letter-spacing:0.04em;}}
-.nav-links{{display:flex;gap:1.5rem;font-size:12px;}}
-.nav-links a{{color:var(--muted);transition:color 0.15s;}}
-.nav-links a:hover{{color:var(--accent);}}
-#theme-toggle{{background:none;border:1px solid var(--border);color:var(--muted);font-size:11px;padding:3px 11px;border-radius:20px;cursor:pointer;font-family:'Noto Sans KR',sans-serif;letter-spacing:0.05em;transition:all 0.2s;margin-left:1rem;}}
-#theme-toggle:hover{{border-color:var(--accent);color:var(--accent);}}
-.hero{{max-width:900px;margin:0 auto;padding:3rem 2rem 1.5rem;border-bottom:1px solid var(--border);}}
-.hero-label{{font-size:11px;letter-spacing:0.12em;color:var(--green);text-transform:uppercase;margin-bottom:0.6rem;}}
-.hero h1{{font-family:'Noto Serif KR',serif;font-size:clamp(20px,3vw,28px);font-weight:700;line-height:1.3;margin-bottom:0.5rem;}}
-.hero p{{color:var(--muted);font-size:13px;}}
-.grid{{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;max-width:900px;margin:2rem auto;padding:0 2rem 3rem;}}
-@media(max-width:640px){{.grid{{grid-template-columns:1fr;}}}}
-.card{{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.5rem;}}
-.card-title{{font-family:'Noto Serif KR',serif;font-size:1rem;font-weight:700;margin-bottom:1rem;display:flex;align-items:center;gap:0.5rem;}}
-.card.ideas .card-title{{color:var(--amber);}}
-.card.goals .card-title{{color:var(--green);}}
-.card.diary .card-title{{color:var(--purple);}}
-.card.work  .card-title{{color:var(--accent);}}
-.memo-item{{border-bottom:1px solid var(--border);}}
-.memo-item:last-child{{border-bottom:none;}}
-.acc-header{{display:flex;align-items:center;gap:0.5rem;padding:0.65rem 0;cursor:pointer;user-select:none;}}
-.acc-header:hover .acc-tag{{color:var(--accent);}}
-.date{{font-size:0.72rem;color:var(--muted);background:rgba(122,106,86,0.1);padding:0.1rem 0.45rem;border-radius:20px;flex-shrink:0;}}
-.acc-tag{{font-size:0.88rem;color:var(--text);font-weight:400;flex:1;}}
-.acc-arrow{{font-size:0.7rem;color:var(--muted);margin-left:auto;transition:transform 0.2s;flex-shrink:0;}}
-.acc-header.open .acc-arrow{{transform:rotate(90deg);}}
-.acc-body{{display:none;font-size:0.9rem;color:var(--muted);line-height:1.75;padding:0 0 0.75rem 0.2rem;}}
-.empty{{color:var(--muted);font-size:0.9rem;font-style:italic;}}
-footer{{border-top:1px solid var(--border);padding:2rem;text-align:center;font-size:11px;color:var(--muted);letter-spacing:0.04em;}}
-#mqb{{display:none;position:fixed;bottom:0;left:0;right:0;z-index:9999;background:var(--bg);border-top:1px solid var(--border);padding:0.45rem 0.6rem;gap:0.4rem;justify-content:space-around;padding-bottom:max(0.45rem,env(safe-area-inset-bottom));}}
-#mqb a{{flex:1;text-align:center;color:var(--text);font-size:11px;font-family:sans-serif;padding:0.45rem 0.2rem;border-radius:7px;background:var(--surface);border:1px solid var(--border);line-height:1.4;transition:border-color 0.15s;}}
-#mqb a:hover,#mqb a:active{{border-color:var(--accent);color:var(--accent);}}
-@media(max-width:768px){{#mqb{{display:flex;}} body{{padding-bottom:4rem;}}}}
-</style>
-<link rel="stylesheet" href="/css/motion.css">
-<link rel="stylesheet" href="/css/site-drawer.css">
-</head>
-<body>
-<header class="site-header">
-  <div class="logo">최승환 · 정리노트</div>
-  <nav class="nav-links">
-    <a href="/">← 홈</a>
-    <a href="/column.html">칼럼</a>
-    <a href="/research.html">연구</a>
-  </nav>
-  <button id="theme-toggle" onclick="toggleTheme()">☾ 다크</button>
-</header>
-
-<div class="hero">
-  <div class="hero-label">Memo · Note</div>
-  <h1>나를 정리하는 기록들</h1>
-  <p>마지막 업데이트 · {now}</p>
-</div>
-
-<div class="grid">
-  <div class="card ideas">
-    <div class="card-title">아이디어 · 기획</div>
-    {ideas}
-  </div>
-  <div class="card goals">
-    <div class="card-title">목표 · 계획 · 다짐</div>
-    {goals}
-  </div>
-  <div class="card diary">
-    <div class="card-title">일상 · 감정 · 회고</div>
-    {diary}
-  </div>
-  <div class="card work">
-    <div class="card-title">업무 · 논문 · 공부</div>
-    {work}
-  </div>
-</div>
-
-<footer>© 2026 최승환 · choijc79.github.io</footer>
-<div id="mqb">
-  <a href="/">🏠<br>홈</a>
-  <a href="/memo.html">📋<br>정리노트</a>
-  <a href="/column.html">💬<br>칼럼</a>
-  <a href="/research.html">🔬<br>연구</a>
-</div>
-<script>
-(function(){{
-  var t=localStorage.getItem('choijc-theme')||'dark';
-  document.documentElement.setAttribute('data-theme',t);
-  var btn=document.getElementById('theme-toggle');
-  if(btn) btn.textContent=t==='dark'?'☀ 라이트':'☾ 다크';
-}})();
-function toggleTheme(){{
-  var next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
-  document.documentElement.setAttribute('data-theme',next);
-  localStorage.setItem('choijc-theme',next);
-  var btn=document.getElementById('theme-toggle');
-  if(btn) btn.textContent=next==='dark'?'☀ 라이트':'☾ 다크';
-}}
-function toggleAcc(hdr){{
-  hdr.classList.toggle('open');
-  var body=hdr.nextElementSibling;
-  body.style.display=body.style.display==='block'?'none':'block';
-}}
-</script>
-<script src="https://cdn.jsdelivr.net/npm/motion@13.4.6/dist/motion.js" defer></script>
-<script src="/js/motion.js" defer></script>
-<script src="/js/site-drawer.js" defer></script>
-</body>
-</html>"""
 
 def main():
     print("=" * 50)
@@ -768,12 +555,6 @@ def main():
     print("=" * 50)
 
     now_str = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
-
-    print("\n[1/4] 페이지 HTML 생성 중...")
-    memo_html   = build_memo_html()
-
-    print("[2/4] memo.html 업로드 중...")
-    ok1 = push_file("memo.html", memo_html, f"📝 정리노트 업데이트 ({now_str})")
 
     def push_local(filename, label, msg=""):
         fpath = os.path.join(BASE_DIR, filename)
@@ -945,7 +726,7 @@ def main():
     print("  Done!")
     print("=" * 50)
     base_url = "https://choijc79.github.io/"
-    for p in ["", "memo.html", "column.html", "guides.html", "about.html", "research.html",
+    for p in ["", "column.html", "guides.html", "about.html", "research.html",
               "jecheon_dashboard.html", "jecheon_budget_5yr_dashboard.html",
               "jobs_in_jecheon.html", "jecheon_investment_plan.html"]:
         print(f"  {base_url}{p}")

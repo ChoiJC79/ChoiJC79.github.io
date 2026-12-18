@@ -100,11 +100,10 @@ GitHub Pages 기반 개인 사이트 (`choijc79.github.io`) 관리 및 콘텐츠
 
 | 파일 | 역할 |
 |------|------|
-| `publish.py` | GitHub API로 전체 사이트 배포. `build_memo_html()` 포함 (memo.html 자동 생성). `build_column_html()`은 더 이상 사용하지 않는 레거시 함수 — column.html은 로컬 파일을 그대로 업로드함 |
+| `publish.py` | GitHub API로 전체 사이트 배포. `build_column_html()`은 더 이상 사용하지 않는 레거시 함수 — column.html은 로컬 파일을 그대로 업로드함 |
 | `💬 칼럼·기고.md` | 칼럼 원본. `---` 구분자, `## 제목 \| YYYY-MM-DD \| 태그` 헤더 형식 |
 | `build_columns.py` | `columns/*.html` (개별 칼럼 전문 페이지) 생성 스크립트. 칼럼 추가/수정 후 수동 실행 필요. 다시 실행해도 기존 페이지와 같은 결과가 나온다. 템플릿과 다르게 직접 만든 페이지는 스크립트 위쪽 `HANDMADE`에 슬러그를 넣어 덮어쓰지 않게 한다 |
 | `columns/` | 개별 칼럼 전문 페이지 (`build_columns.py`가 생성, publish.py가 그대로 업로드) |
-| `📝 정리노트.md` | 정리노트 원본 |
 | `index.html` | 홈페이지 (카세트테이프 첫 화면 `#tape-hero`: 카세트 데크 `.deck`(VU 미터·카운터·테이프 칸·건반 키)·모토로라 삐삐·A면/B면 트랙 목록). CSS/JS는 외부 파일로 분리됨 — 아래 `css/`, `js/` 참고 |
 | `css/index.css`, `css/jc-picker.css` | index.html 스타일 (전체 페이지 / 맛집 뽑기 위젯 전용) |
 | `js/site.js` | index.html 공통 스크립트: 테마 토글·내비 스크롤·검색창·위젯 열기닫기·날씨·홈 통계 |
@@ -134,7 +133,6 @@ GitHub Pages 기반 개인 사이트 (`choijc79.github.io`) 관리 및 콘텐츠
 | `retire_notes.json`, `build_retire.py`, `retire.html` | 퇴직이후 탭. 기본정보(출생·임용 연월은 build_retire.py 위쪽 상수, 정년·연금 개시·소득 공백 자동 계산), 간단 계산(금액은 방문자 localStorage `retire-plan`에만), 자료 목록(retire_notes.json: date·tag·title·summary·url). 자료는 MCP `add_retire_note`로 추가. 개인 금액은 페이지·저장소에 넣지 않는다 |
 | `tour.html` | 투어 기사 목록 |
 | `whisky.html` | 위스키 가이드 목록 |
-| `memo.html` | 정리노트 (publish.py가 자동 생성) |
 | `site_mcp.py` | 사이트 전용 MCP 서버(stdio, Claude Desktop에 `jc-site`로 등록). 도구: `site_status`·`list_columns`·`add_column`·`add_guide`·`publish`·`run_update`(지식인사이드 jisik·나쁜질문 badq·민선9기 lsc·의회 council 갱신을 백그라운드로 즉시 실행)·`update_log`·`add_retire_note`(퇴직이후 자료 추가). Claude Desktop과 Claude Code(user 범위)에 `jc-site`로 등록. 추가 도구는 빌드·커밋·push까지 바로 한다. 고친 뒤 `python3 site_mcp.py --selftest`로 검사 |
 | `.claude/skills/site-column`·`site-guide`·`site-council` | 발행 스킬. 칼럼·AI 가이드는 초안 승인 후 `python3 site_mcp.py --add column\|guide 초안.json`으로 배포, 시의회는 외장 SSD 동기화 스크립트를 손으로 실행 |
 | `templates/` | 반복되는 발행 흐름(위스키 리뷰, 칼럼, 신규 페이지)의 재사용 템플릿 + 체크리스트. 새 항목 추가 시 `templates/README.md`부터 확인 |
