@@ -235,6 +235,7 @@ def page_shell(title, desc, url, body_html, extra_nav=""):
 <meta property="og:url" content="{url}">
 <meta property="og:site_name" content="최승환 · Jecheon">
 {HEAD_FONTS}<link rel="stylesheet" href="/css/motion.css">
+<link rel="stylesheet" href="/css/site-drawer.css">
 </head>
 <body>
 <header class="site-header">
@@ -264,6 +265,7 @@ def page_shell(title, desc, url, body_html, extra_nav=""):
 <script>{THEME_JS}</script>
 <script src="https://cdn.jsdelivr.net/npm/motion@13.4.6/dist/motion.js" defer></script>
 <script src="/js/motion.js" defer></script>
+<script src="/js/site-drawer.js" defer></script>
 </body>
 </html>
 """

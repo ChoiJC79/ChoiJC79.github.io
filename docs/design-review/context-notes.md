@@ -13,3 +13,6 @@
 - 헤더 색: theme.css 라이트 값이 보조 글자 4.43:1, 강조색 3.77:1로 기준 미달이었다. 다크는 theme.css 값 그대로, 라이트는 같은 색상에서 밝기만 낮춘 muted #716250·accent #a74a1a·accent2 #885d10(모두 4.6:1 이상)으로 두 파일과 CLAUDE.md를 맞췄다. 홈 전용 토큰(hair·rule·paper·accent2 초록)과 맛집 뽑기 위젯 안의 지역 값은 그대로 둔다.
 - 메뉴 이름: 헤더(nav-links)만 「AI 가이드」로 바꿨다. 모바일 하단 메뉴는 다섯 칸이 좁아 「가이드」로 둔다. guides·practice·vibe는 build_guides.py·build_practice.py를 고쳐 다시 생성했다(바꾸기 전 재생성 결과가 기존과 같음을 먼저 확인).
 - 헤더 배치: 서브페이지도 메뉴를 오른쪽에, 데스크톱에서 폭 1120px·높이 54px로 홈과 같게 했다.
+- 전체 목차: 목록은 js/site-drawer.js의 ROWS 한 곳에만 있다. 페이지를 목차에 더하거나 빼려면 이 배열만 고친다. 스타일은 css/site-drawer.css. 홈의 고정 목록 HTML·인라인 스크립트와 home.css의 .tm 규칙은 지웠다.
+- 연결 범위: .site-header가 있는 최상위 39개, 홈, 그리고 build_guides.py·build_practice.py(바이브는 practice의 head·foot을 공유) 템플릿으로 생성되는 57개. 새 페이지를 .site-header로 만들면 `<link rel="stylesheet" href="/css/site-drawer.css">`와 `<script src="/js/site-drawer.js" defer></script>`를 같이 넣는다.
+- 여닫는 효과: CSS 전환(투명도 0.2초 + 위에서 6px 내려옴, easeOut). 도중에 다시 누르면 현재 값에서 되돌아간다. 동작 줄이기 설정에서는 투명도만 바뀐다. 닫힌 상태는 visibility:hidden이라 탭 이동에서 빠진다.

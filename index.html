@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="/css/dusk.css">
 <link rel="stylesheet" href="/css/motion.css">
 <link rel="stylesheet" href="/css/home.css">
+<link rel="stylesheet" href="/css/site-drawer.css">
 </head>
 <body>
 <a href="#main-content" class="skip-link">본문으로 건너뛰기</a>
@@ -43,13 +44,6 @@
     <div class="nav-actions">
       <button class="nav-drawer-btn tm-handle" type="button" aria-expanded="false" aria-controls="site-drawer">전체 목차</button>
       <button id="theme-btn" type="button" onclick="toggleTheme()">☀ 라이트</button>
-    </div>
-  </div>
-  <div class="tm" id="site-drawer" role="navigation" aria-label="전체 사이트 메뉴">
-    <div class="tm-inner">
-      <div class="tm-row"><span class="tm-k">A면 · 일과 연구</span><a href="/about.html">소개</a><a href="/research.html">연구·분석</a><a href="/column.html">칼럼</a><a href="/memo.html">정리노트</a><a href="/council.html">시의회 분석</a><a href="/minseon9.html">민선9기</a><a href="/work.html">업무노트</a><a href="/vibe.html">바이브 코딩 과정</a><a href="/retire.html">퇴직이후</a><a href="/schedule.html">일정</a><a href="https://integrated-care-national-dashboard.xgfox54.chatgpt.site/" target="_blank" rel="noopener">복지FIND</a><a href="/construction_registration.html">건설업 등록기준</a></div>
-      <div class="tm-row"><span class="tm-k">B면 · 삶과 도구</span><a href="/local.html">제천 소개</a><a href="/tour.html">바이크·여행</a><a href="/whisky.html">위스키</a><a href="/jisikinside.html">지식 노트</a><a href="/guides.html">AI 가이드</a><a href="/guestbook.html">방명록</a><a href="/career-compass.html">진로 나침반</a><a href="/flights.html">항공권 검색</a><a href="/game.html">블록 카세트</a><a href="/leaflet.html">리플릿 제작기</a></div>
-      <div class="tm-row"><span class="tm-k">가족 학습 · 보관함</span><a href="/yeonwoo_suneung_roadmap.html">연우 로드맵</a><a href="/yeonwoo_suneung_map.html">연우 출제지도</a><a href="/yeonwoo_ebs_winter_2028.html">EBS 겨울 설명회</a><a href="/yeonwoo_hakpyeong.html">연우 학평 대비</a><a href="/yeonwoo_admission_talk.html">연우 설명회 정리</a><a href="/yeonwoo_career_prep.html">연우 진로 준비</a><a href="/yeonwoo_career_guide.html">연우 진로·학업</a><a href="/uirim-final-notes.html">의림여중 기말노트</a><a href="/c-side.html">숨은 페이지</a></div>
     </div>
   </div>
 </header>
@@ -313,21 +307,8 @@
 <script src="/js/dusk.js"></script>
 <script src="/js/site.js"></script>
 <script src="/js/nav-glass.js"></script>
+<script src="/js/site-drawer.js"></script>
 <script src="/js/tape.js"></script>
-<script>
-(function(){
-  var nav = document.getElementById('navbar');
-  var btn = nav.querySelector('.tm-handle');
-  if (!btn) return;
-  function sync(open) {
-    nav.classList.toggle('open', open);
-    btn.setAttribute('aria-expanded', String(open));
-  }
-  btn.addEventListener('click', function(){ sync(!nav.classList.contains('open')); });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && nav.classList.contains('open')) { sync(false); btn.focus(); } });
-  document.addEventListener('click', function(e){ if (nav.classList.contains('open') && !nav.contains(e.target)) sync(false); });
-})();
-</script>
 <script src="https://cdn.jsdelivr.net/npm/motion@13.4.6/dist/motion.js" defer></script>
 <script src="/js/motion.js" defer></script>
 </body>

@@ -1,0 +1,92 @@
+/* 전체 목차 서랍 스타일 (js/site-drawer.js). 홈 #navbar와 서브페이지 .site-header 공통, 색은 각 페이지 토큰을 따른다 */
+
+/* 서브페이지 헤더의 「전체 목차」 버튼: 테마 버튼과 같은 알약 모양 */
+.site-header .nav-drawer-btn {
+  margin-left: 1rem;
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s ease-out, border-color 0.15s ease-out;
+}
+.site-header .nav-drawer-btn:hover { color: var(--ink); border-color: var(--muted); }
+.site-header .nav-drawer-btn + #theme-toggle,
+.site-header .nav-drawer-btn + #theme-btn,
+.site-header .nav-drawer-btn + .theme-btn { margin-left: 8px !important; }
+
+/* 서랍: 헤더 바로 아래에 겹쳐 펼친다. 버튼 쪽(위)에서 내려오고, 닫을 때 같은 길로 올라간다 */
+#navbar .tm,
+.site-header .tm {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.2s ease-out, transform 0.2s ease-out, visibility 0s linear 0.2s;
+}
+#navbar.open .tm,
+.site-header.open .tm {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  #navbar .tm, .site-header .tm { transform: none; }
+}
+
+.tm-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 16px max(20px, env(safe-area-inset-left)) 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.tm-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+}
+.tm-k {
+  min-width: 124px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.tm-row a {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  color: var(--text);
+  padding: 3px 0;
+  border-bottom: 1px solid transparent;
+  text-decoration: none;
+  transition: color 0.15s ease-out, border-color 0.15s ease-out;
+}
+.tm-row a:hover,
+.tm-row a[aria-current="page"] {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .site-header .nav-drawer-btn { margin-left: auto; min-height: 40px; padding: 0 14px; }
+  .tm-inner { max-height: calc(100dvh - 140px); overflow-y: auto; }
+  .tm-row a { padding: 8px 0; }
+}
+@media (max-width: 600px) {
+  .tm-k { flex-basis: 100%; margin-top: 6px; }
+}

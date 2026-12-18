@@ -39,6 +39,7 @@ def head(title, desc, url, og_type):
 <link rel="stylesheet" href="/css/theme.css">
 <link rel="stylesheet" href="/css/practice.css">
 <link rel="stylesheet" href="/css/motion.css">
+<link rel="stylesheet" href="/css/site-drawer.css">
 </head>
 <body>
 <header class="site-header">
@@ -83,6 +84,7 @@ function toggleTheme(){
 """ + extra_js + """</script>
 <script src="https://cdn.jsdelivr.net/npm/motion@13.4.6/dist/motion.js" defer></script>
 <script src="/js/motion.js" defer></script>
+<script src="/js/site-drawer.js" defer></script>
 </body>
 </html>
 """
