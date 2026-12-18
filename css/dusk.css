@@ -26,11 +26,11 @@
 .dusk-inner{position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:1.55rem 2.5rem 1.35rem;}
 .dusk-kicker{
   display:flex;align-items:center;gap:0.7rem;
-  font-size:10px;letter-spacing:0.22em;text-transform:uppercase;
+  font-size:0.625rem;letter-spacing:0.22em;text-transform:uppercase;
   color:var(--dusk-mute);margin-bottom:1rem;
 }
 .dusk-kicker::before{content:'';width:18px;height:1px;background:var(--dusk-amber);}
-#dusk-updated{margin-left:auto;letter-spacing:0.08em;font-size:9px;opacity:0.7;}
+#dusk-updated{margin-left:auto;letter-spacing:0.08em;font-size:0.5625rem;opacity:0.7;}
 .dusk-main{
   display:grid;
   grid-template-columns:minmax(0,1.15fr) minmax(220px,0.7fr);
@@ -40,7 +40,7 @@
 .dusk-times{display:flex;align-items:flex-end;gap:1.4rem;}
 .dusk-time{display:flex;flex-direction:column;gap:0.28rem;min-width:0;}
 .dusk-time-label{
-  font-size:10px;letter-spacing:0.16em;text-transform:uppercase;
+  font-size:0.625rem;letter-spacing:0.16em;text-transform:uppercase;
   color:rgba(246,230,207,0.58);
 }
 .dusk-time-val{
@@ -80,9 +80,9 @@
 .dusk-score-unit{font-size:0.95rem;letter-spacing:0.08em;color:rgba(246,230,207,0.5);margin-left:0.15rem;}
 .dusk-score-meta{margin-top:0.45rem;display:flex;justify-content:flex-end;align-items:baseline;gap:0.55rem;}
 .dusk-grade{
-  font-size:13px;letter-spacing:0.08em;color:#ffb065;font-weight:500;
+  font-size:0.8125rem;letter-spacing:0.08em;color:#ffb065;font-weight:500;
 }
-.dusk-score-label{font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--dusk-mute);}
+.dusk-score-label{font-size:0.625rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--dusk-mute);}
 .dusk-note{
   margin:1.05rem 0 0;
   font-family:'Gowun Batang','Noto Serif KR',serif;
@@ -98,9 +98,9 @@
   background:rgba(20,8,4,0.28);
   border:1px solid rgba(255,176,96,0.16);
 }
-.dusk-fact-k{display:block;font-size:9.5px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(246,230,207,0.5);margin-bottom:0.28rem;}
+.dusk-fact-k{display:block;font-size:0.59375rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(246,230,207,0.5);margin-bottom:0.28rem;}
 .dusk-fact-v{font-family:'Gowun Batang',serif;font-size:1.12rem;color:#fff1dc;}
-.dusk-fact-s{display:block;margin-top:0.12rem;font-size:10px;color:rgba(246,230,207,0.48);}
+.dusk-fact-s{display:block;margin-top:0.12rem;font-size:0.625rem;color:rgba(246,230,207,0.48);}
 .dusk-week{display:flex;gap:0.45rem;margin-top:1.15rem;align-items:flex-end;}
 .dusk-wday{
   flex:1;display:flex;flex-direction:column;align-items:center;gap:0.35rem;
@@ -120,10 +120,10 @@
 #dusk-strip.is-in .dusk-bar>i{transform:scaleY(1);}
 .dusk-wday.is-today .dusk-bar{border-color:rgba(255,176,96,0.45);}
 .dusk-wday.is-today .dusk-bar>i{box-shadow:0 0 12px rgba(255,140,60,0.35);}
-.dusk-wd{font-size:10px;color:rgba(246,230,207,0.5);}
+.dusk-wd{font-size:0.625rem;color:rgba(246,230,207,0.5);}
 .dusk-wday.is-today .dusk-wd{color:#ffc27a;}
-.dusk-ws{font-size:11px;color:#f6e6cf;font-variant-numeric:tabular-nums;}
-.dusk-err{font-size:13px;color:var(--dusk-mute);padding:0.4rem 0;}
+.dusk-ws{font-size:0.6875rem;color:#f6e6cf;font-variant-numeric:tabular-nums;}
+.dusk-err{font-size:0.8125rem;color:var(--dusk-mute);padding:0.4rem 0;}
 .dusk-moon{
   display:flex;align-items:center;gap:1.3rem;
   margin-top:1.15rem;padding:1rem 1.1rem;
@@ -142,8 +142,8 @@
 .dusk-moon-body{flex:1;min-width:0;}
 .dusk-moon-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:0.3rem 0.8rem;}
 .dusk-moon-name{font-family:'Gowun Batang','Noto Serif KR',serif;font-size:1.12rem;color:#eef1ff;}
-.dusk-moon-meta{font-size:11px;color:rgba(220,226,255,0.6);font-variant-numeric:tabular-nums;}
-.dusk-moon-desc{margin:0.35rem 0 0.7rem;font-size:13.5px;line-height:1.65;color:rgba(240,240,255,0.78);}
+.dusk-moon-meta{font-size:0.6875rem;color:rgba(220,226,255,0.6);font-variant-numeric:tabular-nums;}
+.dusk-moon-desc{margin:0.35rem 0 0.7rem;font-size:0.84375rem;line-height:1.65;color:rgba(240,240,255,0.78);}
 .dusk-moon-pos{display:grid;grid-template-columns:repeat(2,1fr);gap:0.6rem;}
 .dusk-moon-pos .dusk-fact{background:rgba(10,12,30,0.35);border-color:rgba(190,205,255,0.14);}
 /* 패널이 보일 때 사실 카드·달이 차례로 올라온다 */

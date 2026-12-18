@@ -17,3 +17,4 @@
 - 연결 범위: .site-header가 있는 최상위 39개, 홈, 그리고 build_guides.py·build_practice.py(바이브는 practice의 head·foot을 공유) 템플릿으로 생성되는 57개. 새 페이지를 .site-header로 만들면 `<link rel="stylesheet" href="/css/site-drawer.css">`와 `<script src="/js/site-drawer.js" defer></script>`를 같이 넣는다.
 - 여닫는 효과: CSS 전환(투명도 0.2초 + 위에서 6px 내려옴, easeOut). 도중에 다시 누르면 현재 값에서 되돌아간다. 동작 줄이기 설정에서는 투명도만 바뀐다. 닫힌 상태는 visibility:hidden이라 탭 이동에서 빠진다.
 - 헤더 아래 선: css/motion.css의 스크롤 연동 애니메이션(animation-timeline: scroll(root))으로 0~24px 구간에서 나타난다. 지원하지 않는 브라우저는 @supports로 걸러 기존처럼 항상 보인다. 대비 높이기 설정의 !important 테두리가 우선한다.
+- 글자 크기 rem: home.css 49곳, dusk.css 12곳, jc-picker.css 11곳, site-drawer.css 3곳의 font-size px를 /16 정확값 rem으로 바꿨다. 브라우저 기본(16px)에서 홈 481개 요소의 계산 크기가 전과 완전히 같고, 기본 글자 20px에서는 모두 1.25배가 되는 것을 확인했다. 처음엔 소수 넷째 자리 반올림으로 0.0008px 차이가 나서 여섯째 자리까지 쓰도록 다시 했다.
