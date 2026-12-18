@@ -1,5 +1,16 @@
 /* 전체 목차 서랍 스타일 (js/site-drawer.js). 홈 #navbar와 서브페이지 .site-header 공통, 색은 각 페이지 토큰을 따른다 */
 
+/* 서브페이지 헤더 배치: 메뉴는 홈처럼 오른쪽(버튼 바로 앞), 데스크톱에서 폭 1120px·높이 54px.
+   theme.css를 쓰지 않는 페이지도 이 파일은 쓰므로 여기에 둔다. 페이지 자체 <style>이 여백·높이를 다시 정해 !important로 고정한다 */
+.site-header .nav-links { margin-left: auto; }
+@media (min-width: 901px) {
+  .site-header {
+    height: 54px !important;
+    padding-left: max(2rem, calc((100% - 1120px) / 2 + 20px)) !important;
+    padding-right: max(2rem, calc((100% - 1120px) / 2 + 20px)) !important;
+  }
+}
+
 /* 서브페이지 헤더의 「전체 목차」 버튼: 테마 버튼과 같은 알약 모양 */
 .site-header .nav-drawer-btn {
   margin-left: 1rem;
@@ -83,6 +94,8 @@
 }
 
 @media (max-width: 900px) {
+  /* 좁은 화면에서는 헤더 메뉴 대신 「전체 목차」로 이동한다 (theme.css를 쓰는 페이지와 같게) */
+  .site-header .nav-links { display: none !important; }
   .site-header .nav-drawer-btn { margin-left: auto; min-height: 40px; padding: 0 14px; }
   .tm-inner { max-height: calc(100dvh - 140px); overflow-y: auto; }
   .tm-row a { padding: 8px 0; }

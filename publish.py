@@ -691,6 +691,7 @@ footer{{border-top:1px solid var(--border);padding:2rem;text-align:center;font-s
 @media(max-width:768px){{#mqb{{display:flex;}} body{{padding-bottom:4rem;}}}}
 </style>
 <link rel="stylesheet" href="/css/motion.css">
+<link rel="stylesheet" href="/css/site-drawer.css">
 </head>
 <body>
 <header class="site-header">
@@ -757,6 +758,7 @@ function toggleAcc(hdr){{
 </script>
 <script src="https://cdn.jsdelivr.net/npm/motion@13.4.6/dist/motion.js" defer></script>
 <script src="/js/motion.js" defer></script>
+<script src="/js/site-drawer.js" defer></script>
 </body>
 </html>"""
 
