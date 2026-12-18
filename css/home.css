@@ -1150,3 +1150,12 @@ body.jm-open { overflow: hidden; }
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ── 「투명도 줄이기」「대비 높이기」 설정: 반투명 헤더·하단 메뉴를 불투명하게, 테두리·글자는 진하게 ── */
+@media (prefers-reduced-transparency: reduce) {
+  #navbar, #mqb, .nav-primary.glass-fallback { background: var(--bg) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+}
+@media (prefers-contrast: more) {
+  #navbar, #mqb, .nav-primary.glass-fallback { background: var(--bg) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; border-color: var(--muted) !important; }
+  .nav-primary a, #mqb a, .nav-drawer-btn, #theme-btn { color: var(--ink) !important; }
+}

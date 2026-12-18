@@ -358,3 +358,12 @@ footer { border-top: 1px solid var(--border); color: var(--muted); }
   .hero-label, .hero-meta, .section-label, .col-date, .col-tag, .col-more, .page-link-desc, .cat-sub, .topic-tag, .place-tag, .thesis-badge, .finding-unit, .finding-desc, .method-label, .doc-count, .doc-budget, .photo-doc-tag, .related-label, .tl-date, .hstat-sub, .stat-unit, .place-en, .note-sig, .wiki-link, .idx-date, footer, #theme-toggle, #theme-btn { font-size: 12px !important; }  /* 페이지 안 <style>이 theme.css보다 뒤에 와서 !important 필요 */
   .pr-tab, .related-link { min-height: 40px; display: inline-flex; align-items: center; }
 }
+
+/* ── 「투명도 줄이기」「대비 높이기」 설정: 반투명 헤더·하단 메뉴를 불투명하게, 테두리·글자는 진하게 ── */
+@media (prefers-reduced-transparency: reduce) {
+  .site-header, #navbar, #mqb { background: var(--bg) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+}
+@media (prefers-contrast: more) {
+  .site-header, #navbar, #mqb { background: var(--bg) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; border-color: var(--muted) !important; }
+  .nav-links a, #mqb a { color: var(--ink) !important; }
+}

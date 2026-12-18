@@ -4,7 +4,8 @@
   if (!nav) return;
 
   var gl2 = document.createElement('canvas').getContext('webgl2');
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 동작 줄이기·투명도 줄이기·대비 높이기 중 하나라도 켜져 있으면 유리 효과를 쓰지 않는다
+  var reduce = matchMedia('(prefers-reduced-motion: reduce), (prefers-reduced-transparency: reduce), (prefers-contrast: more)').matches;
   var shown = getComputedStyle(nav).display !== 'none'; // 920px 이하에선 메뉴가 숨으므로 무거운 캡처를 하지 않는다
   if (!gl2 || reduce || !shown) { nav.classList.add('glass-fallback'); return; }
 
