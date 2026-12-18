@@ -7,6 +7,7 @@
   font-size: 12px; font-family: var(--font-body); cursor: pointer;
   letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.15s, background-color 0.15s, border-color 0.15s, box-shadow 0.15s, opacity 0.15s, transform 0.15s, filter 0.15s;
 }
+.cat-btn b { margin-right: 0.45em; }
 .cat-btn:hover { border-color: var(--accent); color: var(--accent); box-shadow: var(--glow-cyan); }
 .cat-btn.active { background: var(--accent2); border-color: var(--accent2); color: #fff; box-shadow: var(--glow-pink); }
 .detail-wrap { display: none; }
@@ -46,6 +47,8 @@
 .idx-tags { margin-left: auto; display: flex; gap: 0.3rem; flex-shrink: 0; }
 .idx-tag { font-size: 10px; color: var(--muted); border: 1px solid var(--border); padding: 1px 7px; }
 .idx-row.col-hidden { display: none; }
+/* SIDE A·B 구분 제목은 옛 카세트 두 칸 배치용. 지금은 날짜순 한 줄 목록이고 필터 버튼이 같은 구분을 보여 주므로 숨긴다 */
+.idx-side { display: none; }
 .col-list { max-width: 1100px; margin: 0 auto; padding: 3rem 2rem 4rem; display: flex; flex-direction: column; gap: 0; }
 .col-item {
   display: grid; grid-template-columns: 1fr 1fr;
