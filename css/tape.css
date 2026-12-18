@@ -87,7 +87,7 @@
   backdrop-filter: blur(8px);
   color: var(--ink, #f0f6fc);
   font-family: var(--font-sans, sans-serif);
-  transition: all .25s ease;
+  transition: border-color .25s ease, box-shadow .25s ease, background-color .25s ease;
   user-select: none;
 }
 #lounge-bgm:hover {
@@ -157,7 +157,7 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all .15s;
+  transition: color .15s, background-color .15s, transform .15s;
   padding: 0;
 }
 .bgm-btn:hover {
