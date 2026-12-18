@@ -142,6 +142,35 @@ a {
 }
 .nav-primary a:hover { color: var(--ink); }
 
+/* 주 메뉴 유리 패널 (js/nav-glass.js). 유리가 안 되면 .glass-fallback 반투명 배경 */
+.nav-glass {
+  position: relative;
+  isolation: isolate;
+  margin-left: auto;
+  padding: 3px 18px;
+}
+.nav-glass canvas { box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18) !important; }
+/* 유리와 글자 사이의 반투명 막. 70%일 때 스크롤 전 구간 최저 대비 6.1:1(다크)·7.0:1(라이트) */
+.nav-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  pointer-events: none;
+}
+.nav-glass .nav-primary a { color: var(--text); }
+.nav-glass .nav-primary a:hover { color: var(--ink); }
+.nav-primary.glass-fallback {
+  padding: 3px 18px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  border: 1px solid var(--hair);
+}
+.nav-primary.glass-fallback a { color: var(--text); }
+.nav-primary.glass-fallback a:hover { color: var(--ink); }
+
 .nav-actions {
   display: flex;
   align-items: center;
