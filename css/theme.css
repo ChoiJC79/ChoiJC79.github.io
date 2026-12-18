@@ -41,9 +41,9 @@ html[data-theme="light"] {
   --border: #d8c9a8;
   --text: #2b2420;
   --ink: #1b1612;
-  --muted: #7a6a56;
-  --accent: #c4571f;
-  --accent2: #9a6a12;
+  --muted: #716250;
+  --accent: #a74a1a;
+  --accent2: #885d10;
   --accent3: #2f5d8a;
   --amber: #b06a12;
   --green: #4f7a2a;
@@ -103,6 +103,11 @@ h1, h2, h3, .cat-title, .col-title, .hero-name, .page-header-title, .page-intro 
 }
 #theme-toggle:hover, #theme-btn:hover, .theme-btn:hover { color: var(--ink); border-color: var(--muted) !important; box-shadow: none; }
 #navbar #theme-btn { margin-left: 1.25rem; }
+/* 메뉴는 홈처럼 오른쪽, 버튼 바로 앞에 둔다. 폭(1120px)과 높이(54px)도 홈 헤더와 같게 */
+.site-header .nav-links { margin-left: auto; }
+@media (min-width: 901px) {
+  .site-header { height: 54px; padding-left: max(2rem, calc((100% - 1120px) / 2 + 20px)); padding-right: max(2rem, calc((100% - 1120px) / 2 + 20px)); }
+}
 
 /* ── 서브페이지 머리 ── */
 .page-header { border-bottom: none; padding: 4.5rem 1.5rem 2rem; }

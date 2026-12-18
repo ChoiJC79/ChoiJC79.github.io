@@ -48,7 +48,7 @@ def head(title, desc, url, og_type):
     <a href="/about.html">소개</a>
     <a href="/research.html">연구</a>
     <a href="/column.html">칼럼</a>
-    <a href="/guides.html">가이드</a>
+    <a href="/guides.html">AI 가이드</a>
     <a href="/memo.html">정리노트</a>
   </nav>
   <button id="theme-toggle" onclick="toggleTheme()">&#9728; 라이트</button>

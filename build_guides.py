@@ -246,7 +246,7 @@ def page_shell(title, desc, url, body_html, extra_nav=""):
     <a href="/column.html">칼럼</a>
     <a href="/council.html">시의회</a>
     <a href="/jisikinside.html">지식</a>
-    <a href="/guides.html"{cur_attr}>가이드</a>
+    <a href="/guides.html"{cur_attr}>AI 가이드</a>
     <a href="/memo.html">정리노트</a>
   </nav>
   <button id="theme-toggle" onclick="toggleTheme()">&#9728; 라이트</button>

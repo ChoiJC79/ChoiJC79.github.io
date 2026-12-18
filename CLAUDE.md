@@ -149,7 +149,7 @@ GitHub Pages 기반 개인 사이트 (`choijc79.github.io`) 관리 및 콘텐츠
 밤의 방(다크): --bg:#231c17  --surface:#2f2620  --border:#4a3d32
               --text:#efe4cf  --muted:#b3a28a  --accent:#f2a33a  --accent2:#f2cc4d  --accent3:#e2603f
 낮의 방(라이트): --bg:#f4ecd8  --surface:#fbf6ea  --border:#d8c9a8
-              --text:#2b2420  --muted:#7a6a56  --accent:#c4571f  --accent2:#9a6a12  --accent3:#2f5d8a
+              --text:#2b2420  --muted:#716250  --accent:#a74a1a  --accent2:#885d10  --accent3:#2f5d8a
 ```
 
 폰트: Noto Serif KR (제목) + Noto Sans KR (본문, weight:300)

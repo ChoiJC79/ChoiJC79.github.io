@@ -10,3 +10,6 @@
 - 버튼 모양: 서브페이지·유리 메뉴·모바일 하단 메뉴가 모두 알약 모양이라 홈 버튼도 알약 모양으로 맞춘다.
 - 전체 목차: 목록을 홈 HTML과 서브페이지에 따로 두면 어긋나므로 `js/site-drawer.js` 한 곳에 두고 홈도 같은 스크립트를 쓴다.
 - 설정 확인 방법: 이 Playwright 판은 emulateMedia의 features를 무시하므로 CDP Emulation.setEmulatedMedia로 투명도·대비·동작 줄이기를 흉내 냈다. 헤더 불투명·테두리 진하게·유리 메뉴 대체 배경을 홈과 column.html에서 확인했다.
+- 헤더 색: theme.css 라이트 값이 보조 글자 4.43:1, 강조색 3.77:1로 기준 미달이었다. 다크는 theme.css 값 그대로, 라이트는 같은 색상에서 밝기만 낮춘 muted #716250·accent #a74a1a·accent2 #885d10(모두 4.6:1 이상)으로 두 파일과 CLAUDE.md를 맞췄다. 홈 전용 토큰(hair·rule·paper·accent2 초록)과 맛집 뽑기 위젯 안의 지역 값은 그대로 둔다.
+- 메뉴 이름: 헤더(nav-links)만 「AI 가이드」로 바꿨다. 모바일 하단 메뉴는 다섯 칸이 좁아 「가이드」로 둔다. guides·practice·vibe는 build_guides.py·build_practice.py를 고쳐 다시 생성했다(바꾸기 전 재생성 결과가 기존과 같음을 먼저 확인).
+- 헤더 배치: 서브페이지도 메뉴를 오른쪽에, 데스크톱에서 폭 1120px·높이 54px로 홈과 같게 했다.
