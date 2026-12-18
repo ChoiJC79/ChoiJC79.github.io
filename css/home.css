@@ -322,6 +322,16 @@ a {
   background: radial-gradient(closest-side, rgba(255, 214, 150, 0.3), rgba(255, 214, 150, 0));
   transition: opacity 0.3s ease-out;
 }
+/* 조감도 물건이 작아도 누르는 범위는 44px 이상 (보이는 강조 범위는 그대로) */
+.spot::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  transform: translate(-50%, -50%);
+}
 .spot .tab {
   position: absolute;
   left: 50%;
@@ -1059,6 +1069,9 @@ body.jm-open { overflow: hidden; }
 
 @media (max-width: 920px) {
   .nav-primary { display: none; }
+  /* 손가락 터치 영역 44px */
+  .nav-drawer-btn, #theme-btn { min-height: 44px; padding-left: 14px; padding-right: 14px; }
+  .tape-deck button { height: 44px; min-width: 44px; }
   .nav-actions { margin-left: auto; }
   .studio-strip {
     grid-template-columns: 1fr;
