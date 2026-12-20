@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f7f3ec">
 <meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg">
+<link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-192.png">
 <title>나의 자서전을 써보자</title>
 <style>
 :root{--bg:#f7f3ec;--card:#fffdf9;--ink:#3b352f;--sub:#6b6258;--line:#ddd3c5;--main:#5a7d6c;--rec:#c0614a}
@@ -449,7 +449,7 @@ function home(){
   const[c,q]=S.pos,ch=chs()[c],qq=ch&&ch.qs[q],a=qq&&S.ans[qid(c,q)];
   const qt=qq?parseQ(qq[0]).text:'';
   const resume=n&&qq?`<div class=card><div class=small>지난번에 여기까지 하셨어요</div><div class=mid>${chLabel(c)} ${esc(ch.t)} · ${q+1}번 질문</div><div class=quote>「${esc(qt.slice(0,40))}${qt.length>40?'…':''}」</div>${a&&a.st==='part'?`<div class=small>말씀하시던 중 멈춤 · ${fmtDur(sumDur(a))} 저장됨</div>`:''}</div>`:'';
-  html(`<h1>${TITLE}</h1><div class=small>${esc(S.name||'')}</div>
+  html(`<h1>${TITLE}</h1><div class=small>${esc(S.name||'')}</div>${instBtn()}
   <div><div class=lbl><b>전체</b><span>${n} / ${tot} (${pct}%)</span></div><div class=bar><i style="width:${pct}%"></i></div>
   <div class=lbl><b>오늘</b><span>${'●'.repeat(Math.min(td,3))}${'○'.repeat(Math.max(0,3-td))} ${td}개 했어요</span></div></div>
   ${resume}<div class=spacer></div>
@@ -889,8 +889,24 @@ function who(){
   <input id=nm value="${esc(S.name||'')}" placeholder="이름" style="font-size:34px;padding:14px;border:2px solid var(--line);border-radius:14px">
   <div>태어난 해 (예: 1957)</div>
   <input id=by value="${S.born||''}" inputmode=numeric maxlength=4 placeholder="모르면 비워 두세요" style="font-size:34px;padding:14px;border:2px solid var(--line);border-radius:14px">
-  <button class=big data-a=saveWho>시작하기</button><div id=wm class=small></div>`);
+  <button class=big data-a=saveWho>시작하기</button><div id=wm class=small></div>${instBtn()}`);
 }
+// 바탕화면(홈 화면)에 설치: 크롬은 설치 창을 바로 띄우고, 안 되는 브라우저는 방법을 보여 줌
+let instEv=null;
+const installed=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const instBtn=()=>installed()?'':'<button data-a=install>📲 바탕화면에 설치하기</button>';
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e});
+addEventListener('appinstalled',()=>{instEv=null;const b=$('[data-a=install]');if(b)b.outerHTML='<div class=small>✔ 바탕화면에 설치했어요. 다음부터는 「나의 자서전」 아이콘을 누르세요.</div>'});
+A.install=async()=>{
+  if(instEv){const ev=instEv;instEv=null;ev.prompt();try{await ev.userChoice}catch(e){}return}
+  const back=S.name?'home':'who';
+  html(`<h1>📲 바탕화면에 설치하기</h1><div class=q style="font-weight:600">아래 순서대로 눌러 주세요.</div>
+  <div class=card><b>갤럭시 · 크롬</b><br>오른쪽 위 <b>⋮</b> → <b>홈 화면에 추가</b> (또는 <b>앱 설치</b>) → <b>설치</b></div>
+  <div class=card><b>갤럭시 · 삼성 인터넷</b><br>아래쪽 <b>≡</b> → <b>현재 페이지 추가</b> → <b>홈 화면</b></div>
+  <div class=card><b>아이폰 · 사파리</b><br>아래쪽 <b>공유(□↑)</b> → <b>홈 화면에 추가</b> → <b>추가</b></div>
+  <div class=small>설치하면 바탕화면에 「나의 자서전」 아이콘이 생겨요. 다음부터는 그 아이콘을 누르시면 됩니다.</div><div class=spacer></div>
+  <button class=big data-a=${back}>돌아가기</button>`);
+};
 A.who=who;
 A.saveWho=()=>{
   const n=$('#nm').value.trim(),b=$('#by').value.trim();
