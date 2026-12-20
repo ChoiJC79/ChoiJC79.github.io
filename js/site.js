@@ -147,3 +147,48 @@ function toggleTheme(){var h=document.documentElement;var n=h.getAttribute('data
     document.querySelectorAll('.jmodal:not([hidden])').forEach(close);
   });
 })();
+
+/* 홈 목차 검색: A면·B면·보관함 목록을 거르고, 숨은 페이지 색인(c-side.html)에서도 찾아 보여 줌 */
+(function(){
+  var q = document.getElementById('dir-q'), dir = document.getElementById('directory');
+  if (!q || !dir) return;
+  var more = document.getElementById('dir-more'), none = document.getElementById('dir-none'), shelf = dir.querySelector('.family-shelf');
+  var items = [].slice.call(dir.querySelectorAll('.dir-list li, .shelf-links:not(#dir-more) a'));
+  var extra = null, shelfWasOpen = shelf && shelf.open;
+  function norm(s){ return (s || '').toLowerCase().replace(/\s+/g, ''); }
+  function loadExtra(){
+    if (extra || !window.fetch) return;
+    extra = [];
+    var have = {}; items.forEach(function(el){ var a = el.tagName === 'A' ? el : el.querySelector('a'); if (a) have[a.getAttribute('href')] = 1; });
+    fetch('/c-side.html').then(function(r){ return r.text(); }).then(function(t){
+      var d = new DOMParser().parseFromString(t, 'text/html');
+      var sec = '';
+      [].forEach.call(d.querySelectorAll('h2, a[href]'), function(a){
+        if (a.tagName === 'H2') { sec = a.textContent; return; }
+        var h = a.getAttribute('href'), name = a.textContent.trim();
+        if (!h || h === '/' || have[h] || !name) return; have[h] = 1;
+        extra.push({ href: h, name: name, key: norm(sec + name + h) });
+      });
+      run();
+    }).catch(function(){});
+  }
+  function run(){
+    var k = norm(q.value), hits = 0;
+    items.forEach(function(el){ var ok = !k || norm(el.textContent).indexOf(k) >= 0; el.hidden = !ok; if (ok && k) hits++; });
+    [].forEach.call(dir.querySelectorAll('.dir-col'), function(col){ col.hidden = !!k && !col.querySelector('.dir-list li:not([hidden])'); });
+    if (shelf) {
+      var shelfHit = !!shelf.querySelector('.shelf-links a:not([hidden])');
+      shelf.hidden = !!k && !shelfHit; shelf.open = k ? shelfHit : shelfWasOpen;
+    }
+    more.textContent = '';
+    if (k && extra) extra.forEach(function(o){
+      if (o.key.indexOf(k) < 0) return;
+      var a = document.createElement('a'); a.href = o.href; a.textContent = o.name; more.appendChild(a); hits++;
+    });
+    more.hidden = !more.firstChild;
+    none.hidden = !k || hits > 0 || !extra;
+  }
+  q.addEventListener('focus', loadExtra);
+  q.addEventListener('input', function(){ loadExtra(); run(); });
+  q.addEventListener('keydown', function(e){ if (e.key === 'Escape') { q.value = ''; run(); } });
+})();
