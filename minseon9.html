@@ -71,8 +71,6 @@ footer{margin-top:48px;font-size:13px;color:var(--muted)}
 <div class="wrap">
   <div class="top"><a href="/">← 홈</a> · 최승환 · 읽은 것</div>
   <h1>민선9기 시정 노트 — 이상천 시장의 글로 읽는 제천</h1>
-  <p class="lead">이상천 제천시장이 페이스북에 직접 올린 글을 처음부터 다시 읽고 정리했다. 예비후보 시절의 공약, 당선과 인수위, 2026년 7월 1일 취임 이후의 시정을 한 흐름으로 묶었다.</p>
-
   <div style="margin:16px 0;padding:12px 16px;background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
     <div>
       <b style="color:var(--text);font-size:14.5px;">민선9기 제천시장 공약백서 (56건 전수 및 8대 분야)</b>
@@ -83,8 +81,6 @@ footer{margin-top:48px;font-size:13px;color:var(--muted)}
       <a href="/jecheon_9th_policy_whitepaper.html" style="font-size:13px;font-weight:600;padding:6px 14px;border-radius:20px;background:var(--accent);color:#1b140e;text-decoration:none;">공약백서 전문 보기 →</a>
     </div>
   </div>
-  <p class="note" id="range"></p>
-  <div class="stats" id="stats"></div>
 
   <h2>글에서 읽히는 다섯 가지 흐름</h2>
   <div class="insight">
@@ -119,14 +115,7 @@ const TIMELINE = [["2026-06-17", "인수위 출범", "좋은 사업은 잇고, �
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const dot = d => d.replaceAll("-", ".");
 const ST = {go:"추진 중", part:"일부", none:"언급 없음"};
-const kinds = ["시정","선거","소통"];
-document.getElementById("range").textContent = `${dot(P[P.length-1].d)} ~ ${dot(P[0].d)} 게시글 ${P.length}편`;
-document.getElementById("stats").innerHTML = [
-  [P.length + "편", "읽은 글"],
-  ...kinds.map(k => [P.filter(p => p.k === k).length + "편", k + " 관련"]),
-  [PLEDGES.filter(r => r[3] !== "none").length + "/" + PLEDGES.length, "취임 뒤 언급된 공약 분야"]
-].map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
-document.getElementById("pledges").innerHTML = PLEDGES.map(r =>
+const kinds = ["시정","선거","소통"];document.getElementById("pledges").innerHTML = PLEDGES.map(r =>
   `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td><span class="st ${r[3]}">${ST[r[3]]}</span></td></tr>`).join("");
 document.getElementById("timeline").innerHTML = TIMELINE.map(r =>
   `<li><div class="d">${dot(r[0])}</div><b>${esc(r[1])}</b><div>${esc(r[2])}</div></li>`).join("");

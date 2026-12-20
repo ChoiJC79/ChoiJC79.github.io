@@ -166,7 +166,6 @@ def build_list(d, order):
 <section class="hero">
   <div class="hero-label">Vibe Coding Course</div>
   <h1>「만들어줘」 다음 단계,<br>바이브 코딩 단계별 과정</h1>
-  <p>{e(desc)}</p>
   <div class="hero-meta">지금 <b class="vb-total">0</b>/{len(order)} 통과 · <span class="vb-rank">Lv.2</span> · 진행 기록은 이 브라우저에만 저장됩니다</div>
 </section>
 <main class="pr-wrap vb-home">

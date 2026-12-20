@@ -300,8 +300,6 @@ def make_list_page(guides):
     body = f"""
 <section class="hero">
   <h1>직접 써 보고 정리한 AI 도구와 실무 가이드</h1>
-  <p>매주 오픈소스 트렌드에서 실무에 쓸 만한 도구를 골라 설치부터 한계까지 직접 검증해 기록합니다.</p>
-  <div class="hero-meta">최근 업데이트 · {hl.escape(last)} · 전체 {len(items)}편</div>
 </section>
 <section class="col-list">
 {''.join(cards)}
