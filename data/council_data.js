@@ -1,11 +1,11 @@
 // 제10대 제천시의회(2026년 7월 이후) 의정활동 심층 분석 및 유기적 도식화 데이터베이스
 window.COUNCIL_DATA = {
   "meta": {
-    "updatedAt": "2026-12-20 19:30 KST",
-    "period": "2026. 07. 07. ~ 2026. 12. 20. (제10대 제천시의회 전반기 전 기간)",
-    "totalVideos": 116,
+    "updatedAt": "2026-12-21 19:30 KST",
+    "period": "2026. 07. 07. ~ 2026. 12. 21. (제10대 제천시의회 전반기 전 기간)",
+    "totalVideos": 117,
     "totalStreams": 63,
-    "totalClips": 53,
+    "totalClips": 54,
     "totalMembers": 14,
     "upcomingSession": {
       "name": "제364회 제천시의회 제2차 정례회 진행 중",
@@ -3237,6 +3237,15 @@ window.COUNCIL_DATA = {
     }
   ],
   "videos": [
+    {
+      "id": "lh1-yG906E4",
+      "title": "12.21 제천화재참사 9주기 추모식(2026. 12. 21.)",
+      "session": "기타 의정활동·간담회",
+      "type": "의정영상",
+      "date": "2026-12-21",
+      "transcriptLines": 46,
+      "excerpt": ""
+    },
     {
       "id": "xkmM9riVmEQ",
       "title": "제364회 제천시의회 제2차 정례회  제3차 본회의(2026. 12.  18.)",
