@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<!-- 그동안 써 온 AI 도구·AGY·클로드 데스크탑 환경과 완성작·미완성 실험을 한곳에 정리한 AI 기록 아카이브 페이지 -->
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#231c17">
+<title>나의 AI 기록 | 최승환</title>
+<meta name="description" content="클로드 코드·오르카, AGY(Antigravity), 클로드 데스크탑, Aside 등 그동안 써 온 AI 환경과 완성해 운영 중인 시스템 17건, 하다가 멈춘 실험 노트 12건을 한곳에 정리한 기록.">
+<meta property="og:title" content="나의 AI 기록 — 써 온 도구, 끝낸 일, 멈춘 실험 | 최승환">
+<meta property="og:description" content="AGY·클로드 데스크탑·클로드 코드 역할 분담부터 완성 운영작 17건, 하다가 멈춘 미완성 실험 12건의 중단 이유와 재개 단서까지 정리한 작업 대장.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://choijc79.github.io/ai-archive.html">
+<meta property="og:site_name" content="최승환 · Jecheon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+KR:wght@600;700&display=swap">
+<link rel="stylesheet" href="/css/motion.css">
+<link rel="stylesheet" href="/css/ai-archive.css">
+<link rel="stylesheet" href="/css/site-drawer.css">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('choijc-theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+</head>
+<body class="ar-page">
+<a href="#main-content" class="skip-link">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <a href="/" class="logo">최승환 <small>AI 기록</small></a>
+  <nav class="nav-links" aria-label="주요 메뉴">
+    <a href="/">← 홈</a>
+    <a href="/about.html">소개</a>
+    <a href="/research.html">연구</a>
+    <a href="/column.html">칼럼</a>
+    <a href="/council.html">시의회</a>
+    <a href="/jisikinside.html">지식</a>
+    <a href="/guides.html">AI 가이드</a>
+    <a href="/ai-archive.html" aria-current="page">AI 기록</a>
+  </nav>
+  <button id="theme-toggle" type="button" onclick="toggleTheme()">&#9728; 라이트</button>
+</header>
+
+<main id="main-content" class="ar-main">
+  <div class="ar-intro">
+    <h1>써 온 AI, 끝낸 일, 멈춘 실험</h1>
+    <p class="ar-lead">지방행정 현안과 박사논문, 개인 홈페이지 자동화, 가족을 위한 작은 도구를 만들며 거쳐 온 AI 환경과 작업물을 한 권의 대장으로 묶었습니다. 완성해 매일 돌아가는 시스템뿐 아니라 중간에 부딪혀 멈춘 실험들도 어디까지 만들었고 왜 보류했는지 그대로 적어 두었습니다.</p>
+    <div class="ar-quick">
+      <span class="ar-quick-period">기록 범위 2026.07 – 2026.12 · 총 41건</span>
+      <button type="button" class="ar-jump-btn" data-jump-tab="paused">하다가 멈춘 실험 12건 바로 보기</button>
+      <button type="button" class="ar-jump-btn" data-jump-tab="stack">AGY · 클로드 데스크탑 환경 보기</button>
+    </div>
+  </div>
+
+  <details class="ar-division" open>
+    <summary>
+      <span class="ar-division-title">여러 도구를 겪은 뒤 정착한 네 축의 역할 분담</span>
+      <span class="ar-division-hint">구조 요약</span>
+    </summary>
+    <div class="ar-pillars">
+      <div class="ar-pillar">
+        <div class="ar-pillar-head">
+          <strong>Claude Code + Orca</strong>
+          <span class="ar-pillar-role">구현 · 무인 스케줄러</span>
+        </div>
+        <p>기능 설계·코딩과 여러 작업 폴더 동시 운영을 맡습니다. macOS launchd가 깨우는 정기 파이프라인의 주력 엔진으로 돌아갑니다.</p>
+      </div>
+      <div class="ar-pillar">
+        <div class="ar-pillar-head">
+          <strong>AGY (Google Antigravity)</strong>
+          <span class="ar-pillar-role">독립 교차검수 · 병렬 리서치</span>
+        </div>
+        <p>클로드가 작성한 통계 모델·보안 경계·HWPX 구조·논문 도표 인쇄 가독성을 읽기 전용으로 교차 검증하고, 다과목 병렬 웹 조사와 시의회·TED 배치 추론을 분담합니다.</p>
+      </div>
+      <div class="ar-pillar">
+        <div class="ar-pillar-head">
+          <strong>클로드 데스크탑 + 전용 MCP</strong>
+          <span class="ar-pillar-role">한글 공문서 · 사이트 즉시 발행</span>
+        </div>
+        <p>hwp·hwpforge·kordoc과 공공문서 윤문 스킬로 한글 문서를 다루고, 전용 jc-site MCP로 대화창에서 칼럼·가이드 승인 즉시 배포합니다.</p>
+      </div>
+      <div class="ar-pillar">
+        <div class="ar-pillar-head">
+          <strong>Aside 브라우저 + Voicebox</strong>
+          <span class="ar-pillar-role">로그인 웹 수집 · 내 목소리 합성</span>
+        </div>
+        <p>화면을 빼앗지 않는 로그인 유지형 백그라운드 탭으로 SNS 시정 자료를 수집하고, 로컬 음성 복제로 논문 해설·가족 영상을 맥 안에서 완성합니다.</p>
+      </div>
+    </div>
+  </details>
+
+  <div class="ar-controls">
+    <div class="ar-tabs" id="ar-tabs" role="tablist" aria-label="AI 기록 분류 탭"></div>
+    <div class="ar-filter-bar">
+      <div class="ar-chips" id="ar-chips" role="group" aria-label="세부 분야 거르기"></div>
+      <div class="ar-search-wrap">
+        <input type="search" id="ar-q" placeholder="도구·작업 검색 (예: AGY, HWPX, 대형폐기물, 카톡)" aria-label="AI 기록 검색" autocomplete="off">
+      </div>
+    </div>
+  </div>
+
+  <div id="ar-panel" role="tabpanel" aria-labelledby="tab-done">
+    <div class="ar-panel-head">
+      <p class="ar-panel-desc" id="ar-panel-desc"></p>
+      <span class="ar-result-count" id="ar-result-count"></span>
+    </div>
+    <div class="ar-ledger" id="ar-ledger" role="region" aria-live="polite"></div>
+  </div>
+</main>
+
+<footer class="ar-footer">
+  <span>&copy; 2026 최승환 · 충청북도 제천 · choijc79.github.io</span>
+  <span>관련 페이지 · <a href="/guides.html">AI 오픈소스 가이드</a> · <a href="/practice.html">실무 가이드 20편</a> · <a href="/vibe.html">바이브 코딩 과정</a> · <a href="/worklog.html">전체 커밋 기록</a></span>
+</footer>
+
+<nav id="mqb" aria-label="모바일 하단 메뉴">
+  <a href="/">홈</a>
+  <a href="/research.html">연구</a>
+  <a href="/column.html">칼럼</a>
+  <a href="/guides.html">가이드</a>
+  <a href="/ai-archive.html" aria-current="page">AI 기록</a>
+</nav>
+
+<script>
+(function(){
+  var t = document.documentElement.getAttribute('data-theme') || 'dark';
+  var btn = document.getElementById('theme-toggle');
+  if (btn) btn.textContent = t === 'dark' ? '\u2600 라이트' : '\u263e 다크';
+  var mc = document.querySelector('meta[name="theme-color"]');
+  if (mc) mc.setAttribute('content', t === 'dark' ? '#231c17' : '#f4ecd8');
+})();
+function toggleTheme() {
+  var h = document.documentElement;
+  var next = h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  h.setAttribute('data-theme', next);
+  try { localStorage.setItem('choijc-theme', next); } catch (e) {}
+  var btn = document.getElementById('theme-toggle');
+  if (btn) btn.textContent = next === 'dark' ? '\u2600 라이트' : '\u263e 다크';
+  var mc = document.querySelector('meta[name="theme-color"]');
+  if (mc) mc.setAttribute('content', next === 'dark' ? '#231c17' : '#f4ecd8');
+}
+</script>
+<script src="/js/ai-archive.js"></script>
+<script src="/js/site-drawer.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/motion@13.4.6/dist/motion.js" defer></script>
+<script src="/js/motion.js" defer></script>
+</body>
+</html>

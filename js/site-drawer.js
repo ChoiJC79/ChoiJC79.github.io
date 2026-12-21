@@ -7,7 +7,7 @@
       ['/retire.html', '퇴직이후'], ['/schedule.html', '일정'],
       ['https://integrated-care-national-dashboard.xgfox54.chatgpt.site/', '복지FIND'],
       ['/construction_registration.html', '건설업 등록기준'], ['/%EC%A0%9C%EC%B2%9C%EC%8B%9C_%EB%8B%B4%EB%8B%B9%EB%B6%80%EC%84%9C%EC%B0%BE%EA%B8%B0.html', '담당부서 찾기'],
-      ['https://gonggong-ax-sillok.pages.dev/#/family', '공공AX']]],
+      ['https://gonggong-ax-sillok.pages.dev/#/family', '공공AX'], ['/ai-archive.html', 'AI 기록']]],
     ['B면 · 삶과 도구', [
       ['/local.html', '제천 소개'], ['/tour.html', '바이크·여행'], ['/whisky.html', '위스키'], ['/jisikinside.html', '지식 노트'],
       ['/guides.html', 'AI 가이드'], ['/guestbook.html', '방명록'], ['/career-compass.html', '진로 나침반'],
