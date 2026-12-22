@@ -170,3 +170,6 @@
     if (list) stagger(list);
   });
 })();
+
+// 공통 「뒤로·홈」 버튼: motion.js가 연결된 모든 페이지에 js/page-nav.js를 불러온다 (Motion CDN 실패와 무관)
+(function () { var s = document.createElement("script"); s.src = "/js/page-nav.js"; document.head.appendChild(s); })();

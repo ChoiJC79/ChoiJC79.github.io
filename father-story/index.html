@@ -919,5 +919,6 @@ syncNow().then(pullOther);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&localStorage.abj_ok===PWH)pullOther()});
 if(localStorage.abj_ok===PWH&&(!SEND_ENC||S.encV===SEND_ENC.slice(0,16)))start();else lockGate();
 </script>
+<script src="/js/page-nav.js" defer></script>
 </body>
 </html>

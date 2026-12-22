@@ -112,6 +112,7 @@ GitHub Pages 기반 개인 사이트 (`choijc79.github.io`) 관리 및 콘텐츠
 | `js/jc-picker.js` | index.html 맛집 뽑기 로직 |
 | `js/site-drawer.js`, `css/site-drawer.css` | 「전체 목차」 서랍과 서브페이지 헤더 배치(폭 1120px·높이 54px, 900px 이하 메뉴 숨김). 홈과 `.site-header` 페이지 96곳 공통이고 목록은 js 위쪽 `ROWS` 한 곳에서만 고친다. 새 `.site-header` 페이지에는 두 파일을 같이 연결한다 (`build_guides.py`·`build_practice.py`는 템플릿에 포함) |
 | `js/nav-glass.js`, `js/vendor/liquid-glass-container.js` | 홈 주 메뉴 유리 패널(liquid-glass-js Container + html2canvas-pro). WebGL2 없음·동작/투명도 줄이기·대비 높이기·캡처 실패 시 반투명 배경 |
+| `js/page-nav.js` | 홈을 뺀 모든 페이지 왼쪽 아래에 「← 뒤로」「⌂ 홈」 버튼(모바일은 하단 탭바 위). `motion.js` 끝에서 불러오므로 motion.js가 연결된 페이지는 따로 할 일이 없고, motion.js가 없는 새 페이지에는 `<script src="/js/page-nav.js" defer></script>`를 넣는다. 뒤로는 사이트 안에서 왔으면 브라우저 뒤로, 바로 들어왔으면 상위 목록(columns→column.html 등) |
 | `js/motion.js` | 사이트 공통 모션 (Motion 13.4.6): ① 첫 화면 아래 카드·섹션 스크롤 등장 ② 탭·필터·펼침으로 새로 나타난 요소 등장 ③ `columns/`·`guides/` 읽기 진행 막대. 모든 페이지 `</body>` 앞에 `<script src="https://cdn.jsdelivr.net/npm/motion@13.4.6/dist/motion.js" defer></script>` + `<script src="/js/motion.js" defer></script>` 두 줄 필요. '동작 줄이기' 설정·CDN 실패 시 숨김 없음 |
 | `.claude/skills/motion/`, `.claude/agents/motion-reviewer.md`, `.mcp.json` | Motion AI Kit(`npx motion-ai`, 14.1.0) 프로젝트 설치본. 애니메이션 작업 시 `/motion` 스킬의 `best-practices/` 규칙을 따름 (transform·opacity만, easeOut, overshoot 없음, `transition: all` 금지) |
 | `about.html` | 소개 페이지 |
