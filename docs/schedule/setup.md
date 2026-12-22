@@ -44,3 +44,10 @@
 - 위젯은 맥 캘린더 앱의 일정을 읽는다. 네이버 일정도 보려면: 시스템 설정 → 인터넷 계정 → 계정 추가 → 기타 → CalDAV 계정, 서버 `caldav.calendar.naver.com`, 아이디·3단계 앱 비밀번호. (또는 위 동기화가 구글 `네이버` 캘린더로 복사해 주므로 구글 계정만 있어도 보인다)
 - 위치·크기는 `widgets/schedule.widget/index.jsx`의 `top`·`right`·`width`.
 - Übersicht 메뉴 막대 아이콘 → 「Launch Übersicht when I login」 체크하면 재부팅 뒤에도 뜬다.
+
+### 「오늘」 위젯 (왼쪽 위)
+- 오늘·내일 일정, 사이트 최신 칼럼·AI 가이드 4편, 정년·연금 개시 D-day를 한 장에 보여 준다. 30분마다 새로 읽는다.
+- 연결은 터미널에서 한 줄. 저장소 폴더 위치에 맞게 앞 경로를 바꾼다.
+  `ln -s ~/ChoiJC79.github.io/widgets/home.widget ~/Library/Application\ Support/Übersicht/widgets/home.widget`
+- 사이트 글은 choijc79.github.io를 curl로 읽는다(push한 뒤라야 보임). 인터넷이 끊기면 「사이트에 연결하지 못했습니다」로 나온다.
+- 출생·임용 연월은 `widgets/home.widget/index.jsx` 위쪽 `BIRTH`·`HIRED`. `build_retire.py`의 같은 상수와 함께 고친다.
