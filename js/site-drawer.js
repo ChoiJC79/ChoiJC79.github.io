@@ -1,4 +1,4 @@
-// 사이트 전체 목차 서랍: 홈(#navbar)과 서브페이지(.site-header) 헤더에 「전체 목차」 버튼과 목록을 만든다. 목록은 이 파일 한 곳에서만 고친다
+// 사이트 전체 목차 서랍: 홈(#navbar)·서브페이지(.site-header) 헤더, 헤더 없는 페이지는 왼쪽 아래 버튼(#page-nav)에 「전체 목차」 버튼과 목록을 만든다. 목록은 이 파일 한 곳에서만 고친다
 (function () {
   var ROWS = [
     ['A면 · 일과 연구', [
@@ -19,7 +19,7 @@
       ['/yeonwoo_career_guide.html', '연우 진로·학업'], ['/uirim-final-notes.html', '의림여중 기말노트']]]
   ];
 
-  var header = document.getElementById('navbar') || document.querySelector('.site-header');
+  var header = document.getElementById('navbar') || document.querySelector('.site-header') || document.getElementById('page-nav');
   if (!header) return;
 
   // 버튼: 홈은 HTML에 이미 있고, 서브페이지는 테마 버튼 앞에 만든다

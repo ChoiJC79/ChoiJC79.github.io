@@ -57,6 +57,27 @@
   #navbar .tm, .site-header .tm { transform: none; }
 }
 
+/* 공통 헤더가 없는 페이지: 왼쪽 아래 버튼(#page-nav, js/page-nav.js) 위로 펼친다 */
+#page-nav .tm {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  width: min(720px, calc(100vw - 24px));
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.2s ease-out, transform 0.2s ease-out, visibility 0s linear 0.2s;
+}
+#page-nav.open .tm { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+#page-nav .tm-inner { max-height: calc(100dvh - 170px); overflow-y: auto; }
+@media (prefers-reduced-motion: reduce) {
+  #page-nav .tm { transform: none; }
+}
+
 .tm-inner {
   max-width: 1120px;
   margin: 0 auto;
@@ -78,6 +99,7 @@
   font-weight: 600;
   color: var(--accent);
 }
+#page-nav .tm-k { color: var(--text); } /* 페이지마다 강조색이 달라 대비를 보장하려고 본문색을 쓴다 */
 .tm-row a {
   font-family: var(--font-body);
   font-size: 0.84375rem;
