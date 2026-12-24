@@ -6,7 +6,7 @@
       ['/council.html', '시의회 분석'], ['/minseon9.html', '민선9기'], ['/work.html', '업무노트'], ['/vibe.html', '바이브 코딩 과정'],
       ['/retire.html', '퇴직이후'], ['/schedule.html', '일정'],
       ['https://integrated-care-national-dashboard.xgfox54.chatgpt.site/', '복지FIND'],
-      ['/construction_registration.html', '건설업 등록기준'], ['/%EC%A0%9C%EC%B2%9C%EC%8B%9C_%EB%8B%B4%EB%8B%B9%EB%B6%80%EC%84%9C%EC%B0%BE%EA%B8%B0.html', '담당부서 찾기'],
+      ['/construction_registration.html', '건설업 등록기준'],
       ['https://gonggong-ax-sillok.pages.dev/#/family', '공공AX'], ['/ai-archive.html', 'AI 기록']]],
     ['B면 · 삶과 도구', [
       ['/local.html', '제천 소개'], ['/tour.html', '바이크·여행'], ['/whisky.html', '위스키'], ['/jisikinside.html', '지식 노트'],
