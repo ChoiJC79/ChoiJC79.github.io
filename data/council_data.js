@@ -1,7 +1,7 @@
 // 제10대 제천시의회(2026년 7월 이후) 의정활동 심층 분석 및 유기적 도식화 데이터베이스
 window.COUNCIL_DATA = {
   "meta": {
-    "updatedAt": "2026-12-26 12:50 KST",
+    "updatedAt": "2026-12-26 19:30 KST",
     "period": "2026. 07. 07. ~ 2026. 12. 26. (제10대 제천시의회 전반기 전 기간)",
     "totalVideos": 117,
     "totalStreams": 63,
