@@ -27,7 +27,7 @@
   }
 
   // 1) 칼럼·가이드 본문 읽기 진행 막대 (스크롤에 직접 연동되므로 '동작 줄이기'와 무관하게 표시)
-  if (/^\/(columns|guides)\//.test(location.pathname)) {
+  if (/^\/(columns|guides|changes-2027)\//.test(location.pathname)) {
     var bar = document.createElement('div');
     bar.setAttribute('aria-hidden', 'true');
     bar.style.cssText = 'position:fixed;top:0;left:0;right:0;height:3px;z-index:10000;pointer-events:none;' +

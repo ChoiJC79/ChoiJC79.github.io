@@ -4,7 +4,7 @@
   if (path === '/' || path === '/index.html' || document.getElementById('page-nav')) return;
 
   // 사이트 안에서 왔으면 브라우저 뒤로, 바로 들어왔으면 상위 목록으로
-  var PARENT = { columns: '/column.html', guides: '/guides.html', practice: '/practice.html', vibe: '/vibe.html' };
+  var PARENT = { columns: '/column.html', guides: '/guides.html', practice: '/practice.html', vibe: '/vibe.html', 'changes-2027': '/changes-2027.html' };
   var parent = PARENT[path.split('/')[1]] || '/';
   var fromSite = document.referrer.indexOf(location.origin) === 0 && history.length > 1;
 
