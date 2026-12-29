@@ -20,3 +20,10 @@
 - `sitemap.xml`: 새 6개 URL 추가.
 - `js/motion.js`: 읽기 진행 막대 경로 정규식에 `changes-2027` 추가(연재 페이지는 `/changes-2027/` 아래라 기존 정규식에 걸리지 않았음).
 - `js/page-nav.js`: PARENT에 `'changes-2027': '/changes-2027.html'` 추가(직접 진입 시 ‘뒤로’가 허브로 가게).
+
+## 배포·검증 기록
+- 2026-12-29 16:44 첫 푸시 실패(403, 연결 토큰에 Code 쓰기 권한 없음) → 사용자가 GitHub 연결 권한을 켜 준 뒤 16:44 `dbcf996..2f6af32` 푸시 성공.
+- Pages 빌드 성공(`commit 2f6af32`, status built). 라이브 6개 URL과 css/js/svg 모두 200.
+- 검수 중 `ep-card` 배지 줄이 오른쪽으로 넘치는 문제를 발견해 `.ep-top`에 `flex-wrap: wrap`을 추가(`6d95cd6`).
+- 390px·1280px 렌더링은 같은 도메인의 임시 미리보기 페이지(`c27-preview.html`, iframe 폭 지정)로 확인한 뒤 삭제했다. 390px에서 scrollWidth 375px(=clientWidth), 1280px에서 1265px(=clientWidth)로 가로 넘침 0.
+- 홈 `column.html` 첫 카드가 시리즈 카드로 바뀌어 홈 삐삐가 자동으로 시리즈를 가리킨다. `js/tape.js` 수정 없음.

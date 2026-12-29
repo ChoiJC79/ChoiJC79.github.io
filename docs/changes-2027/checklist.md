@@ -26,6 +26,6 @@
 - [x] `js/motion.js` 읽기 진행 막대 경로에 changes-2027 추가, `js/page-nav.js` PARENT 추가
 
 ## 검증·배포
-- [ ] 내부 링크 0건 깨짐 / JS 콘솔 오류 0
-- [ ] 390px·1280px 레이아웃 확인 및 스크린샷
-- [ ] 커밋·푸시, GitHub Pages 배포 성공, 라이브 6개 URL 200 확인
+- [x] 내부 링크·앵커 0건 깨짐, 태그 균형·sitemap XML 통과, 브라우저에서 필터·테마·진행 막대·page-nav 동작 확인
+- [x] 390px·1280px 레이아웃 확인(가로 넘침 0) 및 스크린샷(`browser/c27-*`)
+- [x] 커밋·푸시, GitHub Pages 배포 성공, 라이브 6개 URL 200 확인 (2f6af32 → 6d95cd6 → 정리 커밋)
