@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<!-- 검수용 임시 미리보기 — 지정한 폭(390·1280)의 iframe으로 시리즈 페이지를 렌더링해 확인한 뒤 삭제한다 -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>검수용 미리보기</title>
+<style>
+  html, body { margin: 0; background: #16120f; }
+  #frame { display: block; border: 0; margin: 0 auto; background: #231c17; }
+  #info { position: fixed; left: 50%; bottom: 6px; transform: translateX(-50%); font: 12px monospace; color: #b3a28a; background: rgba(0,0,0,.6); padding: 3px 9px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<iframe id="frame" title="미리보기 화면"></iframe>
+<div id="info"></div>
+<script>
+  var p = new URLSearchParams(location.search);
+  var w = parseInt(p.get('w') || '390', 10);
+  var h = parseInt(p.get('h') || '844', 10);
+  var u = p.get('u') || '/changes-2027.html';
+  if (!/^\/(changes-2027(\/|\.html)|changes-2027$)/.test(u)) u = '/changes-2027.html';
+  var f = document.getElementById('frame');
+  f.style.width = w + 'px';
+  f.style.height = h + 'px';
+  f.addEventListener('load', function () {
+    try {
+      var d = f.contentDocument, vw = f.contentWindow.innerWidth;
+      document.getElementById('info').textContent = 'viewport ' + vw + 'px · scrollWidth ' + d.documentElement.scrollWidth + 'px · ' + u;
+    } catch (e) { document.getElementById('info').textContent = u; }
+  });
+  f.src = u;
+</script>
+</body>
+</html>

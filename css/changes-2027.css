@@ -92,7 +92,7 @@
   transition: transform .2s ease, border-color .2s, box-shadow .2s;
 }
 .ep-card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 48%, var(--border)); box-shadow: var(--card-shadow); }
-.ep-top { display: flex; align-items: center; gap: .6rem; }
+.ep-top { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .55rem; }
 .ep-num { font-family: var(--font-mono); font-size: 12px; color: var(--accent); letter-spacing: .04em; }
 .ep-title { font-family: var(--font-display); font-size: 1.18rem; line-height: 1.45; color: var(--ink); }
 .ep-desc { font-size: 13.5px; color: var(--muted); line-height: 1.75; flex: 1; }
