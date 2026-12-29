@@ -4,6 +4,7 @@
     ['A면 · 일과 연구', [
       ['/about.html', '소개'], ['/research.html', '연구·분석'], ['/column.html', '칼럼'],
       ['/changes-2027.html', '2027 달라지는 제도'],
+      ['/grants-2027.html', '2027 공모사업'],
       ['/council.html', '시의회 분석'], ['/minseon9.html', '민선9기'], ['/work.html', '업무노트'], ['/vibe.html', '바이브 코딩 과정'],
       ['/retire.html', '퇴직이후'], ['/schedule.html', '일정'],
       ['https://integrated-care-national-dashboard.xgfox54.chatgpt.site/', '복지FIND'],
