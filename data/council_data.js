@@ -1,11 +1,11 @@
 // 제10대 제천시의회(2026년 7월 이후) 의정활동 심층 분석 및 유기적 도식화 데이터베이스
 window.COUNCIL_DATA = {
   "meta": {
-    "updatedAt": "2026-12-29 19:31 KST",
-    "period": "2026. 07. 07. ~ 2026. 12. 29. (제10대 제천시의회 전반기 전 기간)",
-    "totalVideos": 118,
+    "updatedAt": "2026-12-30 19:30 KST",
+    "period": "2026. 07. 07. ~ 2026. 12. 30. (제10대 제천시의회 전반기 전 기간)",
+    "totalVideos": 119,
     "totalStreams": 63,
-    "totalClips": 55,
+    "totalClips": 56,
     "totalMembers": 14,
     "upcomingSession": {
       "name": "제364회 제천시의회 제2차 정례회 진행 중",
@@ -3853,8 +3853,8 @@ window.COUNCIL_DATA = {
       "session": "기타 의정활동·간담회",
       "type": "의정영상",
       "date": "2026-10-13",
-      "transcriptLines": 0,
-      "excerpt": "생중계 진행 중이거나 자동자막 생성 대기 중입니다."
+      "transcriptLines": 9,
+      "excerpt": ""
     },
     {
       "id": "VvipZ5dQGsY",
@@ -3900,6 +3900,15 @@ window.COUNCIL_DATA = {
       "date": "2026-10-01",
       "transcriptLines": 0,
       "excerpt": "생중계 진행 중이거나 자동자막 생성 대기 중입니다."
+    },
+    {
+      "id": "iReQtqwVX0Q",
+      "title": "2026년도 제천시의회 송년사(이성진 의장)",
+      "session": "기타 의정활동·간담회",
+      "type": "의정영상",
+      "date": "2026-10-01",
+      "transcriptLines": 55,
+      "excerpt": ""
     },
     {
       "id": "HaljJe58P7Y",
